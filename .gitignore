@@ -1,0 +1,27 @@
+# Strict Allowlist .gitignore
+# Everything in this workspace is ignored by default so personal user files
+# (documents, spreadsheets, photos, scraped datasets, custom apps, .local_env.json)
+# can never be accidentally staged or committed to a public repository.
+
+*
+
+# Allowlist: kit-owned root files and directories only
+!/.gitignore
+!/.python-version
+!/README.md
+!/AGENTS.md
+!/pyproject.toml
+!/uv.lock
+!/scripts/
+!/scripts/**
+!/.agents/
+!/.agents/**
+
+# Always re-ignore Python bytecode, caches, and local machine state inside allowed dirs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.target_session
+.local_env.json
+.DS_Store
+Thumbs.db

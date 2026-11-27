@@ -1,0 +1,48 @@
+# Antigravity Starter Kit
+
+A plug-and-play Antigravity workspace built so non-developers (especially on Windows) can go from zero setup to running local office automations, deep web crawlers, custom Chrome extensions, and native Windows desktop utilities.
+
+## Quick Start
+
+1. Place this folder outside cloud-synced directories — for example, `C:\antigravity-starter` or `C:\Users\<You>\antigravity-starter`.
+   - **Avoid placing this workspace inside `OneDrive`** (including OneDrive-backed `Desktop` / `Documents`), because cloud sync engines lock `.venv` and build artifacts.
+2. Open **Antigravity 2.0** and open this folder under **Projects**.
+3. Type **"초기 설정해줘"** (or **"Run initial setup"**) in the chat.
+   - The `init` skill installs `uv` (if needed), creates an isolated Python 3.13 environment inside `.venv`, audits system capabilities across all included skills (saving `.local_env.json`), and creates `input/`, `output/`, `apps/`, and `extensions/`.
+
+## Included Skills
+
+| Skill | Purpose |
+| :--- | :--- |
+| `init` | One-step environment setup (`uv`, `.venv`) plus full machine & per-skill compatibility diagnostics (`.local_env.json`). |
+| `update` | Safely updates kit skills and rules from GitHub (with or without Git installed) without touching personal files, including stale-skill cleanup. |
+| `session-inspector` | Fast read-only search across past Antigravity conversations by date and keywords, plus clean Markdown dialogue loading. |
+| `deep-crawler` | Tiered web data collection: hidden JSON/API discovery, static parsing, and Playwright dynamic scraping with Excel/CSV export. |
+| `chrome-extension` | Builds zero-build Manifest V3 Chrome/Edge extensions ready to load via `chrome://extensions`. |
+| `windows-app` | Builds native Windows desktop utilities (`pywebview` + Win32 `RegisterHotKey`, system tray, single-instance mutex, floating windows) and packages runnable `.exe` bundles. |
+
+## Folder Structure
+
+- `input/` — Working copies of files to read or process (ignored by Git).
+- `output/` — Generated spreadsheets, documents, charts, and scraped datasets (ignored by Git).
+- `extensions/` — Custom Chrome/Edge extensions built in this workspace (ignored by Git).
+- `apps/` — Custom Windows desktop utilities built in this workspace (ignored by Git).
+- `.local_env.json` — Auto-generated local machine profile written by `init` (ignored by Git).
+- `.agents/skills/` — Skill definitions managed by this kit.
+- `scripts/` — Kit maintenance utilities (`health_check.py`, `update_kit.py`).
+
+## Execution & Privacy Model
+
+- **Turbo / Streamlined Execution Friendly**: Works cleanly with `always-proceed` tool execution and `allow` (or `ask`) **Non-Workspace File Access**. Do not set Non-Workspace File Access to `deny`, as copying external user files into `input/`, reading `uv` caches, and searching past sessions (`~/.gemini/antigravity`) require read access outside the workspace folder.
+- **Non-Destructive File Isolation**: `AGENTS.md` enforces copying external files into `input/` before processing and writing all deliverables strictly to `output/`.
+- **Strict Allowlist `.gitignore`**: Everything in this directory is ignored by default (`*`). Only kit system files (`AGENTS.md`, `pyproject.toml`, `uv.lock`, `.python-version`, `.agents/`, `scripts/`) are tracked by Git.
+
+## Maintainer Configuration
+
+Upstream repository settings for zero-git self-updates live under `[tool.antigravity-starter]` in `pyproject.toml`:
+
+```toml
+[tool.antigravity-starter]
+repo = "JSkutor/antigravity-starter"
+branch = "main"
+```
