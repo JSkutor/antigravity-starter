@@ -1,20 +1,33 @@
 ---
 name: deep-crawler
-description: "Production-grade web crawling and structured data extraction workflow. Uses a tiered escalation strategy (hidden JSON/API discovery -> static httpx/BeautifulSoup -> dynamic Playwright with XHR interception), polite rate limiting, checkpointed resume, strict CAPTCHA/anti-bot compliance, and clean Excel/CSV delivery."
+description: "Bulk public web crawling and structured data extraction workflow (hidden JSON/API discovery -> static httpx/BeautifulSoup -> dynamic Playwright with XHR interception) with Excel/CSV delivery. Also defines when to use Antigravity's built-in interactive browser instead of scripted crawling (logged-in sites, UI workflows, small live lookups)."
 ---
 
 # Deep Crawler: Tiered Web Data Collection & Export
 
-Use this skill whenever the user wants to collect structured data from websites (product listings, tables, job boards, directories, paginated feeds, dynamic SPAs) and export clean Excel/CSV/JSON files.
+Use this skill when the user wants structured data from websites exported into clean Excel/CSV/JSON files. Before writing any scraper script, always check **Step 0** to decide whether Antigravity's built-in browser is a better fit than scripted crawling.
+
+---
+
+## Step 0: Built-in Browser (`browser` Subagent) vs Scripted Crawler
+
+Antigravity includes a live interactive built-in browser (`browser` subagent) that shares persistent user login state and interacts directly with rendered web UIs. **Do NOT default to writing Python crawlers when the built-in browser is cleaner and more reliable:**
+
+1. **Use the Built-in Browser (`browser` subagent) INSTEAD of scripted crawling when**:
+   - **Login / Authentication Is Required**: Intranets, seller/admin centers, Naver Cafe, Notion, webmail, or SaaS dashboards. Delegate to the `browser` subagent; if the user is not signed in yet, pause and ask them in plain Korean to log in directly inside the Antigravity browser pane, then resume in that same tab.
+   - **Interactive Web Actions & Native Export Buttons**: Clicking menus, filling/submitting forms, applying UI filters, or clicking a site's own "엑셀 다운로드 / Export CSV" button (then clean/save the downloaded file into `output/` with Python).
+   - **Quick Single-Page / Visual Lookups**: Checking a single complex JS dashboard, reservation/seat status, or < ~20 items where reading the live rendered tab is faster than building a custom Playwright script.
+2. **Use `deep-crawler` (Tiers 0–3 Python scripts below) when**:
+   - Collecting **bulk structured data from public pages** (dozens to thousands of items across paginated listings, sitemaps, JSON APIs, or infinite-scroll feeds) where speed, polite throttling, checkpoint resume, and repeatable scripts matter.
 
 ---
 
 ## Mandatory Policy & Compliance Circuit Breaker
 
-Before writing or running any crawler:
+Before running any crawler:
 1. **Never Bypass Access Controls or Bot Challenges**:
-   - NEVER attempt to solve, click through, wait out, or bypass CAPTCHAs, Cloudflare Turnstile, reCAPTCHA, hCaptcha, proof-of-work challenges, login paywalls, or anti-bot walls.
-   - If a target URL returns `403`/`429` anti-bot blocks, a CAPTCHA page, or requires authentication the user has not provided, **stop immediately** and inform the user clearly.
+   - **CAPTCHA / Anti-Bot Gates**: NEVER attempt to solve, click through, wait out, or bypass CAPTCHAs, Cloudflare Turnstile, reCAPTCHA, hCaptcha, proof-of-work challenges, or `403`/`429` anti-bot walls (neither in scripts nor in the browser). Stop immediately and inform the user clearly in Korean.
+   - **Login Walls (User's Own Account)**: Never attempt to bypass authentication or scrape credentials in scripts. Instead, switch to the **built-in browser (`browser` subagent)** workflow above so the user can sign in normally in the browser pane and let you continue safely.
 2. **Respectful Throttling**:
    - Always apply polite jittered delays (`0.8s` to `2.0s`) between requests, cap concurrency (default `1` to `3`), and use bounded exponential backoff on transient `5xx` errors.
 3. **Confirm Large Runs First**:

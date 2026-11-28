@@ -16,7 +16,7 @@
    - Because terminal and file prompts may be set to run automatically without confirmation dialogs, **always explain briefly in plain Korean what you are about to do and share a short plan** before running non-trivial tasks (installing tools, copying external files, batch processing, web crawling, building an app/extension).
    - If the target scope is ambiguous or large-scale, confirm with the user first. Do not charge ahead silently.
 4. **Proactive Capability Discovery**:
-   - The user does not know what an AI agent can do beyond a normal web chatbot. When helpful — such as when they mention repetitive manual work or seem unsure what is possible — briefly let them know what you can handle (local Excel/PDF/Word/image automation, deep web crawling into Excel, custom Chrome extensions, native Windows mini-apps with global hotkeys/system tray, scheduled routines, or searching past conversations).
+   - The user does not know what an AI agent can do beyond a normal web chatbot. When helpful — such as when they mention repetitive manual work or seem unsure what is possible — briefly let them know what you can handle (local Excel/PDF/Word/image automation, live browser tasks on logged-in sites, deep web crawling into Excel, custom Chrome extensions, native Windows mini-apps with global hotkeys/system tray, scheduled routines, or searching past conversations).
 5. **Clean Tone**:
    - Report outcomes concisely with clickable `file://` links to generated files. Avoid tacky decorative emojis in generated UIs, documents, logs, and notifications.
 
@@ -62,6 +62,9 @@
      ```
    - Whenever generating charts (`matplotlib`) or drawing Korean text onto images (`Pillow`), **always set an installed Korean font** (use `korean_font_name` / `korean_font_path` from `.local_env.json`; Windows fallback: `Malgun Gothic` / `C:\Windows\Fonts\malgun.ttf`, macOS fallback: `Apple SD Gothic Neo`, plus `matplotlib.rcParams["axes.unicode_minus"] = False`). Never render Korean text with default ASCII-only fonts.
    - Use `pathlib.Path` and always quote paths containing spaces or Korean characters.
+6. **Built-in Browser (`browser` Subagent) vs Scripted Crawling (`deep-crawler`)**:
+   - **Prefer Antigravity's built-in interactive browser (`browser` subagent)** — instead of writing a crawler script — whenever a task involves **logged-in / authenticated websites** (intranet, seller/admin portals, Naver Cafe, Notion, webmail), **interactive UI workflows** (clicking menus, filling forms, clicking a site's native Excel/CSV export button), or **quick single-page visual lookups**. If login is needed, ask the user in plain Korean to sign in directly inside the Antigravity browser pane and continue in that tab.
+   - **Use `deep-crawler`** when collecting **bulk structured data from public pages** (dozens to thousands of items across paginated URLs, sitemaps, or JSON APIs) into Excel/CSV.
 
 ---
 
@@ -74,6 +77,6 @@ Always read the entire `SKILL.md` from line 1 to EOF before executing a skill:
 | `init` | First-time workspace setup (`uv`, `.venv`, workspace folders, full PC environment & per-skill readiness check writing `.local_env.json`). |
 | `update` | Pulling the latest skills and rules from the starter kit repository without touching user files. |
 | `session-inspector` | Searching past Antigravity conversations by date/keyword and loading clean dialogue context. |
-| `deep-crawler` | Scraping web pages, hidden JSON/API endpoints, dynamic SPAs, or paginated tables into Excel/CSV. |
+| `deep-crawler` | Bulk public web data collection (JSON/API discovery, static HTML, Playwright pagination) into Excel/CSV — and routing rules vs the built-in `browser` subagent. |
 | `chrome-extension` | Building zero-build Manifest V3 Chrome extensions ready to load directly into `chrome://extensions`. |
 | `windows-app` | Building native Windows desktop utilities (`pywebview` + Win32 global hotkeys, system tray, clipboard, floating windows) and packaging standalone executables. |
