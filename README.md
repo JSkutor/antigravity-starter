@@ -1,6 +1,6 @@
 # Antigravity Starter Kit
 
-A plug-and-play Antigravity workspace built so non-developers (especially on Windows) can go from zero setup to running local office automations, deep web crawlers, custom Chrome extensions, and native Windows desktop utilities.
+A plug-and-play Antigravity workspace built so non-developers (especially on Windows) can go from zero setup to running everyday personal and office automations, deep web crawlers, custom Chrome extensions, and native Windows desktop utilities.
 
 ## Quick Start
 
@@ -16,6 +16,7 @@ A plug-and-play Antigravity workspace built so non-developers (especially on Win
 | :--- | :--- |
 | `init` | One-step environment setup (`uv`, `.venv`) plus full machine & per-skill compatibility diagnostics (`.local_env.json`). |
 | `update` | Safely updates kit skills and rules from GitHub (with or without Git installed) without touching personal files, including stale-skill cleanup. |
+| `help` | Packages a clean Korean Markdown handoff report (summary, problem/errors, sanitized PC profile, and verbatim current conversation) into `output/help/` to send via KakaoTalk. |
 | `session-inspector` | Fast read-only search across past Antigravity conversations by date and keywords, plus clean Markdown dialogue loading. |
 | `deep-crawler` | Tiered web data collection: hidden JSON/API discovery, static parsing, and Playwright dynamic scraping with Excel/CSV export. |
 | `chrome-extension` | Builds zero-build Manifest V3 Chrome/Edge extensions ready to load via `chrome://extensions`. |
@@ -34,7 +35,7 @@ A plug-and-play Antigravity workspace built so non-developers (especially on Win
 ## Execution & Privacy Model
 
 - **Turbo / Streamlined Execution Friendly**: Works cleanly with `always-proceed` tool execution and `allow` (or `ask`) **Non-Workspace File Access**. Do not set Non-Workspace File Access to `deny`, as copying external user files into `input/`, reading `uv` caches, and searching past sessions (`~/.gemini/antigravity`) require read access outside the workspace folder.
-- **Non-Destructive File Isolation**: `AGENTS.md` enforces copying external files into `input/` before processing and writing all deliverables strictly to `output/`.
+- **Non-Destructive File Isolation**: `AGENTS.md` forbids modifying or deleting existing files outside the workspace, copies external inputs into `input/` before processing, and writes deliverables to `output/` (allowing explicit non-overwriting copies to external folders such as Desktop when requested).
 - **Strict Allowlist `.gitignore`**: Everything in this directory is ignored by default (`*`). Only kit system files (`AGENTS.md`, `pyproject.toml`, `uv.lock`, `.python-version`, `.agents/`, `scripts/`) are tracked by Git.
 
 ## Maintainer Configuration

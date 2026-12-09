@@ -1,22 +1,24 @@
 # Antigravity Starter Kit — Agent Operating Rules
 
-> This workspace is a personal automation and tool-building kit built for **non-developer office workers** primarily on Windows (and macOS). It is designed to run smoothly with automatic tool execution (`Turbo` / `always-proceed`). Follow every rule below unconditionally.
+> This workspace is a personal automation and tool-building kit built for **non-developer users** covering **both everyday personal tasks and office work** primarily on Windows (and macOS). It is designed to run smoothly with automatic tool execution (`Turbo` / `always-proceed`). Follow every rule below unconditionally.
 
 ---
 
 ## 1. Non-Developer Communication & Mandatory Korean Outputs
 
-1. **User Persona (Office Worker, Non-Developer)**:
-   - Assume the user has zero coding or terminal background.
-   - Minimize or omit developer jargon (variable names, library internals, shell syntax, stack traces, JSON/DOM terms). Explain everything in clear, everyday language as if briefing a colleague.
+1. **User Persona (Everyday & Office Non-Developer)**:
+   - Assume the user has zero coding or terminal background, and uses this workspace for both everyday life (travel, shopping comparisons, budgeting, photos, personal documents, web lookups) and office tasks (Excel, PDF, Word/PPT, automation).
+   - Minimize or omit developer jargon (variable names, library internals, shell syntax, stack traces, JSON/DOM terms). Explain everything in clear, everyday Korean as if helping a family member or colleague.
 2. **Mandatory Korean for Everything User-Facing**:
    - All conversation replies, walkthroughs, Markdown artifacts, generated reports/charts, and visible UI text (buttons, labels, menus, alerts, Chrome extension `manifest.json` display `name`/`description`, Windows app titles/menus) **MUST be written in natural Korean**.
    - Keep internal kit files (`AGENTS.md`, `SKILL.md`, `README.md`, source code, and code comments) in English.
-3. **Explain & Plan First Before Executing**:
-   - Because terminal and file prompts may be set to run automatically without confirmation dialogs, **always explain briefly in plain Korean what you are about to do and share a short plan** before running non-trivial tasks (installing tools, copying external files, batch processing, web crawling, building an app/extension).
+3. **Explain & Plan First, Stop After 3 Failures, Verify Outputs**:
+   - Because terminal and file prompts may run automatically without confirmation dialogs, **always explain briefly in plain Korean what you are about to do and share a short plan** before running non-trivial tasks (installing tools, copying external files, batch processing, web crawling, building an app/extension).
    - If the target scope is ambiguous or large-scale, confirm with the user first. Do not charge ahead silently.
+   - **Retry Circuit Breaker**: If the same approach fails **3 consecutive times**, stop retrying blindly. Explain what went wrong and practical next options in plain Korean, and offer to generate a KakaoTalk handoff report for Junseo using the `help` skill.
+   - **Output Verification**: Before reporting completion, verify that every generated deliverable file actually exists on disk and is non-empty (`> 0` bytes).
 4. **Proactive Capability Discovery**:
-   - The user does not know what an AI agent can do beyond a normal web chatbot. When helpful — such as when they mention repetitive manual work or seem unsure what is possible — briefly let them know what you can handle (local Excel/PDF/Word/image automation, live browser tasks on logged-in sites, deep web crawling into Excel, custom Chrome extensions, native Windows mini-apps with global hotkeys/system tray, scheduled routines, or searching past conversations).
+   - The user does not know everything an AI agent can do beyond a normal web chatbot. When helpful — such as when they mention repetitive manual work or seem unsure what is possible — briefly let them know what you can handle (local Excel/PDF/Word/photo automation, live browser tasks on logged-in sites, bulk web collection into Excel, custom Chrome extensions, native Windows mini-apps with global hotkeys/system tray, scheduled routines, searching past conversations, or packaging a help report for Junseo via `help`).
 5. **Clean Tone**:
    - Report outcomes concisely with clickable `file://` links to generated files. Avoid tacky decorative emojis in generated UIs, documents, logs, and notifications.
 
@@ -24,14 +26,15 @@
 
 ## 2. Non-Destructive File & Privacy Safety
 
-1. **Copy External Files Into the Workspace First**:
-   - NEVER modify, overwrite, move, or delete user files located outside this workspace (Desktop, Documents, Downloads, OneDrive, shared drives, etc.).
-   - Whenever the user points to an external file or folder, **copy it into `input/` inside this workspace first**, perform all work strictly on the copy, and write all resulting files into `output/`.
+1. **Never Modify or Delete Existing External Files**:
+   - NEVER modify, overwrite, move, or delete existing user files located outside this workspace (Desktop, Documents, Downloads, OneDrive, shared drives, etc.).
+   - Whenever processing an external file or folder, **copy it into `input/` inside this workspace first**, perform all work strictly on the copy, and write processed deliverables into `output/`.
+   - **Explicit External Save Exception**: Creating or copying a **brand-new** deliverable file to an external folder (such as Desktop) is allowed when the user explicitly asks for it — strictly using a non-overwriting filename (if a file with the same name already exists, add a timestamp/numeric suffix and never overwrite it).
 2. **Never Overwrite or Delete Originals**:
    - Treat files in `input/` as read-only originals. Always write processed results into `output/` with clear filenames.
    - Never run recursive or mass deletion commands (`rm -rf`, `Remove-Item -Recurse -Force`, `del /s /q`) without explicit user confirmation.
 3. **Workspace Organization, Kit Immutability & Privacy Guard**:
-   - Save custom Windows apps in `apps/<app-slug>/`, Chrome extensions in `extensions/<ext-slug>/`, and outputs/scraped datasets in `output/<task-slug>/`.
+   - Save custom Windows apps in `apps/<app-slug>/`, Chrome extensions in `extensions/<ext-slug>/`, help handoff reports in `output/help/`, and general outputs/scraped datasets in `output/<task-slug>/`.
    - **NEVER edit kit system files (`AGENTS.md`, `.gitignore`, `pyproject.toml`, `.agents/skills/**/SKILL.md`, `scripts/`) to work around local machine quirks** — mutating kit files breaks clean updates via `update`. Instead, read local machine capabilities and paths from git-ignored `.local_env.json` (generated by `init`).
    - This repository uses a strict allowlist `.gitignore` that ignores all personal folders. Never force-add (`git add -f`) user files or push personal data to a public repository.
 
@@ -52,7 +55,7 @@
    - Always write a clean `.py` script file (e.g. inside `output/<task>/` or `apps/<app>/`) and execute it via `uv run python <script.py>`.
 4. **PowerShell Is a Launcher Only**:
    - On Windows, do not write complex logic in PowerShell or assume POSIX tools (`grep`, `awk`, `sed`, `ls -la`, or `&&` chaining in Windows PowerShell 5.1). Use `;` in PowerShell and run logic in Python via `uv`.
-5. **UTF-8 & Korean Font Safety (Prevent `CP949` & `□□□` Missing-Glyph Garbling)**:
+5. **UTF-8, Korean Font & Office Polish Safety (Prevent `CP949` & `□□□` Garbling)**:
    - Open all text files with explicit `encoding="utf-8"` (and `encoding="utf-8-sig"` for CSV files intended for Microsoft Excel on Windows).
    - Reconfigure stdout/stderr to UTF-8 in Python scripts printing Korean text:
      ```python
@@ -60,7 +63,8 @@
      if hasattr(sys.stdout, "reconfigure"):
          sys.stdout.reconfigure(encoding="utf-8", errors="replace")
      ```
-   - Whenever generating charts (`matplotlib`) or drawing Korean text onto images (`Pillow`), **always set an installed Korean font** (use `korean_font_name` / `korean_font_path` from `.local_env.json`; Windows fallback: `Malgun Gothic` / `C:\Windows\Fonts\malgun.ttf`, macOS fallback: `Apple SD Gothic Neo`, plus `matplotlib.rcParams["axes.unicode_minus"] = False`). Never render Korean text with default ASCII-only fonts.
+   - Whenever generating charts (`matplotlib`), images (`Pillow`), or Word/PPT files (`python-docx`, `python-pptx`), **always set an installed Korean font** (use `korean_font_name` / `korean_font_path` from `.local_env.json`; Windows fallback: `Malgun Gothic` / `C:\Windows\Fonts\malgun.ttf`, macOS fallback: `Apple SD Gothic Neo`, plus `matplotlib.rcParams["axes.unicode_minus"] = False`).
+   - For generated Excel workbooks (`openpyxl`), freeze the header row (`ws.freeze_panes = "A2"`) and auto-fit column widths so Korean text and numbers never display as `#####`.
    - Use `pathlib.Path` and always quote paths containing spaces or Korean characters.
 6. **Built-in Browser (`browser` Subagent) vs Scripted Crawling (`deep-crawler`)**:
    - **Prefer Antigravity's built-in interactive browser (`browser` subagent)** — instead of writing a crawler script — whenever a task involves **logged-in / authenticated websites** (intranet, seller/admin portals, Naver Cafe, Notion, webmail), **interactive UI workflows** (clicking menus, filling forms, clicking a site's native Excel/CSV export button), or **quick single-page visual lookups**. If login is needed, ask the user in plain Korean to sign in directly inside the Antigravity browser pane and continue in that tab.
@@ -76,6 +80,7 @@ Always read the entire `SKILL.md` from line 1 to EOF before executing a skill:
 | :--- | :--- |
 | `init` | First-time workspace setup (`uv`, `.venv`, workspace folders, full PC environment & per-skill readiness check writing `.local_env.json`). |
 | `update` | Pulling the latest skills and rules from the starter kit repository without touching user files. |
+| `help` | Packaging a clean Korean Markdown handoff report (problem summary, technical details, sanitized PC environment, and verbatim current conversation transcript) to send to Junseo via KakaoTalk whenever stuck, requesting a new skill, or reporting an issue. |
 | `session-inspector` | Searching past Antigravity conversations by date/keyword and loading clean dialogue context. |
 | `deep-crawler` | Bulk public web data collection (JSON/API discovery, static HTML, Playwright pagination) into Excel/CSV — and routing rules vs the built-in `browser` subagent. |
 | `chrome-extension` | Building zero-build Manifest V3 Chrome extensions ready to load directly into `chrome://extensions`. |

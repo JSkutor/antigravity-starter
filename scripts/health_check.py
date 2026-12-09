@@ -4,7 +4,7 @@ Antigravity Starter Kit — Environment & Per-Skill Compatibility Doctor
 
 Audits Python/uv toolchain, UTF-8 Korean file I/O, Korean system fonts (for charts/icons),
 OneDrive path hazards, installed browsers, Antigravity session DB readability, and Windows
-WebView2/Win32 readiness across all 6 starter kit skills. Optionally writes `.local_env.json`
+WebView2/Win32 readiness across all 7 starter kit skills. Optionally writes `.local_env.json`
 so the agent never has to guess machine-specific paths or mutate `SKILL.md` files.
 """
 
@@ -274,7 +274,7 @@ def check_module_group(mods: list[str]) -> dict[str, bool]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Audit Antigravity Starter Kit environment, verify all 6 skills, and optionally save .local_env.json."
+        description="Audit Antigravity Starter Kit environment, verify all 7 skills, and optionally save .local_env.json."
     )
     parser.add_argument(
         "--create-dirs",
@@ -363,6 +363,12 @@ def main() -> None:
             "note": "Upstream repo configured."
             if update_cfg["status"] == "READY"
             else "Set [tool.antigravity-starter].repo in pyproject.toml.",
+        },
+        "help": {
+            "ready": utf8_ok and session_db["status"] in ("READY", "NO_DB_YET"),
+            "note": "KakaoTalk Markdown handoff report generator ready (output/help/)."
+            if (utf8_ok and session_db["status"] in ("READY", "NO_DB_YET"))
+            else "Check UTF-8 I/O and Non-Workspace File Access so session logs can be exported.",
         },
         "session-inspector": {
             "ready": session_db["status"] in ("READY", "NO_DB_YET"),
