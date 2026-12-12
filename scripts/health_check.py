@@ -4,7 +4,7 @@ Antigravity Starter Kit — Environment & Per-Skill Compatibility Doctor
 
 Audits Python/uv toolchain, UTF-8 Korean file I/O, Korean system fonts (for charts/icons),
 OneDrive path hazards, installed browsers, Antigravity session DB readability, and Windows
-WebView2/Win32 readiness across all 12 starter kit skills. Optionally writes `.local_env.json`
+WebView2/Win32 readiness across all 13 starter kit skills. Optionally writes `.local_env.json`
 so the agent never has to guess machine-specific paths or mutate `SKILL.md` files.
 """
 
@@ -44,6 +44,7 @@ OPTIONAL_GROUPS = {
     "docs": ["pandas", "docx", "pptx", "pdfplumber", "matplotlib"],
     "windows-app": ["webview", "pystray", "PyInstaller", "pyperclip", "mss", "watchdog"],
     "vector": ["uharfbuzz", "fontTools", "pikepdf"],
+    "media": ["imageio_ffmpeg"],
 }
 
 
@@ -275,7 +276,7 @@ def check_module_group(mods: list[str]) -> dict[str, bool]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Audit Antigravity Starter Kit environment, verify all 12 skills, and optionally save .local_env.json."
+        description="Audit Antigravity Starter Kit environment, verify all 13 skills, and optionally save .local_env.json."
     )
     parser.add_argument(
         "--create-dirs",
@@ -440,6 +441,15 @@ def main() -> None:
                 "12 built-in Illustrator 2025-2026 manuals, SQLite FTS5 search, PDF importer, and .ai/.svg inspector ready."
                 if (utf8_ok and core_status.get("pypdf", False) and core_status.get("bs4", False))
                 else "Run `uv sync` to enable pypdf/bs4 for PDF manual indexing and .ai inspection."
+            ),
+        },
+        "media-post-studio": {
+            "ready": utf8_ok and core_status.get("PIL", False),
+            "ffmpeg_group_installed": group_status["media"]["all_installed"],
+            "note": (
+                "Pillow photo overlays/resizing & bundled imageio-ffmpeg .mp4 subtitle/concat/GIF engine ready."
+                if group_status["media"]["all_installed"]
+                else "Pillow photo post-production ready now; .mp4 video editing auto-installs bundled FFmpeg via `uv sync --inexact --group media`."
             ),
         },
     }

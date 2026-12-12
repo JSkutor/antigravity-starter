@@ -20,6 +20,7 @@ Craft copy-paste-ready **English prompts** engineered specifically for **Google 
 ## 0. Scope & Synergy with Sibling Skills
 
 - Use **`ai-studio-prompt`** whenever the user asks to write, refine, or troubleshoot prompts to paste into **Google AI Studio web** for product photos, lifestyle pet scenes, packaging concepts, ad banners, thumbnails, or promotional videos.
+- When the user brings back a generated image or `.mp4` video and wants **pixel-level finishing** (Korean subtitles, BGM mixing, stitching 5–8s Veo clips, GIF conversion, sharp Korean headline/logo overlays, exact label compositing, or multi-channel resizing), hand off cleanly to `.agents/skills/media-post-studio/SKILL.md`.
 - When building a full 15-module Korean HTML detail page (`상세페이지`), follow `.agents/skills/pet-detail-page/SKILL.md` (which shares the same Relighting-Only law).
 - When turning an approved visual concept into physical `mm` dielines and print `.ai` files, hand off to `.agents/skills/design-to-svg/SKILL.md`.
 
@@ -95,3 +96,4 @@ Whenever the user uploads an image generated from Google AI Studio (or describes
 - [ ] Concise **Google AI Studio 설정 가이드** (model, aspect ratio, attachment order).
 - [ ] Ready-to-copy English prompt inside a standalone ` ```text ` code block (no Midjourney flags, no tag soup).
 - [ ] Optional 1–2 short **빠른 변형 팁** (how to swap lighting, pet breed, color mood, or camera speed in one line).
+- [ ] **Proactive Post-Production Handoff Tip (1 Friendly Korean Sentence)**: Briefly let the user know that once they bring back the generated photo or `.mp4` video from Google AI Studio, you can handle the next finishing step right here (e.g., adding crisp Korean headlines/logos/multi-channel crops to photos, or adding 9:16 Reels/Shorts Korean subtitles, BGM, clip stitching, and detail-page GIF export to videos via `media-post-studio`).

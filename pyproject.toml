@@ -39,6 +39,9 @@ vector = [
     "fonttools>=4.55.0",
     "pikepdf>=9.4.0",
 ]
+media = [
+    "imageio-ffmpeg>=0.5.1",
+]
 
 [tool.uv]
 package = false
