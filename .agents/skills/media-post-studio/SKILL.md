@@ -105,7 +105,14 @@ Always use **single-line Windows PowerShell-safe commands**:
 
 ---
 
-## 5. Non-Developer Korean Communication Rules
+## 5. Creative Flexibility Rule (Never Get Trapped by Preset Scripts!)
+
+`video_post.py` and `image_post.py` cover 80% of daily marketing tasks cleanly, **but NEVER refuse or dumb down a user's creative request just because a preset flag doesn't exist!**
+- If the user asks for custom effects beyond the built-in flags — such as **word-by-word highlight colors**, **patching an exact crisp original product label onto an AI-relit photo**, **custom HTML/CSS magazine-style animated title cards rendered to transparent PNGs**, **split-screen comparison videos**, or **speed ramps** — write a clean, self-contained Python script inside `output/media-post/<task-slug>/` using `Pillow`, `imageio-ffmpeg`, or headless Chrome/Edge HTML-to-PNG, run it via `uv run python`, and visually inspect the output with `read_file`!
+
+---
+
+## 6. Non-Developer Korean Communication Rules
 
 - Hide all internal technical jargon (`FFmpeg`, `imageio-ffmpeg`, `yuv420p`, `Lanczos`, `Pillow`, `JSON plan`, `CLI flags`, `palettegen`).
 - Explain actions in warm, everyday Korean (e.g., *"영상에 릴스 안전 구역에 맞춰 깔끔한 한글 자막을 입히고, 4개 장면 캡처로 깨짐이 없는지 확인했습니다."*).

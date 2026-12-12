@@ -221,6 +221,7 @@ def main() -> None:
     parser.add_argument("--cmyk-map", type=Path, default=None, help="Optional cmyk_map.json for print spec sheet.")
     parser.add_argument("--zones", type=Path, default=None, help="Optional JSON of danger zones [{name,x,y,w,h,buffer_mm}].")
     parser.add_argument("--spec-sheet", type=Path, default=None, help="Optional output PNG for 05_print_spec_sheet.png.")
+    parser.add_argument("--simple", action="store_true", help="Lightweight mode for stickers/badges/drafts (downgrades factory-only checks to soft notes).")
     parser.add_argument("--json", action="store_true", help="Print JSON report.")
     args = parser.parse_args()
 
@@ -352,12 +353,14 @@ def main() -> None:
         else:
             passed.append(f"All text boxes clear of {len(zones)} configured fold/seal/handle danger zone(s).")
 
-    # Gate 7: Unresolved placeholders & dummy barcodes (RELEASE BLOCKERS)
+    # Gate 7: Unresolved placeholders & dummy barcodes (softened in --simple draft/sticker mode)
     for pat in PLACEHOLDER_PATTERNS:
         if pat in ed_text:
-            blockers.append(f"Unresolved placeholder '{pat}' still exists in editable SVG copy.")
+            target_list = warnings if args.simple else blockers
+            target_list.append(f"Unresolved placeholder '{pat}' still exists in editable SVG copy.")
     if 'data-sample-barcode="true"' in ed_text or any(bc in ed_text for bc in DUMMY_BARCODES):
-        blockers.append("Temporary/sample EAN-13 barcode detected — MUST replace with real GS1 barcode before factory print!")
+        target_list = warnings if args.simple else blockers
+        target_list.append("Temporary/sample EAN-13 barcode detected — replace with real GS1 barcode if retail scanning is needed.")
     else:
         passed.append("Zero unresolved placeholders and zero sample/dummy barcodes detected.")
 

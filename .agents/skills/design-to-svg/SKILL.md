@@ -55,12 +55,12 @@ External image generation is performed by the user outside this agent.
 
 ## Phase 2: Spec & Physical Dimension Lock (Full Grill-Me vs Quick-Edit Fast Path)
 
-- **Quick-Edit / Simple Print Asset Fast Path**: If the user is updating an existing `output/design-to-svg/<slug>/` project (e.g., swapping a color band, weight text, or SKU in `variants.json`) OR making a simple sticker/card without barcodes/recycling marks, ask ONLY the missing fields and skip irrelevant industrial packaging questions!
+- **Quick-Edit / Simple Print Asset Fast Path**: If the user is updating an existing `output/design-to-svg/<slug>/` project (e.g., swapping a color band, weight text, or SKU in `variants.json`) OR making a simple sticker/badge/card/draft without retail barcodes or recycling marks, ask ONLY the missing fields, skip irrelevant industrial packaging questions, and pass `--simple` to `preflight_check.py` so factory-only checks never nag unnecessarily!
 - **Full Packaging Spec Lock**: **NEVER guess physical dimensions, dieline panel widths, barcodes, or legal text.** Before writing a single SVG coordinate for a new packaging job, check whether you have verified values for every relevant item below; if missing, ask concisely (4–5 items per round):
 
 1. **Physical Dimensions & Dieline (`mm`)**: Exact total width × height, panel splits (e.g., Front `250mm` + Left `130mm` + Back `250mm` + Right `130mm`), vertical zones (handle, top fold, body, bottom fold, heat-seal), and bleed (`3–5mm`).
 2. **Exact Verified Copy & Legal Specs**: Product name, subtitle, weight/count/size specs, ingredients/materials, origin, importer/manufacturer, cautions. Mark any undecided field visibly as `[확인 필요]` — never fabricate numbers.
-3. **Barcode & Compliance**: Real 12/13-digit GS1 EAN-13 code (if unavailable, use sample barcode ONLY with explicit dummy-barcode warning flag) and packaging film material (`LDPE` single film vs `OTHER` multi-layer laminate, `PET`, `PP`, `Paper`, `Can`) for the Korean recycling mark (`>= 8mm × 8mm`).
+3. **Barcode & Compliance *(Strictly Optional — Only If Required)***: Ask for a GS1 EAN-13 code or Korean recycling mark (`LDPE`/`OTHER`/`PET`/`PP`/`Paper`/`Can`) ONLY when the user's package actually needs retail barcodes or recycling symbols. Skip completely for simple stickers, badges, cards, or early concept drafts!
 4. **Print Mode & Palette**: Pure vector (`raster_xobjects = 0`) vs Hybrid photo+vector (`>= 300 DPI` product photos), ink plate count / brand Hex + target CMYK values, and whether a White Underprint Plate (`백판`) is needed.
 5. **Pixel-Exact Focus Parts**: Confirm which elements from the concept image must match **1:1 via pixel overlay** (e.g., hero character, custom wave, brand logo) vs standardized vector elements (icons, tables, barcode, legal marks).
 

@@ -13,7 +13,7 @@ description: >-
 Help beginners learn, troubleshoot, and edit real files in **Adobe Illustrator (2025–2026)** without jargon, menu confusion, or context bloat.
 
 > **Mandatory Search-First Context Invariant (NEVER Dump All Knowledge Files)**:
-> The `knowledge/` directory contains 12 comprehensive Illustrator manuals (hundreds of commands, shortcuts, menus, workflows, and 2025–2026 features). **NEVER read all files in `knowledge/` into context.**
+> The `knowledge/` directory contains 13 comprehensive Illustrator manuals (hundreds of commands, shortcuts, menus, company recipes, and 2025–2026 features). **NEVER read all files in `knowledge/` into context.**
 > Always query the local SQLite FTS5 search engine FIRST (`scripts/search_docs.py`), inspect the top matching sections, and open ONLY the single matching file/section if deeper detail is required.
 
 ---
@@ -76,6 +76,7 @@ When the user shares or points to a `.ai` or `.svg` file (from Desktop, Download
 | `knowledge/10-kr-en-menu-dictionary.md` | Complete Korean <-> English menu, panel, and tool 1:1 translation dictionary |
 | `knowledge/11-keyboard-shortcuts-win-mac.md` | Comprehensive Windows & macOS shortcut reference + hidden productivity shortcuts |
 | `knowledge/12-troubleshooting-and-curriculum.md` | 30+ beginner "Why isn't this working?" instant fixes + 3 goal-based practice tracks |
+| `knowledge/13-company-work-recipes.md` | 8 real company work recipes (editing vendor `.ai`, JPG logo -> die-cut sticker, 10s multi-SKU recolor, clipping mask photo swap, 3-min Korean badge, fixing 4 print rejections, crisp SNS/SmartStore export, Dimension Tool spec proofing) |
 
 ---
 

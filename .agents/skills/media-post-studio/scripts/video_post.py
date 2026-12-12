@@ -459,22 +459,32 @@ def cmd_subtitle(args: argparse.Namespace) -> int:
                 filter_parts.append(f"{cur}[{oidx}:v]overlay=0:0:format=auto:enable='between(t,{st:.3f},{en:.3f})'{nxt}")
             cur = nxt
 
-        cmd.extend([
-            "-filter_complex", ";".join(filter_parts),
-            "-map", cur,
-        ])
-        if meta["has_audio"]:
-            cmd.extend(["-map", "0:a?", "-c:a", "aac", "-b:a", "192k"])
-        cmd.extend([
-            "-c:v", "libx264",
-            "-pix_fmt", "yuv420p",
-            "-crf", "18",
-            "-preset", "medium",
-            "-movflags", "+faststart",
-            str(args.out),
-        ])
+        filter_str = ";\n".join(filter_parts)
+        filter_script = tmp / "filter_complex.txt"
+        filter_script.write_text(filter_str, encoding="utf-8")
 
-        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        def build_sub_cmd(use_file_flag: bool) -> list[str]:
+            c = list(cmd)
+            if use_file_flag:
+                c.extend(["-/filter_complex", str(filter_script)])
+            else:
+                c.extend(["-filter_complex", ";".join(filter_parts)])
+            c.extend(["-map", cur])
+            if meta["has_audio"]:
+                c.extend(["-map", "0:a?", "-c:a", "aac", "-b:a", "192k"])
+            c.extend([
+                "-c:v", "libx264",
+                "-pix_fmt", "yuv420p",
+                "-crf", "18",
+                "-preset", "medium",
+                "-movflags", "+faststart",
+                str(args.out),
+            ])
+            return c
+
+        res = subprocess.run(build_sub_cmd(True), capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if res.returncode != 0 and "Unrecognized option" in (res.stderr or ""):
+            res = subprocess.run(build_sub_cmd(False), capture_output=True, text=True, encoding="utf-8", errors="replace")
         if res.returncode != 0 or not args.out.is_file():
             raise RuntimeError(f"FFmpeg subtitle composite failed:\n{res.stderr}")
 
@@ -555,23 +565,35 @@ def cmd_concat(args: argparse.Namespace) -> int:
         fparts.append(f"{a_out}[bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]")
         a_out = "[aout]"
 
-    cmd.extend([
-        "-filter_complex", ";".join(fparts),
-        "-map", v_out,
-        "-map", a_out,
-        "-c:v", "libx264",
-        "-pix_fmt", "yuv420p",
-        "-crf", "18",
-        "-preset", "medium",
-        "-c:a", "aac",
-        "-b:a", "192k",
-        "-movflags", "+faststart",
-        str(args.out),
-    ])
+    with tempfile.TemporaryDirectory(prefix="vpost_cat_", ignore_cleanup_errors=True) as td:
+        filter_script = Path(td) / "concat_filter.txt"
+        filter_script.write_text(";\n".join(fparts), encoding="utf-8")
 
-    res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if res.returncode != 0 or not args.out.is_file():
-        raise RuntimeError(f"FFmpeg concat failed:\n{res.stderr}")
+        def build_cat_cmd(use_file_flag: bool) -> list[str]:
+            c = list(cmd)
+            if use_file_flag:
+                c.extend(["-/filter_complex", str(filter_script)])
+            else:
+                c.extend(["-filter_complex", ";".join(fparts)])
+            c.extend([
+                "-map", v_out,
+                "-map", a_out,
+                "-c:v", "libx264",
+                "-pix_fmt", "yuv420p",
+                "-crf", "18",
+                "-preset", "medium",
+                "-c:a", "aac",
+                "-b:a", "192k",
+                "-movflags", "+faststart",
+                str(args.out),
+            ])
+            return c
+
+        res = subprocess.run(build_cat_cmd(True), capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if res.returncode != 0 and "Unrecognized option" in (res.stderr or ""):
+            res = subprocess.run(build_cat_cmd(False), capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if res.returncode != 0 or not args.out.is_file():
+            raise RuntimeError(f"FFmpeg concat failed:\n{res.stderr}")
 
     print(f"Saved concatenated video -> {args.out} ({tw}x{th}, ~{total_dur:.1f}s, {args.out.stat().st_size:,} bytes)")
     return 0

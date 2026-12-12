@@ -51,22 +51,24 @@ Keep context lean — read ONLY the reference file(s) matching the user's reques
    - **Video — Text-to-Video (T2V) or First/Last-Frame**: Pure conceptual B-roll or controlled start-to-end transition.
 3. **Minimal Questions Rule**: If the brief is clear enough to produce a strong v1, **deliver the prompt immediately** with sensible defaults and offer 1–2 quick swap tips underneath. Ask at most **2–4 concise Korean questions** only when a core constraint is genuinely missing (e.g., aspect ratio / channel, target pet breed/size, or whether Korean text should appear inside the image vs left clean for HTML overlay).
 
-### Step 2: Google AI Studio Web Settings Card (Plain Korean)
-Always place a short, scannable Korean settings box right above the prompt so non-developer teammates know exactly what to click in `aistudio.google.com`:
+### Step 2: Google AI Studio Web Settings Card (Minimal & Plain Korean)
+Place a short, minimal Korean settings card right above the prompt with the direct link so teammates only touch the exact controls that matter (do NOT mention default toggles like `Tools`, `Grounding`, or internal native feature lists that add noise):
 
-- **추천 모델**:
-  - 실물 제품 보존·리라이팅·로고/한글 포함·대화형 수정: **Nano Banana (Gemini Image 계열)**
-  - 순수 배경·고화질 텍스처 단발 이미지 생성: **Imagen 계열** (또는 Nano Banana)
-  - 5~8초 제품 홍보/라이프스타일 영상 (오디오 포함): **Veo 계열**
-- **화면 비율 (Aspect Ratio)**:
+- **바로 열기**: https://aistudio.google.com/prompts/new_chat
+- **모델**:
+  - 사진 생성·리라이팅·시안 수정: **Nano Banana 3**
+  - 동영상 생성(5~8초 홍보·라이프스타일 영상): **Veo**
+- **비율 (`Aspect ratio`)**:
   - 쿠팡/네이버 썸네일·인스타 정방형: `1:1`
   - 스마트스토어 상세페이지·인스타 피드: `3:4` 또는 `4:5`
   - 릴스·쇼츠·틱톡 세로 영상: `9:16`
-  - 유튜브·홈페이지 가로 배너·가로 광고 영상: `16:9`
+  - 유튜브·홈페이지 가로 배너·가로 영상: `16:9`
+- **해상도 (`Resolution`)** *(이미지 생성 시)*: 기본 **`2K`** (패키지 시안·고화질 확대용은 **`4K`**)
+- **배경 (`Background`)** *(투명 누끼/스티커/로고 요소가 필요할 때만 안내)*: **`Transparent`** 선택 *(일반 사진·배경 연출은 기본값 그대로 두면 됨)*
 - **이미지 첨부 순서** *(첨부 파일이 있을 때만 표시)*:
   - `Image 1`: 역할 명시 (예: 실제 제품 정면 사진 / 직전 생성 시안)
   - `Image 2`: 역할 명시 (예: 원본 브랜드 로고)
-  - Remind gently if a screenshot still has shopping-mall UI chrome or messy clutter to crop cleanly first.
+  - Remind gently if a screenshot still has shopping-mall UI chrome to crop cleanly first.
 
 ### Step 3: Structured English Prompt (Zero Tag Soup, 1-Click Copy)
 1. **Write Natural-Language Creative Director English**: Google's Nano Banana, Imagen, and Veo models reason over structured, descriptive full sentences — NEVER output Midjourney flags (`--ar`, `--v`, `--no`, `--stylize`), Stable Diffusion weights (`(masterpiece:1.4)`), or empty buzzword soup (`8k, hyperrealistic, best quality, trending on artstation`).

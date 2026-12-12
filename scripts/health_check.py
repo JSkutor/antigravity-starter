@@ -438,7 +438,7 @@ def main() -> None:
             "ready": utf8_ok and core_status.get("pypdf", False) and core_status.get("bs4", False),
             "local_index_exists": (ROOT / "output" / "illustrator-tutor" / "docs_index.db").is_file(),
             "note": (
-                "12 built-in Illustrator 2025-2026 manuals, SQLite FTS5 search, PDF importer, and .ai/.svg inspector ready."
+                "13 built-in Illustrator 2025-2026 manuals, SQLite FTS5 search, PDF importer, and .ai/.svg inspector ready."
                 if (utf8_ok and core_status.get("pypdf", False) and core_status.get("bs4", False))
                 else "Run `uv sync` to enable pypdf/bs4 for PDF manual indexing and .ai inspection."
             ),
