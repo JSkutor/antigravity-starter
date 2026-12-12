@@ -34,6 +34,11 @@ windows-app = [
     "watchdog>=6.0.0",
     "pywin32>=308; sys_platform == 'win32'",
 ]
+vector = [
+    "uharfbuzz>=0.43.0",
+    "fonttools>=4.55.0",
+    "pikepdf>=9.4.0",
+]
 
 [tool.uv]
 package = false

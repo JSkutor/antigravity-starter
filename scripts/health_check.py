@@ -4,7 +4,7 @@ Antigravity Starter Kit — Environment & Per-Skill Compatibility Doctor
 
 Audits Python/uv toolchain, UTF-8 Korean file I/O, Korean system fonts (for charts/icons),
 OneDrive path hazards, installed browsers, Antigravity session DB readability, and Windows
-WebView2/Win32 readiness across all 7 starter kit skills. Optionally writes `.local_env.json`
+WebView2/Win32 readiness across all 10 starter kit skills. Optionally writes `.local_env.json`
 so the agent never has to guess machine-specific paths or mutate `SKILL.md` files.
 """
 
@@ -43,6 +43,7 @@ OPTIONAL_GROUPS = {
     "crawler": ["playwright", "lxml", "pandas"],
     "docs": ["pandas", "docx", "pptx", "pdfplumber", "matplotlib"],
     "windows-app": ["webview", "pystray", "PyInstaller", "pyperclip", "mss", "watchdog"],
+    "vector": ["uharfbuzz", "fontTools", "pikepdf"],
 }
 
 
@@ -274,7 +275,7 @@ def check_module_group(mods: list[str]) -> dict[str, bool]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Audit Antigravity Starter Kit environment, verify all 7 skills, and optionally save .local_env.json."
+        description="Audit Antigravity Starter Kit environment, verify all 10 skills, and optionally save .local_env.json."
     )
     parser.add_argument(
         "--create-dirs",
@@ -402,6 +403,30 @@ def main() -> None:
                     if sys.platform == "win32"
                     else "macOS host: pywebview Cocoa window testing works; Win32 RegisterHotKey & .exe packaging target Windows."
                 )
+            ),
+        },
+        "pet-detail-page": {
+            "ready": core_status.get("PIL", False) and utf8_ok,
+            "playwright_group_installed": group_status["crawler"]["all_installed"],
+            "note": "Live HTML preview & Pillow ready; 3x image export uses Playwright (`uv sync --group crawler` on first export).",
+        },
+        "design-to-svg": {
+            "ready": core_status.get("PIL", False) and utf8_ok and bool(browsers["chrome"] or browsers["edge"]),
+            "vector_group_installed": group_status["vector"]["all_installed"],
+            "browsers": browsers,
+            "note": (
+                "Headless Chromium/Edge & Pillow ready; outlining & CMYK .ai export use `uv sync --group vector` (or `uv run --with uharfbuzz --with fonttools --with pikepdf`)."
+                if (browsers["chrome"] or browsers["edge"])
+                else "Pillow ready, but Chrome/Edge was not detected for headless SVG rendering & PDF/.ai export."
+            ),
+        },
+        "svg-craft": {
+            "ready": utf8_ok and bool(browsers["chrome"] or browsers["edge"]),
+            "browsers": browsers,
+            "note": (
+                "Zero-dependency headless Chromium/Edge SVG linter, contact sheet, and vector zoom inspector ready."
+                if (browsers["chrome"] or browsers["edge"])
+                else "No Chrome/Edge detected for headless SVG rendering and live getBBox() linting."
             ),
         },
     }

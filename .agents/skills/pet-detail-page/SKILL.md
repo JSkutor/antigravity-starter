@@ -1,0 +1,143 @@
+---
+name: pet-detail-page
+description: "End-to-end Korean pet product detail page (상세페이지) production workflow for non-developer staff at a pet importer/distributor (B2B2C wholesale supply). Includes Grill-Me spec discovery interview, optional competitor/VOC lookup, copy-paste AI studio relighting prompts (external generation), mandatory 5-point AI photo visual QC, agency-grade HTML/CSS/SVG modular assembly using 15 proven pet D2C design modules, live local dev preview (PC 1000px / 860px / Mobile 375px), and 3x supersampled Lanczos + 4:4:4 safe-boundary image slicing."
+---
+
+# Pet Detail Page Builder (B2B2C Wholesale & D2C Standard)
+
+Use this skill whenever the user wants to plan, design, revise, or export a long vertical Korean pet product detail page (`상세페이지`) for treats, chews, wet food, pee pads, cat litter, bowls, carriers, toilets, toys, fences, or pet beds.
+
+**Mandatory First Action**: Before interviewing or writing any HTML, read ALL THREE reference files completely from line 1 to EOF:
+1. [references/design-module-dna.md](./references/design-module-dna.md) — 15 agency-grade pet detail page modules, mobile typography floor, visual texture/rhythm rules, and the 425-class Anti-Pattern Ban List.
+2. [references/goodfriend-catalog.md](./references/goodfriend-catalog.md) — `(주)굿프랜드컴퍼니` B2B2C wholesale supply rules (no shipping/price/coupon/mall lock-in), 4 pet categories, legal labeling templates, and importer metadata defaults.
+3. [references/ai-photo-qc.md](./references/ai-photo-qc.md) — Relighting-Only copy-paste English prompt templates and the mandatory 5-Point AI Photo Visual QC Gate.
+
+---
+
+## Core Operating Principles (Non-Developer Turnkey Mode)
+
+1. **All User-Facing Replies, Interviews, Preview UI & Detail Copy in Natural Korean**: Hide code, CSS, and terminal jargon. Talk like a friendly in-house senior art director helping a colleague build an agency-grade detail page.
+2. **B2B2C Wholesale Default**: Assume the detail page will be distributed to multiple external resellers (`스마트스토어`, `쿠팡`, `11번가`, `자사몰`) unless the user explicitly asks for a single-mall exclusive page. NEVER embed shipping fees, delivery cutoffs, return addresses, prices, coupon badges, or `굿펫몰` storefront wording inside the main detail body.
+3. **Never Fabricate Specs or Claims**: If weight (`g`), SAP amount, ingredients, origin, or test numbers are unknown, insert an explicit visible placeholder (`[확인 필요: 00g]`) and list it cleanly for the user to confirm later.
+4. **External Image Generation Only**: Do NOT run internal image generation tools. Instead, provide customized copy-paste English **Relighting-Only** prompts (in standalone ` ```text ` code blocks) and strictly inspect every returned AI photo via the **5-Point Visual QC Gate**.
+5. **Live Dev Preview First, 3x High-DPI Export Last**: During authoring and revisions, always serve the HTML page via the local live-reloading preview server so the user can inspect PC (`1000px` / `860px`), Mobile (`375px` scaled), and slice boundaries in real time. Only run the 3x Playwright export once the user approves the layout and copy.
+
+---
+
+## Step 1: Grill-Me Spec & Asset Discovery Interview
+
+If the user gives a short prompt (e.g., *"소고기츄 상세페이지 만들어줘"*, *"새로 수입한 고양이 화장실 상세페이지 짜줘"*), **do NOT jump straight into HTML**. Run a concise, structured Grill-Me interview in plain Korean (**maximum 4–5 bite-sized questions per round, 2 rounds max**) until you have enough verified facts:
+
+### Round 1 (Scope, Category & Positioning)
+1. **상품명 & 카테고리**: 어떤 상품인가요? (예: 강아지/고양이 간식·개껌·캔 / 배변패드·모래 / 수입 용품·식기·캐리어 / 울타리·하우스)
+2. **브랜드 & 공급 용도**: 브랜드명(예: 굿프랜드, 도모다찌, 덱사스, 메이크슈어 등)과 **도매 공급용(가격·배송 문구 제외, 기본값)**으로 만들지, 자사몰 상단 배너도 따로 뽑을지 알려주세요.
+3. **옵션(SKU) 구성**: 단일 상품인가요, 아니면 사이즈/맛/컬러가 여러 개인가요? (예: 8p/20p/24p, 4컬러 등)
+4. **현재 보유한 사진/자료**: 지금 가지고 계신 사진(단색 배경 누끼, 패키지 파일, 공장 스펙표 등)이 있으면 채팅에 올려주시거나 파일 위치를 알려주세요. *(외부 파일은 `AGENTS.md` 규칙에 따라 반드시 `input/<product-slug>/`로 복사한 뒤 작업합니다.)*
+5. **경쟁사·리뷰 조사 (선택)**: 바로 내장된 고퀄 디자인 패턴으로 기획에 들어갈까요, 아니면 시작 전에 경쟁사 상품/리뷰 조사도 함께 진행할까요? *(기본: 생략하고 바로 기획)*
+
+### Round 2 (Specs, Persuasion Points & Legal Details — Ask Only What Is Still Missing)
+1. **핵심 강점 2~4가지**: 이 상품에서 고객에게 꼭 어필하고 싶은 포인트가 무엇인가요? (예: 대용량 소포장, 무향, 고단백, 저소음, 분리세척 등)
+2. **스펙 & 법적 표시 정보**: 원산지(제조국), 제조원, 중량/사이즈(cm), 원료·등록성분량(간식) 또는 재질(용품), 급여량/사용 권장 체중. *(아직 확정 안 된 항목은 "미정"이라고 답하시면 `[확인 필요]`로 깔끔하게 자리만 잡아둡니다.)*
+3. **인증서 / OEM 설비 정보 (선택)**: 상세페이지에 넣을 인증(HACCP, BRCGS, FDA, KC, 시험성적서 등)이 있나요?
+4. **권장 폭 규격**: 최신 표준 `1000px`(기본)으로 만들까요, 아니면 기존 오픈마켓 호환 `860px`로 맞출까요? *(나중에 둘 다 출력 가능합니다.)*
+
+---
+
+## Step 2: Optional Competitor & VOC Research (Skip Unless Requested)
+
+- **Default**: Skip this step and rely directly on the built-in 15-module Design DNA in `references/design-module-dna.md`.
+- **If the user opted in during Round 1**:
+  - Use Antigravity's built-in `browser` subagent to inspect 2–3 accessible competing Korean pet D2C detail pages (or user-provided links) and extract top buyer complaints (VOC) and differentiation gaps.
+  - Strictly obey anti-bot / CAPTCHA circuit breakers: NEVER attempt to bypass a CAPTCHA or bot wall; if blocked, ask the user for a link or screenshot and continue cleanly.
+
+---
+
+## Step 3: Section Blueprint & AI Studio Prompt Package
+
+Present a clean, scannable Korean blueprint BEFORE coding:
+1. **Overall Visual Direction**: Propose a cohesive 4-color palette harmonized with the product's actual packaging + typography pairing (max 2 font families).
+2. **Section-by-Section Plan (8–12 Modules)**: Map each section to its DNA module ID (`M01`–`M15`), key Korean headline draft, and surface/background rhythm (ensuring zero jarring color jumps).
+3. **Photo Plan & Copy-Paste AI Prompts**:
+   - Clearly separate **White-Background Cutouts Used As-Is** (size ruler `M10`, anatomy callout `M09`, SKU cards `M11`) from the **2–4 Studio Scenes** that benefit from external AI relighting.
+   - Output ready-to-paste **English Relighting-Only prompts** (from `references/ai-photo-qc.md`) inside standalone fenced ` ```text ` code blocks, specifying which reference image to attach, recommended aspect ratio (`3:4` / `4:5`), and target filename (`assets/01-hero.jpg`, `assets/02-mood.jpg`, etc.).
+   - **Do NOT push unsolicited smartphone re-shooting instructions** — only share practical shooting tips if the user asks how to take better source photos.
+
+Ask the user: *"이 기획안대로 바로 1차 웹 시안을 띄워드릴까요, 아니면 먼저 AI 사진 2~3장을 뽑아오신 뒤 검수하고 시작할까요?"* (If they want to see layout/copy first, build immediately with clean labeled visual placeholders so photos drop in seamlessly later.)
+
+---
+
+## Step 4: Mandatory 5-Point AI Photo Visual QC Gate
+
+Whenever the user provides AI-generated (or original) photos:
+1. Copy external files cleanly into `input/<product-slug>/` (never modify/delete originals) and copy approved working images into `output/detail-pages/<product-slug>/assets/`.
+2. **Inspect EVERY returned AI photo with `read_file`** against all 5 criteria in `references/ai-photo-qc.md`:
+   - Product fidelity (zero invented/mutated treat shapes or missing hardware details)
+   - Anti-AI realism (no glossy wet "AI food sheen" on dry treats, no plastic CGI walls)
+   - Korean label & logo legibility (zero garbled Hangul)
+   - Pet safety & prop hygiene (zero garlic, onion, chili, grapes, culinary herbs)
+   - Grounded contact shadows, top `35%` copy negative space, and source width `>= 800px`
+3. Report a candid Korean verdict (**통과 / 조건부 통과 / 재생성 권장**) with exact observations. If a photo fails, immediately output a refined copy-paste English prompt targeting that exact defect. If only the front package label softened slightly on an otherwise perfect straight-on shot, offer to cleanly composite the crisp original front label using Pillow.
+
+---
+
+## Step 5: HTML/CSS/SVG Modular Assembly & Live Dev Preview
+
+Create the working project inside `output/detail-pages/<product-slug>/`:
+
+```text
+output/detail-pages/<product-slug>/
+├── index.html          # Semantic single-column detail page (<main class="dp-canvas">)
+├── styles.css          # Cohesive 4-color tokens, mobile-first typography, subtle textures
+├── assets/             # Approved studio scenes, white-bg cutouts, brand logos, custom SVGs
+└── listing-copy.txt    # Reseller-ready #hashtags, 1-line summary, and bulleted specs
+```
+
+### Mandatory Coding & Craft Rules
+1. **Single Root Container**: Wrap the entire page in `<main class="dp-canvas">` with `width: var(--canvas-w, 1000px);` and wrap every visual section in `<section class="dp-section" data-cut-after="true">` so both the live preview cut-line overlay and the 3x exporter detect exact section seams automatically.
+2. **Typography & Local/Web Fonts**:
+   - Load `Pretendard` (and optionally `NanumSquareRound` for warm treat display) via clean `@font-face` or CDN `<link>` with full Korean system fallbacks (`"Malgun Gothic"`, `"Apple SD Gothic Neo"`, `sans-serif`).
+   - Enforce the mobile-first typography floor from `references/design-module-dna.md` (`body >= 30px`, `tables/legal >= 24px`, `disclaimers >= 20px` on `1000px` canvas).
+3. **Zero 425-Class Anti-Patterns**:
+   - Zero floating cutouts with fake elliptical CSS drop shadows.
+   - Zero abrupt multi-template color clashes (keep OEM/certification blocks in the SAME brand palette!).
+   - Zero slash-mashed cautions or >3-line centered text walls.
+   - Zero decorative emojis (`⚡`, `🚀`, `✨`, `✅`, `❌`) — use clean inline SVGs.
+   - Zero Korean typos/spacing errors or spec contradictions across sections.
+4. **Launch Live Dev Preview (Default!)**:
+   - Start `scripts/preview_server.py` as a background daemon:
+     ```bash
+     uv run python .agents/skills/pet-detail-page/scripts/preview_server.py "output/detail-pages/<product-slug>"
+     ```
+   - Give the user the clickable `http://127.0.0.1:<port>/` link (or open it in the built-in browser if helpful) and briefly explain the top toolbar buttons in plain Korean:
+     - **PC 1000px / PC 860px / 모바일 375px 축소**: Check desktop and real phone readability instantly.
+     - **슬라이스 경계 보기**: Inspect exact red dashed cut lines before exporting.
+     - **자동 새로고침**: Every copy/layout tweak they request updates live in seconds.
+
+---
+
+## Step 6: 3x Supersampled Export & Mobile Visual Self-Audit
+
+When the user says they are ready to export (`내보내줘`, `이미지로 저장해줘`, `슬라이스해줘`):
+
+1. **Ensure Playwright Is Available (Auto-Uses Installed Chrome / Edge)**:
+   - `export_detail_page.py` automatically falls back to system Google Chrome or Microsoft Edge (pre-installed on Windows), so you normally do NOT need a 150MB browser download.
+   - Run directly via `uv run --with playwright` (or install the group once via `uv sync --group crawler`). Only run `uv run playwright install chromium` if neither Chrome nor Edge is installed on the machine.
+2. **Run 3x Supersampled Export & Safe-Boundary Slicing**:
+   ```bash
+   uv run --with playwright python .agents/skills/pet-detail-page/scripts/export_detail_page.py "output/detail-pages/<product-slug>" --width 1000 --scale 3 --format jpg --also-retina --full-image
+   ```
+   - Pass `--width 860` if the user wants legacy ESMPlus/SmartStore 860px width (or run twice for both `export_1000px/` and `export_860px/`).
+   - Pass `--format png` or `--format both` if the user explicitly wants lossless PNG files alongside 4:4:4 quality-94 JPEGs.
+3. **Mandatory Final Visual Audit Before Reporting Done**:
+   - Inspect `export_manifest.json` (verify zero broken images, check any low-res image warnings, confirm every file is `> 0` bytes).
+   - Open `qa_mobile_375px_preview.png` AND at least the Hero slice (`01.jpg`) + Legal Spec slice (last `.jpg`) via `read_file` to verify:
+     - All Korean text is crisp and readable even at 375px mobile width.
+     - Zero text/element slicing accidents at slice boundaries.
+     - Zero visual seams or 425-class defects.
+   - If any issue appears, fix the HTML/CSS, re-run export, and re-verify before handing off.
+4. **Deliverable Summary (Plain Korean)**:
+   - Provide clickable `file://` links to:
+     - Exported slice folder (`export_1000px/01.jpg` ~ `NN.jpg`) + slice count & total height
+     - Optional 2x Retina ultra-HD folder (`retina_2000px/`) and single master image (`full_master_1000px.jpg`)
+     - Reseller copy sheet (`listing-copy.txt` with `#해시태그` and specs)
+     - Reminder of any remaining `[확인 필요]` placeholders if specs were not yet finalized.
