@@ -219,12 +219,12 @@ def build_wide_face_panel(panel_id: str, x_offset: float) -> str:
     <!-- Mid-right flat SVG puppy resting happily on crisp white quilted pee pad -->
     {puppy_svg}
 
-    <!-- Clean bottom spec typography balanced symmetrically around x=125mm -->
+    <!-- Clean bottom spec typography: full-width left/right grid split aligned with x=20..230 -->
     <g id="{p}_bottom_specs">
-      <text x="141" y="409.5" text-anchor="end" fill="{C_ESPRESSO}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="13.8" font-weight="800" letter-spacing="-0.2">소형 40×50cm</text>
-      <line x1="149" y1="392.0" x2="149" y2="417.5" stroke="{C_ESPRESSO}" stroke-width="0.55" stroke-linecap="round"/>
-      <text x="179" y="406.5" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="16.2" font-weight="800" letter-spacing="-0.3">100매</text>
-      <text x="179" y="416.2" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'PretendardBold', 'NanumSquareRoundB', sans-serif" font-size="5.8" font-weight="700">20g · SAP 2g</text>
+      <text x="22" y="408.0" text-anchor="start" fill="{C_ESPRESSO}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="14.8" font-weight="800" letter-spacing="-0.25">소형 40×50cm</text>
+      <text x="22" y="418.2" text-anchor="start" fill="{C_ESPRESSO}" font-family="'PretendardSemiBold', 'NanumSquareRoundB', sans-serif" font-size="6.0" font-weight="600">20g · SAP 2g · 무향</text>
+
+      <text x="228" y="415.0" text-anchor="end" fill="{C_ESPRESSO}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="22.0" font-weight="800" letter-spacing="-0.4">100매</text>
     </g>
   </g>'''
 
@@ -363,8 +363,8 @@ def build_right_side_gusset(x_offset: float = 630.0) -> str:
       <!-- Column divider -->
       <line x1="40.5" y1="279.5" x2="40.5" y2="350.5" stroke="{C_ESPRESSO}" stroke-width="0.26" stroke-dasharray="1.0 1.4"/>
 
-      <!-- Row labels -->
-      <g fill="{C_ORANGE}" font-family="'PretendardBold', sans-serif" font-size="3.7" font-weight="700">
+      <!-- Row labels (strict 3-color dark ink Bold for crisp legal readability) -->
+      <g fill="{C_ESPRESSO}" font-family="'PretendardBold', sans-serif" font-size="3.7" font-weight="700">
         <text x="19.5" y="285.3">제품명</text>
         <text x="19.5" y="294.3">품목/용도</text>
         <text x="19.5" y="303.3">규격/매수</text>
@@ -373,8 +373,8 @@ def build_right_side_gusset(x_offset: float = 630.0) -> str:
         <text x="19.5" y="335.3">제조연월일</text>
         <text x="19.5" y="345.8">수입·판매원</text>
       </g>
-      <!-- Row values -->
-      <g fill="{C_ESPRESSO}" font-family="'PretendardSemiBold', sans-serif" font-size="3.7" font-weight="600">
+      <!-- Row values (Regular weight for clean hierarchy against Bold labels) -->
+      <g fill="{C_ESPRESSO}" font-family="'PretendardRegular', sans-serif" font-size="3.7" font-weight="400">
         <text x="43.0" y="285.3">굿데이 패드 (소형)</text>
         <text x="43.0" y="294.3">반려동물용 배변패드 (무향)</text>
         <text x="43.0" y="303.3">40×50cm (흡수면 34×43cm) · 100매</text>
