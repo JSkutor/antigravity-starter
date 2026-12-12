@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 62" width="120" height="62">
+  <g id="ean13-barcode">
+    <rect x="0" y="0" width="120" height="62" rx="4" fill="#FFFFFF"/>
+    <rect x="15.00" y="6.00" width="1.00" height="45.00" fill="#4E3629"/>
+    <rect x="17.00" y="6.00" width="1.00" height="45.00" fill="#4E3629"/>
+    <rect x="19.00" y="6.00" width="2.00" height="40.00" fill="#4E3629"/>
+    <rect x="22.00" y="6.00" width="3.00" height="40.00" fill="#4E3629"/>
+    <rect x="26.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="29.00" y="6.00" width="3.00" height="40.00" fill="#4E3629"/>
+    <rect x="35.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="37.00" y="6.00" width="2.00" height="40.00" fill="#4E3629"/>
+    <rect x="41.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="45.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="47.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="50.00" y="6.00" width="3.00" height="40.00" fill="#4E3629"/>
+    <rect x="55.00" y="6.00" width="2.00" height="40.00" fill="#4E3629"/>
+    <rect x="59.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="61.00" y="6.00" width="1.00" height="45.00" fill="#4E3629"/>
+    <rect x="63.00" y="6.00" width="1.00" height="45.00" fill="#4E3629"/>
+    <rect x="65.00" y="6.00" width="2.00" height="40.00" fill="#4E3629"/>
+    <rect x="68.00" y="6.00" width="2.00" height="40.00" fill="#4E3629"/>
+    <rect x="72.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="77.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="79.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="81.00" y="6.00" width="3.00" height="40.00" fill="#4E3629"/>
+    <rect x="86.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="89.00" y="6.00" width="3.00" height="40.00" fill="#4E3629"/>
+    <rect x="93.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="95.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="100.00" y="6.00" width="3.00" height="40.00" fill="#4E3629"/>
+    <rect x="104.00" y="6.00" width="1.00" height="40.00" fill="#4E3629"/>
+    <rect x="107.00" y="6.00" width="1.00" height="45.00" fill="#4E3629"/>
+    <rect x="109.00" y="6.00" width="1.00" height="45.00" fill="#4E3629"/>
+    <g fill="#4E3629" font-family="'NanumSquareRoundB', 'Apple SD Gothic Neo', monospace" font-size="9.2" font-weight="700" text-anchor="middle">
+      <text x="9.5" y="55.5">8</text>
+      <text x="39.0" y="55.5" letter-spacing="1.6">809701</text>
+      <text x="85.5" y="55.5" letter-spacing="1.6">234569</text>
+    </g>
+  </g>
+</svg>

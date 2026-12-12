@@ -37,12 +37,13 @@ A plug-and-play Antigravity workspace built so non-developers (especially on Win
 - `.local_env.json` — Auto-generated local machine profile written by `init` (ignored by Git).
 - `.agents/skills/` — Skill definitions managed by this kit.
 - `scripts/` — Kit maintenance utilities (`health_check.py`, `update_kit.py`).
+- `shared/` — Read-only shared project deliverables and templates distributed by the maintainer via `update` (copy into `output/` before editing).
 
 ## Execution & Privacy Model
 
 - **Turbo / Streamlined Execution Friendly**: Works cleanly with `always-proceed` tool execution and `allow` (or `ask`) **Non-Workspace File Access**. Do not set Non-Workspace File Access to `deny`, as copying external user files into `input/`, reading `uv` caches, and searching past sessions (`~/.gemini/antigravity`) require read access outside the workspace folder.
 - **Non-Destructive File Isolation**: `AGENTS.md` forbids modifying or deleting existing files outside the workspace, copies external inputs into `input/` before processing, and writes deliverables to `output/` (allowing explicit non-overwriting copies to external folders such as Desktop when requested).
-- **Strict Allowlist `.gitignore`**: Everything in this directory is ignored by default (`*`). Only kit system files (`AGENTS.md`, `pyproject.toml`, `uv.lock`, `.python-version`, `.agents/`, `scripts/`) are tracked by Git.
+- **Strict Allowlist `.gitignore`**: Everything in this directory is ignored by default (`*`). Only kit system files (`AGENTS.md`, `pyproject.toml`, `uv.lock`, `.python-version`, `.agents/`, `scripts/`, `shared/`) are tracked by Git.
 
 ## Maintainer Configuration
 

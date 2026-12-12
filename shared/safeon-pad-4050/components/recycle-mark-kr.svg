@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 125" width="110" height="125" fill="none">
+  <title>Korean Recycling Mark (분리배출 비닐류 LDPE)</title>
+
+  <!-- Official Korean triangular chasing-arrows recycling mark: exact parallel equilateral ribbon rotated 0/120/240 around (55, 58) -->
+  <g id="chasing-arrows" fill="#4E3629">
+    <!-- Arrow 1 (Bottom-left corner -> bottom edge pointing right) -->
+    <path d="M 27.3 52.7
+             L 16.4 71.5
+             Q 8.8 84.7 24.0 84.7
+             L 45.5 84.7
+             L 45.5 88.0
+             C 45.5 88.8 46.4 89.2 47.0 88.7
+             L 56.2 81.6
+             C 56.8 81.1 56.8 80.7 56.2 80.2
+             L 47.0 73.1
+             C 46.4 72.6 45.5 73.0 45.5 73.8
+             L 45.5 77.1
+             L 26.3 77.1
+             Q 21.9 77.1 24.1 73.3
+             L 33.8 56.5
+             Z"/>
+    <!-- Arrow 2 (Bottom-right corner -> right slope pointing up-left) -->
+    <path transform="rotate(240 55 58)" d="M 27.3 52.7
+             L 16.4 71.5
+             Q 8.8 84.7 24.0 84.7
+             L 45.5 84.7
+             L 45.5 88.0
+             C 45.5 88.8 46.4 89.2 47.0 88.7
+             L 56.2 81.6
+             C 56.8 81.1 56.8 80.7 56.2 80.2
+             L 47.0 73.1
+             C 46.4 72.6 45.5 73.0 45.5 73.8
+             L 45.5 77.1
+             L 26.3 77.1
+             Q 21.9 77.1 24.1 73.3
+             L 33.8 56.5
+             Z"/>
+    <!-- Arrow 3 (Top apex -> left slope pointing down-left) -->
+    <path transform="rotate(120 55 58)" d="M 27.3 52.7
+             L 16.4 71.5
+             Q 8.8 84.7 24.0 84.7
+             L 45.5 84.7
+             L 45.5 88.0
+             C 45.5 88.8 46.4 89.2 47.0 88.7
+             L 56.2 81.6
+             C 56.8 81.1 56.8 80.7 56.2 80.2
+             L 47.0 73.1
+             C 46.4 72.6 45.5 73.0 45.5 73.8
+             L 45.5 77.1
+             L 26.3 77.1
+             Q 21.9 77.1 24.1 73.3
+             L 33.8 56.5
+             Z"/>
+  </g>
+
+  <!-- Centered category text sitting cleanly in the widest open zone of the triangle -->
+  <text x="55" y="67.5" text-anchor="middle" font-family="NanumSquareRoundEB, 'NanumSquareRound', sans-serif" font-weight="800" font-size="12.8" letter-spacing="-0.2" fill="#4E3629">비닐류</text>
+
+  <!-- Material resin code underneath -->
+  <text x="55" y="110.5" text-anchor="middle" font-family="NanumSquareRoundEB, 'NanumSquareRound', sans-serif" font-weight="800" font-size="15.5" letter-spacing="1.2" fill="#4E3629">LDPE</text>
+</svg>

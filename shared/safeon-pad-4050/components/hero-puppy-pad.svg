@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 376" width="484" height="376">
+  <!-- Layer 1: Perspective Pee Pad -->
+  <g id="pee-pad">
+    <!-- Outer soft-cornered pure white pad border -->
+    <path
+      d="M 118 244 L 441 279 Q 452 281 445 289 L 363 356 Q 357 361 346 359 L 21 318 Q 10 316 18 308 L 106 247 Q 112 243 118 244 Z"
+      fill="#FFFFFF"
+    />
+    <!-- Subtle quilted grid inside pad (strict 3-color fine dashed espresso stitch) -->
+    <g id="pad-grid" fill="none" stroke="#4E3629" stroke-width="1.1" stroke-dasharray="3.5 4.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Quilted inner perimeter -->
+      <path d="M 129 262 L 397 292 L 346 332 L 72 299 Z" />
+      <!-- Horizontal perspective rows -->
+      <line x1="115" y1="271" x2="384" y2="302" />
+      <line x1="101" y1="280" x2="371" y2="312" />
+      <line x1="87" y1="290" x2="359" y2="322" />
+      <!-- Diagonal perspective columns -->
+      <line x1="156" y1="265" x2="100" y2="302" />
+      <line x1="183" y1="268" x2="127" y2="306" />
+      <line x1="210" y1="271" x2="155" y2="309" />
+      <line x1="237" y1="274" x2="182" y2="312" />
+      <line x1="264" y1="277" x2="209" y2="315" />
+      <line x1="291" y1="280" x2="237" y2="319" />
+      <line x1="317" y1="283" x2="264" y2="322" />
+      <line x1="344" y1="286" x2="291" y2="325" />
+      <line x1="371" y1="289" x2="319" y2="329" />
+    </g>
+    <!-- Crisp dark-brown inner perspective frame -->
+    <path
+      d="M 123 254 L 417 288 Q 423 289 419 293 L 357 344 Q 354 347 349 346 L 46 308 Q 40 307 44 303 L 116 256 Q 119 253 123 254 Z"
+      fill="none"
+      stroke="#4E3629"
+      stroke-width="6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- Layer 2: Puppy (NO white sticker halo; dark-brown outline sits directly on orange) -->
+  <g id="puppy">
+    <!-- 2A. Upturned stubby tail behind rump -->
+    <path
+      id="tail"
+      d="M 386 252 C 392 228 401 218 411 219 C 424 220 430 241 419 266 C 410 284 390 293 368 289"
+      fill="#FFFFFF"
+      stroke="#4E3629"
+      stroke-width="9.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- 2B. Seamless unified puppy silhouette (centerline-accurate stroke) -->
+    <path
+      id="puppy-body"
+      d="M 181 53
+         C 162 43 135 46 118 66
+         C 100 88 104 124 124 150
+         C 136 167 152 177 161 185
+         C 165 192 158 208 147 226
+         C 135 247 127 264 133 278
+         C 141 291 163 291 181 279
+         C 183 295 199 302 218 299
+         C 236 296 249 285 257 275
+         C 257 292 270 301 291 300
+         C 316 300 340 299 356 295
+         C 378 289 388 269 386 243
+         C 383 214 364 196 342 188
+         C 356 173 353 148 340 120
+         C 321 80 286 43 232 42
+         C 210 41 193 46 181 53 Z"
+      fill="#FFFFFF"
+      stroke="#4E3629"
+      stroke-width="9.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- 2C. Interior contour strokes -->
+    <!-- Gentle snout-to-brow tuck -->
+    <path
+      d="M 181 53 C 184 55 186 57 188 59"
+      fill="none"
+      stroke="#4E3629"
+      stroke-width="9.5"
+      stroke-linecap="round"
+    />
+    <!-- Front paw separation stroke (left vs right front paw) -->
+    <path
+      d="M 214 229 C 197 244 182 261 181 279"
+      fill="none"
+      stroke="#4E3629"
+      stroke-width="9.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Curled seated hind thigh C-curve -->
+    <path
+      d="M 257 275 C 260 257 277 246 302 249"
+      fill="none"
+      stroke="#4E3629"
+      stroke-width="9.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- 2D. Big Plump Teardrop Floppy Ear (open top root + Hermès Orange accent inner patch) -->
+    <g id="floppy-ear">
+      <!-- Hermès Orange inner fill with crisp white margin (strict 3-color palette) -->
+      <path
+        d="M 299 105
+           C 308 104 319 117 328 138
+           C 337 158 340 175 329 185
+           C 316 196 292 195 280 183
+           C 270 172 272 150 283 125
+           C 289 112 293 106 299 105 Z"
+        fill="#F37021"
+      />
+      <!-- Open-top dark-brown ear contour smoothly rejoining right head edge -->
+      <path
+        d="M 279 117
+           C 265 141 259 170 270 189
+           C 282 207 312 210 332 196
+           C 339 191 344 186 348 180"
+        fill="none"
+        stroke="#4E3629"
+        stroke-width="9.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+
+    <!-- 2E. Facial Features: Nose, w-Smile, Peaceful Closed Downward Eye -->
+    <g id="face">
+      <!-- Rounded dark-brown oval button nose -->
+      <ellipse
+        cx="156"
+        cy="62"
+        rx="13.5"
+        ry="10.2"
+        transform="rotate(32 156 62)"
+        fill="#4E3629"
+      />
+      <!-- Classic w / omega happy smile connected down from nose -->
+      <path
+        d="M 154 70 L 150 85"
+        fill="none"
+        stroke="#4E3629"
+        stroke-width="8"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 133 81 C 135 90 145 92 150 84 C 151 100 166 110 181 100"
+        fill="none"
+        stroke="#4E3629"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <!-- Peaceful blissful closed downward U-curve eye -->
+      <path
+        d="M 214 90 C 212 104 224 112 237 108"
+        fill="none"
+        stroke="#4E3629"
+        stroke-width="9"
+        stroke-linecap="round"
+      />
+    </g>
+  </g>
+
+  <!-- Layer 3: 3 Sparkle Dashes above-right of head -->
+  <g id="sparkles" fill="none" stroke="#FFFFFF" stroke-width="9.5" stroke-linecap="round">
+    <line x1="351" y1="30" x2="341" y2="56" />
+    <line x1="387" y1="54" x2="362" y2="72" />
+    <line x1="397" y1="97" x2="370" y2="98" />
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 90" width="300" height="90" fill="none">
+  <title>Usage Steps Illustration (패드 깔기 · 반려동물 사용 · 사용 후 배출)</title>
+
+  <!-- STEP 1 (x=10..90): Flat unfolded pee pad with placement arrows -->
+  <g id="step-1-lay-pad" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#F37021" stroke-width="2.5">
+      <line x1="36" y1="14" x2="36" y2="30"/>
+      <polyline points="31,25 36,30.5 41,25"/>
+      <line x1="64" y1="14" x2="64" y2="30"/>
+      <polyline points="59,25 64,30.5 69,25"/>
+    </g>
+    <path d="M22 41 L78 41 C79.8 41 81.2 42.2 81.6 43.9 L86.5 68.5 C86.9 70.6 85.3 72.5 83.2 72.5 L16.8 72.5 C14.7 72.5 13.1 70.6 13.5 68.5 L18.4 43.9 C18.8 42.2 20.2 41 22 41 Z" fill="#FFFFFF" stroke="#4E3629" stroke-width="2.6"/>
+    <path d="M26.5 47 L73.5 47 L77.2 66.5 L22.8 66.5 Z" fill="#FFFFFF" stroke="#F37021" stroke-width="1.5" stroke-dasharray="3.5 2.5"/>
+    <g stroke="#F37021" stroke-width="1.1" stroke-dasharray="2 3">
+      <line x1="31" y1="56.8" x2="69" y2="56.8"/>
+      <line x1="39.5" y1="49" x2="37.5" y2="64.5"/>
+      <line x1="50" y1="49" x2="50" y2="64.5"/>
+      <line x1="60.5" y1="49" x2="62.5" y2="64.5"/>
+    </g>
+  </g>
+
+  <!-- STEP 2 (x=110..190): Cute simplified puppy sitting on pee pad -->
+  <g id="step-2-pet-use" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M123 53 L177 53 C178.6 53 179.9 54.1 180.3 55.6 L184.8 71.5 C185.3 73.4 183.9 75.5 181.9 75.5 L118.1 75.5 C116.1 75.5 114.7 73.4 115.2 71.5 L119.7 55.6 C120.1 54.1 121.4 53 123 53 Z" fill="#FFFFFF" stroke="#4E3629" stroke-width="2.6"/>
+    <path d="M127.5 58 L172.5 58 L175.6 70.5 L124.4 70.5 Z" fill="#FFFFFF" stroke="#F37021" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+    <g stroke="#F37021" stroke-width="2.2">
+      <line x1="173" y1="41" x2="177.5" y2="37.5"/>
+      <line x1="176" y1="47" x2="181.5" y2="46.5"/>
+    </g>
+    <g id="mini-puppy">
+      <g fill="#4E3629" stroke="#4E3629" stroke-width="5.2">
+        <path d="M161 52 C167 49 170 43.5 167.5 39.5 C165.5 37 162.5 39 162 42.5 C161.5 45.5 159.5 48 157 49 Z"/>
+        <path d="M139 40 C137 46 135 55 136 62 C136.5 64.8 139.2 66 142 66 L158.5 66 C162.5 66 165.2 62.5 164.5 57.5 C163.5 50 158.5 44 152.5 40 Z"/>
+        <path d="M135.5 23.5 C135.5 18 140.5 14.5 147 14.5 C154 14.5 158.5 18.8 158.5 25 C158.5 31.5 154 36.2 147.2 36.5 C140.8 36.8 136 33.8 134 30.2 C132.2 28.5 132.8 25.2 135.5 23.5 Z"/>
+      </g>
+      <g fill="#FFFFFF" stroke="none">
+        <path d="M161 52 C167 49 170 43.5 167.5 39.5 C165.5 37 162.5 39 162 42.5 C161.5 45.5 159.5 48 157 49 Z"/>
+        <path d="M139 40 C137 46 135 55 136 62 C136.5 64.8 139.2 66 142 66 L158.5 66 C162.5 66 165.2 62.5 164.5 57.5 C163.5 50 158.5 44 152.5 40 Z"/>
+        <path d="M135.5 23.5 C135.5 18 140.5 14.5 147 14.5 C154 14.5 158.5 18.8 158.5 25 C158.5 31.5 154 36.2 147.2 36.5 C140.8 36.8 136 33.8 134 30.2 C132.2 28.5 132.8 25.2 135.5 23.5 Z"/>
+      </g>
+      <path d="M138.8 38.8 C143 40.8 148.5 41 153 39.2" stroke="#F37021" stroke-width="3.2"/>
+      <path d="M148.5 23.5 C151.8 22.8 155.5 25.2 156.5 30.2 C157.3 34.4 155.4 37.8 152.2 37.8 C149 37.8 147.2 34.6 147.2 30.4 C147.2 26.8 147.4 24 148.5 23.5 Z" fill="#F37021" stroke="#4E3629" stroke-width="2.4"/>
+      <circle cx="141.5" cy="24.5" r="1.9" fill="#4E3629"/>
+      <ellipse cx="134.2" cy="26.5" rx="2.1" ry="1.6" fill="#4E3629"/>
+      <path d="M144.5 55 L144.5 65.5" stroke="#4E3629" stroke-width="2.2"/>
+      <path d="M153.5 56 C155.8 56 157.5 58 157.5 60.8 C157.5 63.2 156 65.2 153.5 65.5" stroke="#4E3629" stroke-width="2.2"/>
+    </g>
+  </g>
+
+  <!-- STEP 3 (x=210..290): Lidded waste bin with folded pad dropping cleanly inside -->
+  <g id="step-3-dispose" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Opened tilted waste bin lid aligned with Step 1-2 top visual line -->
+    <g transform="translate(229, 43) rotate(-56)">
+      <rect x="-2" y="-6.2" width="34" height="6.2" rx="3" fill="#FFFFFF" stroke="#4E3629" stroke-width="2.5"/>
+      <path d="M10.5 -6.2 L10.5 -9.5 C10.5 -10.8 11.5 -11.8 12.8 -11.8 L18.2 -11.8 C19.5 -11.8 20.5 -10.8 20.5 -9.5 L20.5 -6.2" fill="none" stroke="#4E3629" stroke-width="2.3"/>
+    </g>
+    <!-- Folded used pad hovering cleanly above the open bin -->
+    <g transform="translate(261, 18.5) rotate(12)">
+      <rect x="-11" y="-6.5" width="22" height="13" rx="3" fill="#FFFFFF" stroke="#4E3629" stroke-width="2.4"/>
+      <line x1="-10" y1="0" x2="10" y2="0" stroke="#F37021" stroke-width="1.5"/>
+    </g>
+    <!-- Orange drop-in arrow pointing cleanly into bin mouth -->
+    <g stroke="#F37021" stroke-width="2.4">
+      <line x1="256.5" y1="29" x2="256.5" y2="38.5"/>
+      <polyline points="252.5,34.8 256.5,39 260.5,34.8"/>
+    </g>
+    <!-- Tapered waste bin body -->
+    <path d="M231 44 L273 44 L268.5 75.5 C268.1 78.1 265.9 80 263.3 80 L240.7 80 C238.1 80 235.9 78.1 235.5 75.5 Z" fill="#FFFFFF" stroke="#4E3629" stroke-width="2.6"/>
+    <line x1="228.5" y1="44" x2="275.5" y2="44" stroke="#4E3629" stroke-width="2.8"/>
+    <g stroke="#F37021" stroke-width="2">
+      <line x1="243.5" y1="52.5" x2="245" y2="72"/>
+      <line x1="252" y1="52.5" x2="252" y2="72"/>
+      <line x1="260.5" y1="52.5" x2="259" y2="72"/>
+    </g>
+  </g>
+</svg>

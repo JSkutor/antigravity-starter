@@ -20,6 +20,7 @@ Use this skill when the user asks to update the kit, check for new skills, or pu
 - `README.md`
 - `.agents/` (including pruning obsolete kit files removed upstream)
 - `scripts/`
+- `shared/` (read-only shared deliverables/templates from the maintainer — always copy to `output/` before editing)
 
 It NEVER modifies or deletes user data in `input/`, `output/`, `apps/`, `extensions/`, `.venv/`, or `.local_env.json`.
 

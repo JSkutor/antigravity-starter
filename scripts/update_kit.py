@@ -11,10 +11,11 @@ Updates ONLY kit-owned files from the upstream GitHub repository:
   - README.md
   - .agents/
   - scripts/
+  - shared/
 
 Never touches personal user folders (input/, output/, apps/, extensions/, .venv/, .local_env.json).
 Works both with Git (`git pull --ff-only`) and without Git (downloads GitHub archive zip,
-including cleanup of removed/renamed kit files inside .agents/ and scripts/).
+including cleanup of removed/renamed kit files inside .agents/, scripts/, and shared/).
 """
 
 import argparse
@@ -43,7 +44,7 @@ KIT_FILES = {
     "uv.lock",
     "README.md",
 }
-KIT_DIRS = {".agents", "scripts"}
+KIT_DIRS = {".agents", "scripts", "shared"}
 IGNORED_NAMES = {
     "__pycache__",
     ".DS_Store",

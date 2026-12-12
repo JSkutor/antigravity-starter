@@ -16,6 +16,8 @@
 !/scripts/**
 !/.agents/
 !/.agents/**
+!/shared/
+!/shared/**
 
 # Always re-ignore Python bytecode, caches, and local machine state inside allowed dirs
 __pycache__/

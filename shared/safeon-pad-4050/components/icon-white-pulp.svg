@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>White Fluff Pulp Icon (백색 펄프)</title>
+  <!-- Top solid pure-white isometric soft sheet (softly rounded corners) -->
+  <path fill="#FFFFFF" d="M29.6 12.2 Q32 11.0 34.4 12.2 L52.4 21.4 Q54.8 22.6 52.4 23.8 L34.4 33.0 Q32 34.2 29.6 33.0 L11.6 23.8 Q9.2 22.6 11.6 21.4 Z"/>
+  <!-- Two matching lower isometric sheet V-chevron outlines -->
+  <g stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 31.6 L32 42.4 L53 31.6"/>
+    <path d="M11 40.4 L32 51.2 L53 40.4"/>
+  </g>
+</svg>

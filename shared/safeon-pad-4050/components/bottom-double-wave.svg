@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 180" width="250" height="180">
+  <title>Clean Single Bottom Wave (Strict 3-Color Packaging Palette)</title>
+  <!-- Pure White bottom wave curve (#FFFFFF) — crest (64.9, 9.5), trough (191.1, 24.3) -->
+  <path fill="#FFFFFF" d="M0 19.5 C12.9 14.4 30.2 9.5 64.9 9.5 C112.7 9.5 136.2 24.3 191.1 24.3 C205.2 24.3 238.9 19.5 250 15.2 L250 180 L0 180 Z"/>
+</svg>
