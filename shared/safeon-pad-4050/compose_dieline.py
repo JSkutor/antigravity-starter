@@ -170,6 +170,7 @@ def build_wide_face_panel(panel_id: str, x_offset: float) -> str:
     p = panel_id.lower()
     wave_svg = place_component("bottom-double-wave.svg", f"{p}_bottom_wave", x=0.0, y=365.0, target_w=250.0)
     logo_svg = place_component("logo-goodfriend.svg", f"{p}_logo", x=97.0, y=145.5, target_w=56.0)
+    hero_title_svg = place_component("hero-title-cozy.svg", f"{p}_hero_title", x=20.0, y=198.5, target_w=210.0)
     puppy_svg = place_component("hero-puppy-pad.svg", f"{p}_puppy", x=101.5, y=271.0, target_w=137.0)
     icon_frag = place_component("icon-fragrance-free.svg", f"{p}_ico_frag", x=25.0, y=325.0, target_w=18.5)
     icon_pulp = place_component("icon-white-pulp.svg", f"{p}_ico_pulp", x=52.5, y=325.0, target_w=18.5)
@@ -181,7 +182,7 @@ def build_wide_face_panel(panel_id: str, x_offset: float) -> str:
 
     <!-- Top fold face (y=65..130mm) overhead quick-ID line (0 extra color plates) -->
     <g id="{p}_top_fold_label">
-      <text x="125" y="100.5" text-anchor="middle" fill="{C_WHITE}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="8.0" font-weight="800" letter-spacing="0.2">굿데이 패드  ·  소형 40×50cm  ·  100매</text>
+      <text x="125" y="100.5" text-anchor="middle" fill="{C_WHITE}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="8.0" font-weight="800" letter-spacing="0.2">코지 패드  ·  소형 40×50cm  ·  100매</text>
     </g>
 
     <!-- Clean single Pure White bottom wave (strict 3-color palette) -->
@@ -190,10 +191,8 @@ def build_wide_face_panel(panel_id: str, x_offset: float) -> str:
     <!-- Top-center brand logo (Deep Espresso Brown + Pure White, 56mm wide) -->
     {logo_svg}
 
-    <!-- Bold, generous hero typography (TmoneyRoundWindEB + Nunito) -->
-    <text x="125" y="208.5" text-anchor="middle" fill="{C_WHITE}" font-family="'NunitoBold', 'PretendardBold', sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.2">goodday · daily pee pad</text>
-    <text x="125" y="244.0" text-anchor="middle" fill="{C_WHITE}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="33.5" font-weight="800" letter-spacing="-0.6">굿데이 패드</text>
-    <text x="125" y="264.5" text-anchor="middle" fill="{C_WHITE}" font-family="'NunitoBold', 'PretendardBold', sans-serif" font-size="10.0" font-weight="700" letter-spacing="0.05">good care, comfort every day</text>
+    <!-- Bespoke editorial hero typography lockup (Candidate E: cozy. + 코지 패드 + framed tagline) -->
+    {hero_title_svg}
 
     <!-- Mid-left SAP pill + 3 optically balanced white benefit icons (unified 2-line labels) -->
     <g id="{p}_sap_badge">
@@ -240,7 +239,7 @@ def build_left_side_gusset(x_offset: float = 250.0) -> str:
     <rect x="9" y="142" width="112" height="276" rx="9" fill="{C_WHITE}"/>
 
     <!-- Card header -->
-    <text x="65" y="154.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'TmoneyRoundWindExtraBold', 'PretendardBold', sans-serif" font-size="5.4" font-weight="800" letter-spacing="0.2">goodday · 굿데이 패드</text>
+    <text x="65" y="154.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'TmoneyRoundWindExtraBold', 'PretendardBold', sans-serif" font-size="5.4" font-weight="800" letter-spacing="0.2">cozy · 코지 패드</text>
     <line x1="17" y1="159.5" x2="113" y2="159.5" stroke="{C_ESPRESSO}" stroke-width="0.28" stroke-dasharray="1.0 1.6"/>
 
     <!-- Section 1: 특징 -->
@@ -295,7 +294,7 @@ def build_left_side_gusset(x_offset: float = 250.0) -> str:
 
     <!-- Warm footer inside card -->
     <line x1="17" y1="386" x2="113" y2="386" stroke="{C_ESPRESSO}" stroke-width="0.28" stroke-dasharray="1.0 1.6"/>
-    <text x="65" y="397.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'NunitoBold', sans-serif" font-size="4.5" font-weight="700">good care, comfort every day</text>
+    <text x="65" y="397.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'NunitoBold', sans-serif" font-size="4.5" font-weight="700">daily comfort pee pad</text>
     <text x="65" y="406.0" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'PretendardBold', sans-serif" font-size="4.0" font-weight="700">GOOD FRIEND · 굿프랜드</text>
   </g>'''
 
@@ -316,7 +315,7 @@ def build_right_side_gusset(x_offset: float = 630.0) -> str:
     <rect x="9" y="142" width="112" height="276" rx="9" fill="{C_WHITE}"/>
 
     <!-- Card header -->
-    <text x="65" y="153.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'TmoneyRoundWindExtraBold', 'PretendardBold', sans-serif" font-size="5.4" font-weight="800" letter-spacing="0.2">goodday · 굿데이 패드</text>
+    <text x="65" y="153.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'TmoneyRoundWindExtraBold', 'PretendardBold', sans-serif" font-size="5.4" font-weight="800" letter-spacing="0.2">cozy · 코지 패드</text>
     <line x1="17" y1="158.0" x2="113" y2="158.0" stroke="{C_ESPRESSO}" stroke-width="0.28" stroke-dasharray="1.0 1.6"/>
 
     <!-- Section 1: 핵심 장점 (4단 안심 구조) -->
@@ -375,7 +374,7 @@ def build_right_side_gusset(x_offset: float = 630.0) -> str:
       </g>
       <!-- Row values (Regular weight for clean hierarchy against Bold labels) -->
       <g fill="{C_ESPRESSO}" font-family="'PretendardRegular', sans-serif" font-size="3.7" font-weight="400">
-        <text x="43.0" y="285.3">굿데이 패드 (소형)</text>
+        <text x="43.0" y="285.3">코지 패드 (소형)</text>
         <text x="43.0" y="294.3">반려동물용 배변패드 (무향)</text>
         <text x="43.0" y="303.3">40×50cm (흡수면 34×43cm) · 100매</text>
         <text x="43.0" y="312.3">부직포, 백색 플러프 펄프,</text>
