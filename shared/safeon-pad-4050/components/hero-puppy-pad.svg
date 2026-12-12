@@ -6,8 +6,8 @@
       d="M 118 244 L 441 279 Q 452 281 445 289 L 363 356 Q 357 361 346 359 L 21 318 Q 10 316 18 308 L 106 247 Q 112 243 118 244 Z"
       fill="#FFFFFF"
     />
-    <!-- Subtle quilted grid inside pad (strict 3-color fine dashed espresso stitch) -->
-    <g id="pad-grid" fill="none" stroke="#4E3629" stroke-width="1.1" stroke-dasharray="3.5 4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle quilted grid inside pad (strict 3-color ultra-fine dashed espresso stitch) -->
+    <g id="pad-grid" fill="none" stroke="#4E3629" stroke-width="0.85" stroke-dasharray="2.2 5.2" stroke-linecap="round" stroke-linejoin="round">
       <!-- Quilted inner perimeter -->
       <path d="M 129 262 L 397 292 L 346 332 L 72 299 Z" />
       <!-- Horizontal perspective rows -->

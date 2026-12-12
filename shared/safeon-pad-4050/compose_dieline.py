@@ -179,6 +179,11 @@ def build_wide_face_panel(panel_id: str, x_offset: float) -> str:
     <!-- Base Hermès Orange full vertical bleed (0..545mm) -->
     <rect x="0" y="0" width="250" height="545" fill="{C_ORANGE}"/>
 
+    <!-- Top fold face (y=65..130mm) overhead quick-ID line (0 extra color plates) -->
+    <g id="{p}_top_fold_label">
+      <text x="125" y="100.5" text-anchor="middle" fill="{C_WHITE}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="8.0" font-weight="800" letter-spacing="0.2">굿데이 패드  ·  소형 40×50cm  ·  100매</text>
+    </g>
+
     <!-- Clean single Pure White bottom wave (strict 3-color palette) -->
     {wave_svg}
 
@@ -186,11 +191,11 @@ def build_wide_face_panel(panel_id: str, x_offset: float) -> str:
     {logo_svg}
 
     <!-- Bold, generous hero typography (TmoneyRoundWindEB + Nunito) -->
-    <text x="125" y="208.5" text-anchor="middle" fill="{C_WHITE}" font-family="'NunitoBold', 'PretendardBold', sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.2">safeon · daily pee pad</text>
-    <text x="125" y="244.0" text-anchor="middle" fill="{C_WHITE}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="33.5" font-weight="800" letter-spacing="-0.6">세이프온 패드</text>
-    <text x="125" y="264.5" text-anchor="middle" fill="{C_WHITE}" font-family="'NunitoBold', 'PretendardBold', sans-serif" font-size="10.0" font-weight="700" letter-spacing="0.05">safe care, comfort every day</text>
+    <text x="125" y="208.5" text-anchor="middle" fill="{C_WHITE}" font-family="'NunitoBold', 'PretendardBold', sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.2">goodday · daily pee pad</text>
+    <text x="125" y="244.0" text-anchor="middle" fill="{C_WHITE}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="33.5" font-weight="800" letter-spacing="-0.6">굿데이 패드</text>
+    <text x="125" y="264.5" text-anchor="middle" fill="{C_WHITE}" font-family="'NunitoBold', 'PretendardBold', sans-serif" font-size="10.0" font-weight="700" letter-spacing="0.05">good care, comfort every day</text>
 
-    <!-- Mid-left SAP pill + 3 crisp borderless white benefit icons -->
+    <!-- Mid-left SAP pill + 3 optically balanced white benefit icons (unified 2-line labels) -->
     <g id="{p}_sap_badge">
       <rect x="20" y="281.5" width="84" height="37" rx="18.5" fill="{C_WHITE}"/>
       <text x="62" y="299.5" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="14.0" font-weight="800" letter-spacing="-0.2">SAP 함유</text>
@@ -200,6 +205,7 @@ def build_wide_face_panel(panel_id: str, x_offset: float) -> str:
     <g id="{p}_benefit_icons">
       {icon_frag}
       <text x="34.25" y="351.5" text-anchor="middle" fill="{C_WHITE}" font-family="'PretendardBold', 'NanumSquareRoundB', sans-serif" font-size="5.6" font-weight="700">무향</text>
+      <text x="34.25" y="358.5" text-anchor="middle" fill="{C_WHITE}" font-family="'PretendardBold', 'NanumSquareRoundB', sans-serif" font-size="5.6" font-weight="700">안심</text>
 
       {icon_pulp}
       <text x="61.75" y="351.5" text-anchor="middle" fill="{C_WHITE}" font-family="'PretendardBold', 'NanumSquareRoundB', sans-serif" font-size="5.6" font-weight="700">백색</text>
@@ -213,12 +219,12 @@ def build_wide_face_panel(panel_id: str, x_offset: float) -> str:
     <!-- Mid-right flat SVG puppy resting happily on crisp white quilted pee pad -->
     {puppy_svg}
 
-    <!-- Clean bottom spec typography -->
+    <!-- Clean bottom spec typography balanced symmetrically around x=125mm -->
     <g id="{p}_bottom_specs">
-      <text x="181" y="409.5" text-anchor="end" fill="{C_ESPRESSO}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="13.8" font-weight="800" letter-spacing="-0.2">소형 40×50cm</text>
-      <line x1="188" y1="392.0" x2="188" y2="417.5" stroke="{C_ESPRESSO}" stroke-width="0.55" stroke-linecap="round"/>
-      <text x="214" y="406.5" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="16.2" font-weight="800" letter-spacing="-0.3">100매</text>
-      <text x="214" y="416.2" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'PretendardBold', 'NanumSquareRoundB', sans-serif" font-size="5.8" font-weight="700">20g · SAP 2g</text>
+      <text x="141" y="409.5" text-anchor="end" fill="{C_ESPRESSO}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="13.8" font-weight="800" letter-spacing="-0.2">소형 40×50cm</text>
+      <line x1="149" y1="392.0" x2="149" y2="417.5" stroke="{C_ESPRESSO}" stroke-width="0.55" stroke-linecap="round"/>
+      <text x="179" y="406.5" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-size="16.2" font-weight="800" letter-spacing="-0.3">100매</text>
+      <text x="179" y="416.2" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'PretendardBold', 'NanumSquareRoundB', sans-serif" font-size="5.8" font-weight="700">20g · SAP 2g</text>
     </g>
   </g>'''
 
@@ -234,8 +240,8 @@ def build_left_side_gusset(x_offset: float = 250.0) -> str:
     <rect x="9" y="142" width="112" height="276" rx="9" fill="{C_WHITE}"/>
 
     <!-- Card header -->
-    <text x="65" y="154.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'TmoneyRoundWindExtraBold', 'PretendardBold', sans-serif" font-size="5.4" font-weight="800" letter-spacing="0.2">safeon · 세이프온 패드</text>
-    <line x1="17" y1="159.5" x2="113" y2="159.5" stroke="{C_ESPRESSO}" stroke-width="0.35"/>
+    <text x="65" y="154.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'TmoneyRoundWindExtraBold', 'PretendardBold', sans-serif" font-size="5.4" font-weight="800" letter-spacing="0.2">goodday · 굿데이 패드</text>
+    <line x1="17" y1="159.5" x2="113" y2="159.5" stroke="{C_ESPRESSO}" stroke-width="0.28" stroke-dasharray="1.0 1.6"/>
 
     <!-- Section 1: 특징 -->
     <rect x="17" y="165" width="22" height="8.5" rx="4.25" fill="{C_ORANGE}"/>
@@ -247,7 +253,7 @@ def build_left_side_gusset(x_offset: float = 250.0) -> str:
       <text x="18" y="206.6">• 바닥 샘을 막아주는 화이트 PE 방수 필름</text>
     </g>
 
-    <line x1="17" y1="213.5" x2="113" y2="213.5" stroke="{C_ESPRESSO}" stroke-width="0.3"/>
+    <line x1="17" y1="213.5" x2="113" y2="213.5" stroke="{C_ESPRESSO}" stroke-width="0.28" stroke-dasharray="1.0 1.6"/>
 
     <!-- Section 2: 용도 -->
     <rect x="17" y="219" width="22" height="8.5" rx="4.25" fill="{C_ORANGE}"/>
@@ -255,7 +261,7 @@ def build_left_side_gusset(x_offset: float = 250.0) -> str:
     <text x="43" y="224.9" fill="{C_ESPRESSO}" font-family="'PretendardBold', sans-serif" font-size="4.5" font-weight="700">반려동물용 배변패드 (소형)</text>
     <text x="18" y="235.5" fill="{C_ESPRESSO}" font-family="'PretendardRegular', sans-serif" font-size="3.95">일상 배변 및 실내 위생 관리용 데일리 배변패드</text>
 
-    <line x1="17" y1="242.0" x2="113" y2="242.0" stroke="{C_ESPRESSO}" stroke-width="0.3"/>
+    <line x1="17" y1="242.0" x2="113" y2="242.0" stroke="{C_ESPRESSO}" stroke-width="0.28" stroke-dasharray="1.0 1.6"/>
 
     <!-- Section 3: 사용방법 (3-step SVG icons) -->
     <rect x="17" y="247.5" width="28" height="8.5" rx="4.25" fill="{C_ORANGE}"/>
@@ -272,7 +278,7 @@ def build_left_side_gusset(x_offset: float = 250.0) -> str:
       <text x="97" y="302.5">봉투에 버려주세요</text>
     </g>
 
-    <line x1="17" y1="309.5" x2="113" y2="309.5" stroke="{C_ESPRESSO}" stroke-width="0.3"/>
+    <line x1="17" y1="309.5" x2="113" y2="309.5" stroke="{C_ESPRESSO}" stroke-width="0.28" stroke-dasharray="1.0 1.6"/>
 
     <!-- Section 4: 주의사항 -->
     <rect x="17" y="315" width="28" height="8.5" rx="4.25" fill="{C_ESPRESSO}"/>
@@ -288,18 +294,19 @@ def build_left_side_gusset(x_offset: float = 250.0) -> str:
     </g>
 
     <!-- Warm footer inside card -->
-    <line x1="17" y1="386" x2="113" y2="386" stroke="{C_ESPRESSO}" stroke-width="0.3"/>
-    <text x="65" y="397.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'NunitoBold', sans-serif" font-size="4.5" font-weight="700">safe care, comfort every day</text>
+    <line x1="17" y1="386" x2="113" y2="386" stroke="{C_ESPRESSO}" stroke-width="0.28" stroke-dasharray="1.0 1.6"/>
+    <text x="65" y="397.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'NunitoBold', sans-serif" font-size="4.5" font-weight="700">good care, comfort every day</text>
     <text x="65" y="406.0" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'PretendardBold', sans-serif" font-size="4.0" font-weight="700">GOOD FRIEND · 굿프랜드</text>
   </g>'''
 
 
 def build_right_side_gusset(x_offset: float = 630.0) -> str:
-    """Build Right Side Gusset (130mm wide): 핵심 장점(4단 구조 & 사이즈) · 품질표시 · 재활용 마크 · 바코드."""
-    cutaway_svg = place_component("pad-cutaway-4layer.svg", "right_cutaway", x=15.0, y=177.5, target_w=52.0)
-    size_svg = place_component("pad-size-diagram.svg", "right_size_diag", x=15.0, y=220.5, target_w=41.0)
-    recycle_svg = place_component("recycle-mark-kr.svg", "right_recycle", x=16.0, y=357.5, target_w=27.5)
-    barcode_svg = place_component("barcode-ean13.svg", "right_barcode", x=48.5, y=359.0, target_w=64.0)
+    """Build Right Side Gusset (130mm wide): 4단 구조 · 사이즈 · 품질표시(7행) · 재활용 마크 · 바코드(중앙 접힘 회피)."""
+    cutaway_svg = place_component("pad-cutaway-4layer.svg", "right_cutaway", x=15.5, y=174.0, target_w=50.0)
+    size_svg = place_component("pad-size-diagram.svg", "right_size_diag", x=15.5, y=214.0, target_w=39.5)
+    # Keep BOTH recycle mark (x=23.5..50.0) and EAN-13 barcode (x=67.0..113.0, GS1 >100%) strictly clear of x=65mm center gusset crease
+    recycle_svg = place_component("recycle-mark-kr.svg", "right_recycle", x=23.5, y=359.0, target_w=26.5)
+    barcode_svg = place_component("barcode-ean13.svg", "right_barcode", x=67.0, y=362.5, target_w=46.0)
 
     return f'''  <g id="Layer_Right_Side_130mm" transform="translate({x_offset:.2f}, 0)">
     <!-- Solid Hermès Orange gusset background (0..545mm) -->
@@ -309,76 +316,83 @@ def build_right_side_gusset(x_offset: float = 630.0) -> str:
     <rect x="9" y="142" width="112" height="276" rx="9" fill="{C_WHITE}"/>
 
     <!-- Card header -->
-    <text x="65" y="154.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'TmoneyRoundWindExtraBold', 'PretendardBold', sans-serif" font-size="5.4" font-weight="800" letter-spacing="0.2">safeon · 세이프온 패드</text>
-    <line x1="17" y1="159.5" x2="113" y2="159.5" stroke="{C_ESPRESSO}" stroke-width="0.35"/>
+    <text x="65" y="153.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'TmoneyRoundWindExtraBold', 'PretendardBold', sans-serif" font-size="5.4" font-weight="800" letter-spacing="0.2">goodday · 굿데이 패드</text>
+    <line x1="17" y1="158.0" x2="113" y2="158.0" stroke="{C_ESPRESSO}" stroke-width="0.28" stroke-dasharray="1.0 1.6"/>
 
     <!-- Section 1: 핵심 장점 (4단 안심 구조) -->
-    <rect x="17" y="165" width="46" height="8.5" rx="4.25" fill="{C_ORANGE}"/>
-    <text x="40" y="170.9" text-anchor="middle" fill="{C_WHITE}" font-family="'PretendardBold', sans-serif" font-size="4.6" font-weight="700">장점 · 4단 안심 구조</text>
+    <rect x="17" y="162.5" width="46" height="8.0" rx="4.0" fill="{C_ORANGE}"/>
+    <text x="40" y="168.1" text-anchor="middle" fill="{C_WHITE}" font-family="'PretendardBold', sans-serif" font-size="4.5" font-weight="700">장점 · 4단 안심 구조</text>
 
     {cutaway_svg}
 
-    <g fill="{C_ESPRESSO}" font-family="'PretendardSemiBold', sans-serif" font-size="3.95" font-weight="600">
-      <text x="70" y="185.0">① 부드러운 부직포</text>
-      <text x="70" y="192.8">② 백색 플러프 펄프</text>
-      <text x="70" y="200.6">③ 고흡수성 수지(SAP)</text>
-      <text x="70" y="208.4">④ 화이트 PE 방수막</text>
+    <g fill="{C_ESPRESSO}" font-family="'PretendardSemiBold', sans-serif" font-size="3.9" font-weight="600">
+      <text x="69" y="181.0">① 부드러운 부직포</text>
+      <text x="69" y="188.5">② 백색 플러프 펄프</text>
+      <text x="69" y="196.0">③ 고흡수성 수지(SAP)</text>
+      <text x="69" y="203.5">④ 화이트 PE 방수막</text>
     </g>
 
-    <line x1="17" y1="215.5" x2="113" y2="215.5" stroke="{C_ESPRESSO}" stroke-width="0.3"/>
+    <line x1="17" y1="210.0" x2="113" y2="210.0" stroke="{C_ESPRESSO}" stroke-width="0.28" stroke-dasharray="1.0 1.6"/>
 
     <!-- Section 2: 패드 사이즈 & 핵심 스펙 -->
     {size_svg}
 
     <g id="right_spec_summary">
-      <rect x="61" y="226" width="52" height="36" rx="5" fill="{C_WHITE}" stroke="{C_ESPRESSO}" stroke-width="0.45"/>
-      <text x="87" y="235.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'TmoneyRoundWindExtraBold', sans-serif" font-size="4.8" font-weight="800">소형 · 100매</text>
-      <text x="87" y="244.0" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'TmoneyRoundWindExtraBold', sans-serif" font-size="6.1" font-weight="800">40×50cm</text>
-      <text x="87" y="251.5" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'PretendardRegular', sans-serif" font-size="3.9">흡수면 34×43cm</text>
-      <text x="87" y="258.0" text-anchor="middle" fill="{C_ORANGE}" font-family="'PretendardBold', sans-serif" font-size="4.0" font-weight="700">20g · SAP 2g · 무향</text>
+      <rect x="60" y="219.0" width="53" height="35.0" rx="5" fill="{C_WHITE}" stroke="{C_ESPRESSO}" stroke-width="0.4"/>
+      <text x="86.5" y="228.5" text-anchor="middle" fill="{C_ORANGE}" font-family="'TmoneyRoundWindExtraBold', sans-serif" font-size="4.8" font-weight="800">소형 · 100매</text>
+      <text x="86.5" y="237.0" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'TmoneyRoundWindExtraBold', sans-serif" font-size="6.1" font-weight="800">40×50cm</text>
+      <text x="86.5" y="244.5" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'PretendardRegular', sans-serif" font-size="3.9">흡수면 34×43cm</text>
+      <text x="86.5" y="250.8" text-anchor="middle" fill="{C_ORANGE}" font-family="'PretendardBold', sans-serif" font-size="4.0" font-weight="700">20g · SAP 2g · 무향</text>
     </g>
 
-    <line x1="17" y1="271.5" x2="113" y2="271.5" stroke="{C_ESPRESSO}" stroke-width="0.3"/>
+    <line x1="17" y1="264.0" x2="113" y2="264.0" stroke="{C_ESPRESSO}" stroke-width="0.28" stroke-dasharray="1.0 1.6"/>
 
-    <!-- Section 3: 품질표시 -->
-    <rect x="17" y="276.5" width="28" height="8.5" rx="4.25" fill="{C_ESPRESSO}"/>
-    <text x="31" y="282.4" text-anchor="middle" fill="{C_WHITE}" font-family="'PretendardBold', sans-serif" font-size="4.6" font-weight="700">품질표시</text>
+    <!-- Section 3: 품질표시 (유통 필수 7행 완비) -->
+    <rect x="17" y="268.0" width="28" height="8.0" rx="4.0" fill="{C_ESPRESSO}"/>
+    <text x="31" y="273.6" text-anchor="middle" fill="{C_WHITE}" font-family="'PretendardBold', sans-serif" font-size="4.5" font-weight="700">품질표시</text>
 
     <g id="right_quality_table">
-      <rect x="17" y="288.5" width="96" height="58.5" rx="4" fill="{C_WHITE}" stroke="{C_ESPRESSO}" stroke-width="0.45"/>
-      <!-- Row dividers -->
-      <line x1="17" y1="298.5" x2="113" y2="298.5" stroke="{C_ESPRESSO}" stroke-width="0.3"/>
-      <line x1="17" y1="308.5" x2="113" y2="308.5" stroke="{C_ESPRESSO}" stroke-width="0.3"/>
-      <line x1="17" y1="319.5" x2="113" y2="319.5" stroke="{C_ESPRESSO}" stroke-width="0.3"/>
-      <line x1="17" y1="335.5" x2="113" y2="335.5" stroke="{C_ESPRESSO}" stroke-width="0.3"/>
+      <rect x="17" y="279.5" width="96" height="71.0" rx="4" fill="{C_WHITE}" stroke="{C_ESPRESSO}" stroke-width="0.4"/>
+      <!-- Soft dotted row dividers (strict 3-color lightweight hairline) -->
+      <line x1="17" y1="288.5" x2="113" y2="288.5" stroke="{C_ESPRESSO}" stroke-width="0.26" stroke-dasharray="1.0 1.4"/>
+      <line x1="17" y1="297.5" x2="113" y2="297.5" stroke="{C_ESPRESSO}" stroke-width="0.26" stroke-dasharray="1.0 1.4"/>
+      <line x1="17" y1="306.5" x2="113" y2="306.5" stroke="{C_ESPRESSO}" stroke-width="0.26" stroke-dasharray="1.0 1.4"/>
+      <line x1="17" y1="320.5" x2="113" y2="320.5" stroke="{C_ESPRESSO}" stroke-width="0.26" stroke-dasharray="1.0 1.4"/>
+      <line x1="17" y1="329.5" x2="113" y2="329.5" stroke="{C_ESPRESSO}" stroke-width="0.26" stroke-dasharray="1.0 1.4"/>
+      <line x1="17" y1="338.5" x2="113" y2="338.5" stroke="{C_ESPRESSO}" stroke-width="0.26" stroke-dasharray="1.0 1.4"/>
       <!-- Column divider -->
-      <line x1="38.5" y1="288.5" x2="38.5" y2="347.0" stroke="{C_ESPRESSO}" stroke-width="0.3"/>
+      <line x1="40.5" y1="279.5" x2="40.5" y2="350.5" stroke="{C_ESPRESSO}" stroke-width="0.26" stroke-dasharray="1.0 1.4"/>
 
       <!-- Row labels -->
-      <g fill="{C_ORANGE}" font-family="'PretendardBold', sans-serif" font-size="3.9" font-weight="700">
-        <text x="20" y="295.0">제품명</text>
-        <text x="20" y="305.0">품목/용도</text>
-        <text x="20" y="315.5">규격/매수</text>
-        <text x="20" y="326.5">원재료</text>
-        <text x="20" y="342.8">제조국</text>
+      <g fill="{C_ORANGE}" font-family="'PretendardBold', sans-serif" font-size="3.7" font-weight="700">
+        <text x="19.5" y="285.3">제품명</text>
+        <text x="19.5" y="294.3">품목/용도</text>
+        <text x="19.5" y="303.3">규격/매수</text>
+        <text x="19.5" y="314.8">원재료</text>
+        <text x="19.5" y="326.3">제조국</text>
+        <text x="19.5" y="335.3">제조연월일</text>
+        <text x="19.5" y="345.8">수입·판매원</text>
       </g>
       <!-- Row values -->
-      <g fill="{C_ESPRESSO}" font-family="'PretendardSemiBold', sans-serif" font-size="3.9" font-weight="600">
-        <text x="41.5" y="295.0">세이프온 패드 (소형)</text>
-        <text x="41.5" y="305.0">반려동물용 배변패드 (무향)</text>
-        <text x="41.5" y="315.5">40×50cm (흡수면 34×43cm) · 100매</text>
-        <text x="41.5" y="325.8">부직포, 백색 플러프 펄프,</text>
-        <text x="41.5" y="331.8">고흡수성 수지(SAP), PE 필름</text>
-        <text x="41.5" y="342.8">중국 (MADE IN CHINA)</text>
+      <g fill="{C_ESPRESSO}" font-family="'PretendardSemiBold', sans-serif" font-size="3.7" font-weight="600">
+        <text x="43.0" y="285.3">굿데이 패드 (소형)</text>
+        <text x="43.0" y="294.3">반려동물용 배변패드 (무향)</text>
+        <text x="43.0" y="303.3">40×50cm (흡수면 34×43cm) · 100매</text>
+        <text x="43.0" y="312.3">부직포, 백색 플러프 펄프,</text>
+        <text x="43.0" y="317.8">고흡수성 수지(SAP), PE 필름</text>
+        <text x="43.0" y="326.3">중국 (MADE IN CHINA)</text>
+        <text x="43.0" y="335.3">포장재 별도 표기</text>
+        <text x="43.0" y="343.6">굿프랜드 (GOOD FRIEND)</text>
+        <text x="43.0" y="348.4">주소 · 고객센터 별도 표기</text>
       </g>
     </g>
 
-    <!-- Section 4: Recycling Logo + Retail EAN-13 Barcode -->
+    <!-- Section 4: Recycling Logo (Left half) + Retail EAN-13 Barcode (Right half, clear of x=65mm crease) -->
     {recycle_svg}
     {barcode_svg}
 
-    <text x="65" y="401.5" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'PretendardRegular', sans-serif" font-size="3.45">포장재질 : 폴리에틸렌(PE) · 본 제품은 소비자분쟁해결기준에 의거</text>
-    <text x="65" y="407.0" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'PretendardRegular', sans-serif" font-size="3.45">교환 또는 보상받을 수 있습니다.</text>
+    <text x="65" y="399.5" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'PretendardRegular', sans-serif" font-size="3.45">포장재질 : 폴리에틸렌(PE) · 본 제품은 소비자분쟁해결기준에 의거</text>
+    <text x="65" y="405.0" text-anchor="middle" fill="{C_ESPRESSO}" font-family="'PretendardRegular', sans-serif" font-size="3.45">교환 또는 보상받을 수 있습니다.</text>
   </g>'''
 
 

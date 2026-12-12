@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <title>Fragrance-Free Icon (무향)</title>
-  <g stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Clean minimalist scent/water teardrop outline -->
-    <path d="M32 9.5 C32 9.5 18.5 26.8 18.5 38.5 C18.5 46.5 24.5 53 32 53 C39.5 53 45.5 46.5 45.5 38.5 C45.5 26.8 32 9.5 32 9.5 Z"/>
-    <!-- Crisp diagonal fragrance-free slash (bottom-left to top-right) -->
-    <line x1="11" y1="53" x2="53" y2="11"/>
-  </g>
+  <title>Fragrance-Free Icon (무향 안심)</title>
+  <!-- Solid pure-white teardrop matching optical weight of pulp & waterproof icons -->
+  <path fill="#FFFFFF" d="M32 10.5 C32 10.5 19.5 26.8 19.5 38 C19.5 45.2 25.1 51 32 51 C38.9 51 44.5 45.2 44.5 38 C44.5 26.8 32 10.5 32 10.5 Z"/>
+  <!-- Crisp background-color knockout halo for high-contrast slash separation (strict 3-color) -->
+  <line x1="12" y1="52" x2="52" y2="12" stroke="#F37021" stroke-width="8.4" stroke-linecap="round"/>
+  <!-- Diagonal fragrance-free slash -->
+  <line x1="12" y1="52" x2="52" y2="12" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round"/>
 </svg>
