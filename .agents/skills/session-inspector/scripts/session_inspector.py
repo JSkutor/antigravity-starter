@@ -59,7 +59,16 @@ def resolve_conversation_path(target: str | None = None) -> tuple[str, Path]:
         if not subdirs:
             print("Error: No conversations with transcript logs found.", file=sys.stderr)
             sys.exit(1)
-        latest_dir = max(subdirs, key=lambda d: d.stat().st_mtime)
+        def transcript_mtime(d: Path) -> float:
+            logs = d / ".system_generated" / "logs"
+            mtimes = [
+                p.stat().st_mtime
+                for p in (logs / "transcript_full.jsonl", logs / "transcript.jsonl")
+                if p.is_file()
+            ]
+            return max(mtimes) if mtimes else d.stat().st_mtime
+
+        latest_dir = max(subdirs, key=transcript_mtime)
         conv_id = latest_dir.name
     else:
         m = UUID_RE.search(target)

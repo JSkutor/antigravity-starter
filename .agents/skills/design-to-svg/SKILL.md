@@ -20,20 +20,25 @@ Turn approved visual concepts (from external AI image generators, mockups, or sk
 3. [references/print-prepress-korea.md](./references/print-prepress-korea.md) — Print shop prepress rules (CMYK, K100, bleed, safe zones, white plate, min font/stroke), Korean recycling marks, EAN-13, and legal labeling.
 4. [references/commercial-fonts-wordmark.md](./references/commercial-fonts-wordmark.md) — BI/CI-safe free Korean/Latin font whitelist (including explicit BI/CI bans), Union Outline vector craft, and parallel custom wordmark studio.
 
+> **Skill Routing Boundaries (Do Not Hijack Neighboring Workflows)**:
+> - **Standalone AI prompt only** (user wants copy-paste image/video prompts for Google AI Studio, NOT an `.svg`/`.ai` build): yield to `.agents/skills/ai-studio-prompt/SKILL.md`.
+> - **Standalone web/UI SVG** (logos, icons, diagrams, schematics, illustrations with no physical `mm` print/`.ai` delivery): yield to `.agents/skills/svg-craft/SKILL.md`.
+> - **Manual editing in Adobe Illustrator** (user wants to inspect an `.ai`/`.svg` and learn how to edit it themselves in Illustrator): yield to `.agents/skills/illustrator-tutor/SKILL.md`.
+
 *(Synergy: Use the bundled sibling skill `.agents/skills/svg-craft/` — its asset-class craft references and `scripts/svg_verify.py` — whenever authoring individual icons, brand marks, diagrams, or vector illustrations inside a larger package.)*
 
 ---
 
-## 0. Operating Modes & Honest `.ai` Format Boundaries
+## 0. Operating Modes & Honest `.ai` Format Boundaries (Edit SVG -> Export Fresh `.ai`)
 
-Be explicit with the user about what code can and cannot do with `.ai` files:
+**Core Rule**: Code NEVER directly mutates binary `.ai` (`AIPrivateData`) files in place. Always edit the modular **`.svg` source / `variants.json` / `compose.py`** and re-export fresh layered `.svg` + print `.ai` files! When a human wants to hand-edit in Adobe Illustrator, they load the layered `.svg` into Illustrator (`레이어로 릴리스(순서)`) and save as `.ai`.
 
 | Mode | Strength | Description |
 | :--- | :--- | :--- |
 | **Mode A: Concept -> Modular SVG/AI** | Primary (100%) | Approved concept image + verified `mm` specs -> modular `components/*.svg` + layered editable `.svg` + 100% outlined `.svg`/`.ai`. |
 | **Mode B: Multi-SKU Batch Variants** | Primary (100%) | Update `variants.json` (size, count, weight, flavor, barcode, band color) to regenerate 5–20 SKU `.svg`/`.ai` sets in seconds with zero drift. |
-| **Mode C: Inspect / Rebuild Existing `.ai`** | Partial (80%) | Extract dimensions, text, and layout from PDF-compatible `.ai` files and rebuild them cleanly as modular SVG/AI. |
-| **Direct Native `.ai` Layer Editing** | Out of Scope | Adobe Illustrator's native top-level layers, live effects, meshes, and brushes live in proprietary `AIPrivateData`. Code outputs **PDF-compatible `.ai`** (single top-level layer, 100% print-ready vectors) PLUS **layered `.svg`** (`<g id="Layer_...">`) which becomes a full multi-layer native `.ai` in 10 seconds via `Release to Layers (Sequence)` inside Illustrator. |
+| **Mode C: Read-Only `.ai` Inspect -> Rebuild as SVG** | Partial (80%) | Read dimensions, text, and layout from a PDF-compatible `.ai` (never mutating the `.ai` in place), rebuild cleanly as modular `.svg`, and export a fresh `.ai`. |
+| **Direct Binary `.ai` Editing** | Out of Scope | Adobe Illustrator's native top-level layers, live effects, meshes, and brushes live in proprietary `AIPrivateData`. Code outputs **PDF-compatible `.ai`** (single top-level layer, 100% print-ready vectors) PLUS **layered `.svg`** (`<g id="Layer_...">`) which becomes a full multi-layer native `.ai` in 10 seconds via `레이어로 릴리스(순서) (Release to Layers (Sequence))` inside Illustrator. |
 
 ---
 
@@ -48,9 +53,10 @@ External image generation is performed by the user outside this agent.
 
 ---
 
-## Phase 2: Spec & Physical Dimension Lock (Mandatory Grill-Me)
+## Phase 2: Spec & Physical Dimension Lock (Full Grill-Me vs Quick-Edit Fast Path)
 
-**NEVER guess physical dimensions, dieline panel widths, barcodes, or legal text.** Before writing a single SVG coordinate, check whether you have verified values for every item below; if missing, ask concisely (4–5 items per round):
+- **Quick-Edit / Simple Print Asset Fast Path**: If the user is updating an existing `output/design-to-svg/<slug>/` project (e.g., swapping a color band, weight text, or SKU in `variants.json`) OR making a simple sticker/card without barcodes/recycling marks, ask ONLY the missing fields and skip irrelevant industrial packaging questions!
+- **Full Packaging Spec Lock**: **NEVER guess physical dimensions, dieline panel widths, barcodes, or legal text.** Before writing a single SVG coordinate for a new packaging job, check whether you have verified values for every relevant item below; if missing, ask concisely (4–5 items per round):
 
 1. **Physical Dimensions & Dieline (`mm`)**: Exact total width × height, panel splits (e.g., Front `250mm` + Left `130mm` + Back `250mm` + Right `130mm`), vertical zones (handle, top fold, body, bottom fold, heat-seal), and bleed (`3–5mm`).
 2. **Exact Verified Copy & Legal Specs**: Product name, subtitle, weight/count/size specs, ingredients/materials, origin, importer/manufacturer, cautions. Mark any undecided field visibly as `[확인 필요]` — never fabricate numbers.
@@ -62,12 +68,9 @@ External image generation is performed by the user outside this agent.
 
 ## Phase 3: 10mm Measurement Grid & 3-Way Asset Triage
 
-1. **Measure — Never Eyeball**: Run `scripts/measure_grid.py` on the approved concept image to crop the target panel and generate a `10mm` minor / `50mm` major millimeter grid overlay:
+1. **Measure — Never Eyeball**: Run `scripts/measure_grid.py` on the approved concept image to crop the target panel and generate a `10mm` minor / `50mm` major millimeter grid overlay (always single-line for Windows PowerShell compatibility):
    ```bash
-   uv run python .agents/skills/design-to-svg/scripts/measure_grid.py \
-     "input/<slug>/concept.png" \
-     --width-mm 250 --height-mm 300 \
-     --out-dir "output/design-to-svg/<slug>/ref"
+   uv run python .agents/skills/design-to-svg/scripts/measure_grid.py "input/<slug>/concept.png" --width-mm 250 --height-mm 300 --out-dir "output/design-to-svg/<slug>/ref"
    ```
    Inspect the grid PNG via `read_file` and record exact `(x, y, w, h)` in `mm` for every visual block (logo, headline, pills, hero illustration, waves, footer band).
 2. **Triage Every Element into 3 Buckets**:
@@ -99,15 +102,12 @@ output/design-to-svg/<slug>/
 3. **4-Panel Pixel-Comparison Loop (`scripts/pixel_compare.py`)**:
    - For every Pixel-Exact Focus Part (and the full primary panel), run:
      ```bash
-     uv run python .agents/skills/design-to-svg/scripts/pixel_compare.py \
-       --ref "output/design-to-svg/<slug>/ref/front_crop.png" \
-       --svg "output/design-to-svg/<slug>/components/hero-puppy.svg" \
-       --out "output/design-to-svg/<slug>/qa/compare_hero.png" --auto-version
+     uv run python .agents/skills/design-to-svg/scripts/pixel_compare.py --ref "output/design-to-svg/<slug>/ref/front_crop.png" --svg "output/design-to-svg/<slug>/components/hero-puppy.svg" --out "output/design-to-svg/<slug>/qa/compare_hero.png" --auto-version
      ```
    - Inspect the generated 4-panel sheet (`1. Reference | 2. SVG Render | 3. 50% Overlay | 4. Amplified Diff`) via `read_file`, name the worst geometric defect first, fix the underlying coordinates/Bezier curves, and repeat up to **4 rounds max**.
    - **Cache-Busting Invariant**: Always use `--auto-version` (`_v1.png`, `_v2.png`, ...) whenever regenerating comparison sheets so image viewers never show stale cached renders.
 4. **Normalize Commercial Fonts (`scripts/prepare_fonts.py`)**:
-   - Use ONLY BI/CI-safe fonts from [references/commercial-fonts-wordmark.md](./references/commercial-fonts-wordmark.md) (`Cafe24 Ssurround`, `NanumSquareRound`, `Pretendard`, `Gmarket Sans`, `Nunito`, `Quicksand`). **NEVER use `TmoneyRoundWind` for brand names, logos, or BI/CI.**
+   - By default, choose BI/CI-safe free fonts from [references/commercial-fonts-wordmark.md](./references/commercial-fonts-wordmark.md) (`Cafe24 Ssurround`, `NanumSquareRound`, `Pretendard`, `Gmarket Sans`, `Nunito`, `Quicksand`) — **NEVER auto-pick `TmoneyRoundWind` for brand names, logos, or BI/CI.** If the user explicitly supplies their own licensed corporate `.ttf`/`.otf` font file, honor and normalize it cleanly via `prepare_fonts.py`.
    - Run `prepare_fonts.py` to convert `.woff`/Variable fonts into static `.ttf`/`.otf` and extract exact OS Family & PostScript names into `fonts/font_manifest.json`.
 5. **Generate Scan-Valid Barcode (`scripts/build_ean13.py`)**:
    - Generate pure `#000000` (K100) EAN-13 SVG with check-digit verification and quiet zone (`--width-mm 37.29 --height-mm 22.0`).
@@ -119,9 +119,7 @@ output/design-to-svg/<slug>/
 Before final export, serve the assembled SVG locally so the user can inspect the full dieline, toggle guides, and compare against the approved concept in real time:
 
 ```bash
-uv run python .agents/skills/design-to-svg/scripts/preview_svg.py \
-  "output/design-to-svg/<slug>/master_with_dieline.svg" \
-  --ref "output/design-to-svg/<slug>/ref/front_crop.png"
+uv run python .agents/skills/design-to-svg/scripts/preview_svg.py "output/design-to-svg/<slug>/master_with_dieline.svg" --ref "output/design-to-svg/<slug>/ref/front_crop.png"
 ```
 
 Features built into the live preview:
@@ -134,39 +132,25 @@ Features built into the live preview:
 
 ## Phase 6: Dual Build (Editable + 100% Outlined SVG/AI) & 8-Point Preflight Gate
 
-Once the layout, copy, and pixel overlays are approved, run the export & preflight pipeline using the `vector` dependency group (`uv sync --group vector` or `uv run --with uharfbuzz --with fonttools --with pikepdf`):
+Once the layout, copy, and pixel overlays are approved, run the export & preflight pipeline using the `vector` dependency group (`uv sync --inexact --group vector` or `uv run --with uharfbuzz --with fonttools --with pikepdf`):
 
 ### Step 1: Dual Export (`scripts/export_illustrator.py`)
 ```bash
-uv run --with uharfbuzz --with fonttools --with pikepdf python \
-  .agents/skills/design-to-svg/scripts/export_illustrator.py \
-  "output/design-to-svg/<slug>/master_with_dieline.svg" \
-  --out-dir "output/design-to-svg/<slug>/deliverables" \
-  --slug "<slug>" \
-  --fonts-manifest "output/design-to-svg/<slug>/fonts/font_manifest.json" \
-  --dieline-layer "Layer_Dieline_Guides" \
-  --k100-black \
-  --cmyk-map "output/design-to-svg/<slug>/cmyk_map.json"
+uv run --with uharfbuzz --with fonttools --with pikepdf python .agents/skills/design-to-svg/scripts/export_illustrator.py "output/design-to-svg/<slug>/master_with_dieline.svg" --out-dir "output/design-to-svg/<slug>/deliverables" --slug "<slug>" --fonts-manifest "output/design-to-svg/<slug>/fonts/font_manifest.json" --dieline-layer "Layer_Dieline_Guides" --k100-black --cmyk-map "output/design-to-svg/<slug>/cmyk_map.json"
 ```
 
 This single command deterministically produces the **5-part handoff bundle**:
 1. `01_<slug>_editable.svg` + `fonts/` — Live `<text>` preserved, OS-matched `font-family` names, full `Layer_*` groups.
-2. `02_<slug>_layers_outlined.svg` — Zero `<text>` tags (100% `<path>` via HarfBuzz + fontTools), full `Layer_*` groups for 10-second `Release to Layers (Sequence)` inside Illustrator.
+2. `02_<slug>_layers_outlined.svg` — Zero `<text>` tags (100% `<path>` via HarfBuzz + fontTools), full `Layer_*` groups for 10-second `레이어로 릴리스(순서) (Release to Layers (Sequence))` inside Illustrator.
 3. `03_<slug>_print_outlined.ai` (+ `.pdf`) — Dieline layer stripped, `embedded_fonts=0`, exact `mm` `MediaBox`/`CropBox`, pure-Python `pikepdf` CMYK + `K100` black conversion.
 4. `04_<slug>_dieline_outlined.ai` (+ `.pdf`) — Same print-ready outlined vectors WITH dieline/fold guides retained for factory proofing.
-5. `ILLUSTRATOR_GUIDE.txt` — Concise handoff instructions (scale check, 10-second layer release, CMYK/spot plate notes).
+5. `ILLUSTRATOR_GUIDE.txt` — Plain-Korean handoff instructions for non-developers (scale check, 10-second layer release, CMYK/spot plate notes).
 
 It also renders and compares `editable.svg` vs `outlined.svg` automatically and prints the **pixel MAE** (must be near `0.0`, proving zero text drift during outlining).
 
 ### Step 2: 8-Point Prepress Preflight Gate (`scripts/preflight_check.py`)
 ```bash
-uv run --with pikepdf python \
-  .agents/skills/design-to-svg/scripts/preflight_check.py \
-  --editable-svg "output/design-to-svg/<slug>/deliverables/01_<slug>_editable.svg" \
-  --outlined-svg "output/design-to-svg/<slug>/deliverables/02_<slug>_layers_outlined.svg" \
-  --ai "output/design-to-svg/<slug>/deliverables/03_<slug>_print_outlined.ai" \
-  --mode pure-vector \
-  --spec-sheet "output/design-to-svg/<slug>/deliverables/05_<slug>_print_spec_sheet.png"
+uv run --with pikepdf python .agents/skills/design-to-svg/scripts/preflight_check.py --editable-svg "output/design-to-svg/<slug>/deliverables/01_<slug>_editable.svg" --outlined-svg "output/design-to-svg/<slug>/deliverables/02_<slug>_layers_outlined.svg" --ai "output/design-to-svg/<slug>/deliverables/03_<slug>_print_outlined.ai" --mode pure-vector --spec-sheet "output/design-to-svg/<slug>/deliverables/05_<slug>_print_spec_sheet.png"
 ```
 
 Verifies all 8 gates:

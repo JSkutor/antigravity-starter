@@ -6,7 +6,7 @@ Read this guide when authoring system architecture diagrams, flowcharts, state m
 
 ## 1. Always Build Diagrams Programmatically
 
-Never eyeball coordinates for boxes, labels, and connectors by hand. Write a short deterministic Python or JS script that defines:
+Never eyeball coordinates for boxes, labels, and connectors by hand. Write a short deterministic Python script (`uv run python output/svg-craft/<slug>/build.py`) that defines:
 
 1. **Layout Grid Constants**:
    - Explicit canvas `viewBox` (e.g., `0 0 1200 720` or `0 0 960 600`), outer margin (`>= 32–48`), column X positions, row Y positions, and consistent gutters (`>= 40–64` between connected nodes so arrowheads and edge labels have breathing room).

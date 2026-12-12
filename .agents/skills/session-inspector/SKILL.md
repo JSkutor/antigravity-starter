@@ -11,7 +11,7 @@ Use this skill whenever the user asks to find, recall, summarize, or continue a 
 
 ## Read-Only Database Safety Invariant
 
-`~/.gemini/antigravity/conversation_summaries.db` is a live SQLite database managed by Antigravity.
+`%USERPROFILE%\.gemini\antigravity\conversation_summaries.db` (Windows) / `~/.gemini/antigravity/conversation_summaries.db` (macOS) is a live SQLite database managed by Antigravity.
 - ALWAYS access it in strictly **read-only** URI mode (`?mode=ro`).
 - NEVER run `INSERT`, `UPDATE`, `DELETE`, `VACUUM`, or schema modifications against Antigravity's internal databases.
 
@@ -81,3 +81,11 @@ uv run python .agents/skills/session-inspector/scripts/session_inspector.py <UUI
 ```
 
 > **Archived Fallback**: If a session's `brain/<uuid>/` transcript has been archived or removed from disk, `-e` automatically falls back to reconstructing the dialogue from `conversations_fts` inside `conversation_summaries.db`.
+
+---
+
+## Plain-Korean User Presentation Rule (No Raw Telemetry!)
+
+NEVER paste raw `session_search.py` terminal output (`UUID:`, `steps`, `Match: 1/2 kw`, `co-occur chunks`, `Tip: uv run python ...`) directly to a non-developer user. Summarize matching past conversations cleanly in natural Korean:
+- **날짜 · 대화 제목** + 1~2줄 핵심 내용 요약
+- Ask naturally which conversation they want to bring in or continue (or load the obvious best match directly).

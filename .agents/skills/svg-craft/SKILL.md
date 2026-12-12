@@ -6,7 +6,7 @@ description: >-
   architecture/technical diagrams, schematics, and vector illustrations. Uses programmatic
   coordinate math, live Chromium getBBox() geometry linting, multi-size light/dark/monochrome
   contact sheets, and true vector coordinate-grid zoom inspection so nothing ships unseen.
-  Always defers first to any workspace-local SVG/icon skill or dedicated repo generator script.
+  Always defers physical mm packaging and print .ai work to the sibling design-to-svg skill.
 ---
 
 # SVG Craft: Precision Vector Authoring & Verification Engine
@@ -21,21 +21,21 @@ Before creating or editing any SVG, check which workspace skill matches best:
 
 1. **Physical print packaging, `mm` dielines, CMYK/K100, or Illustrator `.ai` deliverables**: defer to the sibling skill `.agents/skills/design-to-svg/SKILL.md` as the primary pipeline (it may still call this skill's asset-class references and `svg_verify.py` for individual icons/illustrations).
 2. **Standalone vector assets** (logos, brand marks, favicons, UI icon sets, diagrams, flowcharts, schematics, custom charts, spot illustrations, mascots): use this skill (`svg-craft`) directly, writing outputs to `output/svg-craft/<task-slug>/`.
-3. **Existing dedicated repo generator scripts**: if a project folder already has an icon/asset build script, respect it instead of duplicating its pipeline.
+3. **Plain-Korean Non-Developer Communication**: Hide internal tool jargon (`viewBox`, `getBBox()`, `lint`, `dpr`, generator scripts) when replying to the user. Present clickable `file://` links to the final `.svg` (and optional `.png` preview) in clear, friendly Korean.
 
 ---
 
 ## 1. Exact-SVG Commitment
 
 When the user asks for an SVG (logo, icon, diagram, schematic, UI graphic, or vector illustration):
-- **Author genuine, clean SVG markup** — never silently substitute a raster image generator (`image-generator`) or embed raster `<image>` tags inside an SVG.
-- Only suggest raster image generation if the user explicitly asks for photographic, painterly, or heavily textured raster artwork that is fundamentally non-vector.
+- **Author genuine, clean SVG markup** — never embed raster `<image>` tags inside an SVG as a shortcut.
+- If the user wants a photographic, painterly, or heavily textured raster image instead of clean vectors, suggest using `ai-studio-prompt` to generate it cleanly in Google AI Studio.
 
 ---
 
 ## 2. Route by Asset Class (Read Only the Matching Reference)
 
-State the asset class briefly, then read **only the single matching reference** below before authoring:
+Internally identify the asset class, then read **only the single matching reference** below before authoring:
 
 | Asset Class | Examples | Reference to Read |
 | :--- | :--- | :--- |
@@ -53,7 +53,7 @@ LLMs drift when writing long raw Bezier paths blind. Follow these universal cons
 
 1. **Compute Coordinates Mathematically**:
    - For trivial marks (< 8 primitives on a clean grid), author SVG directly with exact grid coordinates.
-   - For diagrams, multi-part icons, or illustrations, write a small deterministic generator script (Python or JS in a scratch/temp directory or next to the asset if requested) that calculates bounding boxes, centers, intersections, anchor points, symmetry, and margins mathematically, then emits the `.svg`.
+   - For diagrams, multi-part icons, or illustrations, write a small deterministic **Python** generator script (`uv run python output/svg-craft/<slug>/build.py`) that calculates bounding boxes, centers, intersections, anchor points, symmetry, and margins mathematically, then emits the `.svg`.
 2. **Clean SVG Hygiene**:
    - Always include `xmlns="http://www.w3.org/2000/svg"` and an explicit `viewBox="0 0 W H"`.
    - Organize elements into semantic `<g id="...">` layers back-to-front.
@@ -113,7 +113,7 @@ uv run python .agents/skills/svg-craft/scripts/svg_verify.py zoom output/svg-cra
 
 ## 5. Pre-Delivery Verification Checklist
 
-- [ ] Verified no workspace-local skill or dedicated repo generator script was bypassed.
+- [ ] Verified this task is standalone SVG (not physical `mm` packaging / `.ai` print work belonging to `design-to-svg`).
 - [ ] `svg_verify.py lint` passed with zero errors, zero text overlaps, and zero unintended `viewBox` clipping.
 - [ ] Rendered PNG(s) inspected directly via `read_file` (including `sheet --mono` for marks/icons and `zoom --grid` for tight joints/arrows/details).
 - [ ] Every requirement from the user's prompt (subject, labels, alignment, colors, proportions, transparency) is visibly satisfied in the final rendered image.

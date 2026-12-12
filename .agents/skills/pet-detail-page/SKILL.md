@@ -7,7 +7,9 @@ description: "End-to-end Korean pet product detail page (상세페이지) produc
 
 Use this skill whenever the user wants to plan, design, revise, or export a long vertical Korean pet product detail page (`상세페이지`) for treats, chews, wet food, pee pads, cat litter, bowls, carriers, toilets, toys, fences, or pet beds.
 
-**Mandatory First Action**: Before interviewing or writing any HTML, read ALL THREE reference files completely from line 1 to EOF:
+> **Routing Boundary**: If the user ONLY asks for standalone Google AI Studio photo/video prompts (without building a full HTML detail page), yield to `.agents/skills/ai-studio-prompt/SKILL.md` instead.
+
+**Reference Loading**: For a brand-new full detail page, read all three references completely before interviewing or writing HTML (for quick copy/color edits to an existing page, read only the relevant reference):
 1. [references/design-module-dna.md](./references/design-module-dna.md) — 15 agency-grade pet detail page modules, mobile typography floor, visual texture/rhythm rules, and the 425-class Anti-Pattern Ban List.
 2. [references/goodfriend-catalog.md](./references/goodfriend-catalog.md) — `(주)굿프랜드컴퍼니` B2B2C wholesale supply rules (no shipping/price/coupon/mall lock-in), 4 pet categories, legal labeling templates, and importer metadata defaults.
 3. [references/ai-photo-qc.md](./references/ai-photo-qc.md) — Relighting-Only copy-paste English prompt templates and the mandatory 5-Point AI Photo Visual QC Gate.
@@ -24,16 +26,20 @@ Use this skill whenever the user wants to plan, design, revise, or export a long
 
 ---
 
-## Step 1: Grill-Me Spec & Asset Discovery Interview
+## Step 1: Spec & Asset Discovery (Full Grill-Me vs Fast-Track)
 
-If the user gives a short prompt (e.g., *"소고기츄 상세페이지 만들어줘"*, *"새로 수입한 고양이 화장실 상세페이지 짜줘"*), **do NOT jump straight into HTML**. Run a concise, structured Grill-Me interview in plain Korean (**maximum 4–5 bite-sized questions per round, 2 rounds max**) until you have enough verified facts:
+- **Fast-Track / Quick-Edit Mode (Skip Full Interview!)**:
+  - If the user is revising an existing detail page (changing text, swapping a photo, tweaking colors/spacing) OR explicitly asks *"일단 빠르게 1차 시안부터 띄워줘"*, skip the 2-round interview and blueprint gate — apply the edit or build an immediate draft with `[확인 필요]` placeholders and live preview!
+- **Full New Page Mode**: If the user gives a short prompt for a brand-new detail page (e.g., *"소고기츄 상세페이지 만들어줘"*), run a concise, structured Grill-Me interview in plain Korean (**maximum 4–5 bite-sized questions per round, 2 rounds max**) until you have enough verified facts:
 
 ### Round 1 (Scope, Category & Positioning)
 1. **상품명 & 카테고리**: 어떤 상품인가요? (예: 강아지/고양이 간식·개껌·캔 / 배변패드·모래 / 수입 용품·식기·캐리어 / 울타리·하우스)
 2. **브랜드 & 공급 용도**: 브랜드명(예: 굿프랜드, 도모다찌, 덱사스, 메이크슈어 등)과 **도매 공급용(가격·배송 문구 제외, 기본값)**으로 만들지, 자사몰 상단 배너도 따로 뽑을지 알려주세요.
 3. **옵션(SKU) 구성**: 단일 상품인가요, 아니면 사이즈/맛/컬러가 여러 개인가요? (예: 8p/20p/24p, 4컬러 등)
-4. **현재 보유한 사진/자료**: 지금 가지고 계신 사진(단색 배경 누끼, 패키지 파일, 공장 스펙표 등)이 있으면 채팅에 올려주시거나 파일 위치를 알려주세요. *(외부 파일은 `AGENTS.md` 규칙에 따라 반드시 `input/<product-slug>/`로 복사한 뒤 작업합니다.)*
-5. **경쟁사·리뷰 조사 (선택)**: 바로 내장된 고퀄 디자인 패턴으로 기획에 들어갈까요, 아니면 시작 전에 경쟁사 상품/리뷰 조사도 함께 진행할까요? *(기본: 생략하고 바로 기획)*
+4. **현재 보유한 사진/자료**: 지금 가지고 계신 사진(단색 배경 누끼, 패키지 파일, 공장 스펙표 등)이 있으면 채팅에 올려주시거나 파일 위치를 알려주세요.
+5. **경쟁사·리뷰 조사 (선택)**: 바로 내장된 디자인 패턴으로 기획에 들어갈까요, 아니면 시작 전에 경쟁사 상품/리뷰 조사도 함께 진행할까요? *(기본: 생략하고 바로 기획)*
+
+*(Internal agent rule: copy any external user photos into `input/<product-slug>/` per `AGENTS.md` before working — do not mention internal rule names to the user.)*
 
 ### Round 2 (Specs, Persuasion Points & Legal Details — Ask Only What Is Still Missing)
 1. **핵심 강점 2~4가지**: 이 상품에서 고객에게 꼭 어필하고 싶은 포인트가 무엇인가요? (예: 대용량 소포장, 무향, 고단백, 저소음, 분리세척 등)
@@ -121,7 +127,7 @@ When the user says they are ready to export (`내보내줘`, `이미지로 저�
 
 1. **Ensure Playwright Is Available (Auto-Uses Installed Chrome / Edge)**:
    - `export_detail_page.py` automatically falls back to system Google Chrome or Microsoft Edge (pre-installed on Windows), so you normally do NOT need a 150MB browser download.
-   - Run directly via `uv run --with playwright` (or install the group once via `uv sync --group crawler`). Only run `uv run playwright install chromium` if neither Chrome nor Edge is installed on the machine.
+   - Run directly via `uv run --with playwright` (or install the group once via `uv sync --inexact --group crawler`). Only run `uv run playwright install chromium` if neither Chrome nor Edge is installed on the machine.
 2. **Run 3x Supersampled Export & Safe-Boundary Slicing**:
    ```bash
    uv run --with playwright python .agents/skills/pet-detail-page/scripts/export_detail_page.py "output/detail-pages/<product-slug>" --width 1000 --scale 3 --format jpg --also-retina --full-image

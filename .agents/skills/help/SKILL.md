@@ -31,6 +31,7 @@ Write a clean JSON summary file into `output/help/_summary_tmp.json` (never pass
 
 ```json
 {
+  "slug": "short-ascii-slug (optional, e.g. smartstore-excel)",
   "title": "짧고 명확한 요청 제목 (예: 네이버 스마트스토어 정산 엑셀 자동 정리 요청)",
   "category": "오류 해결 | 새 기능/스킬 요청 | 환경/설정 문제 | 사용법 문의",
   "user_goal": "사용자가 원래 하려고 했던 일을 쉬운 한국어 1~3문장으로 요약",
@@ -51,18 +52,17 @@ Write a clean JSON summary file into `output/help/_summary_tmp.json` (never pass
 
 ### Step 2: Build the Complete Handoff Markdown File
 
-Run `export_help_report.py` via `uv run python` (passing the current conversation UUID if known, or omitting `--session` to auto-detect the active conversation):
+Run `export_help_report.py` via `uv run python` as a **single-line command** (passing the current conversation UUID if known, or omitting `--session` to auto-detect the active conversation; pass `--cleanup-summary` so Python unlinks `_summary_tmp.json` safely on Windows without needing shell delete commands):
 
 ```bash
-uv run python .agents/skills/help/scripts/export_help_report.py \
-  --summary-file output/help/_summary_tmp.json \
-  --slug "<short-english-or-korean-slug>"
+uv run python .agents/skills/help/scripts/export_help_report.py --summary-file output/help/_summary_tmp.json --slug "<short-ascii-slug>" --cleanup-summary
 ```
 
 Useful flags:
 - `--session <uuid>`: Explicitly target a specific conversation UUID (recommended when you know the active conversation ID).
 - `--include-tools`: Also include full tool-call arguments and truncated outputs inside the transcript section (useful when debugging complex script/environment failures; by default, clean User + Agent dialogue plus a compact "Failed Commands & Errors" section are included so the file stays readable on mobile KakaoTalk).
-- `--copy-desktop`: Also copy the generated `.md` file to the user's Desktop (using a non-overwriting filename) if the user asks to put it on the Desktop for easy KakaoTalk drag-and-drop.
+- `--copy-desktop`: Also copy the generated `.md` file to the user's Desktop (resolving Windows OneDrive Desktop redirection automatically and using a non-overwriting filename) if the user asks to put it on the Desktop for easy KakaoTalk drag-and-drop.
+- `--cleanup-summary`: Automatically deletes the temporary `output/help/_summary_tmp.json` file once the report is safely written.
 
 The script automatically:
 1. Embeds your Korean executive summary at the top.
@@ -71,8 +71,6 @@ The script automatically:
 4. Appends a safe **Workspace File List** (filenames & sizes only, zero file content).
 5. Appends the **Verbatim Current Conversation Transcript** (`User` + `Agent` turns, with automatic secret-pattern redaction).
 6. Saves the file to `output/help/help_YYYYMMDD_HHMM_<slug>.md`.
-
-After verifying the generated `.md` file exists and is non-empty, remove the temporary `output/help/_summary_tmp.json` file (single-file unlink only).
 
 ### Step 3: Present Plain-Korean Delivery Instructions + Copyable KakaoTalk Intro
 

@@ -4,7 +4,7 @@ Antigravity Starter Kit — Environment & Per-Skill Compatibility Doctor
 
 Audits Python/uv toolchain, UTF-8 Korean file I/O, Korean system fonts (for charts/icons),
 OneDrive path hazards, installed browsers, Antigravity session DB readability, and Windows
-WebView2/Win32 readiness across all 10 starter kit skills. Optionally writes `.local_env.json`
+WebView2/Win32 readiness across all 12 starter kit skills. Optionally writes `.local_env.json`
 so the agent never has to guess machine-specific paths or mutate `SKILL.md` files.
 """
 
@@ -275,7 +275,7 @@ def check_module_group(mods: list[str]) -> dict[str, bool]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Audit Antigravity Starter Kit environment, verify all 10 skills, and optionally save .local_env.json."
+        description="Audit Antigravity Starter Kit environment, verify all 12 skills, and optionally save .local_env.json."
     )
     parser.add_argument(
         "--create-dirs",
@@ -340,7 +340,7 @@ def main() -> None:
     if sys.platform == "win32" and webview2["installed"] is False:
         warnings.append(
             "Microsoft Edge WebView2 Runtime was not detected. Install via: "
-            "winget install --id=Microsoft.EdgeWebView2Runtime -e"
+            "winget install --id=Microsoft.EdgeWebView2Runtime -e --accept-source-agreements --accept-package-agreements"
         )
     if session_db["status"] == "BLOCKED":
         warnings.append(
@@ -427,6 +427,19 @@ def main() -> None:
                 "Zero-dependency headless Chromium/Edge SVG linter, contact sheet, and vector zoom inspector ready."
                 if (browsers["chrome"] or browsers["edge"])
                 else "No Chrome/Edge detected for headless SVG rendering and live getBBox() linting."
+            ),
+        },
+        "ai-studio-prompt": {
+            "ready": utf8_ok,
+            "note": "Zero-dependency Google AI Studio photo/video prompt playbooks & pet-product promo recipes ready.",
+        },
+        "illustrator-tutor": {
+            "ready": utf8_ok and core_status.get("pypdf", False) and core_status.get("bs4", False),
+            "local_index_exists": (ROOT / "output" / "illustrator-tutor" / "docs_index.db").is_file(),
+            "note": (
+                "12 built-in Illustrator 2025-2026 manuals, SQLite FTS5 search, PDF importer, and .ai/.svg inspector ready."
+                if (utf8_ok and core_status.get("pypdf", False) and core_status.get("bs4", False))
+                else "Run `uv sync` to enable pypdf/bs4 for PDF manual indexing and .ai inspection."
             ),
         },
     }

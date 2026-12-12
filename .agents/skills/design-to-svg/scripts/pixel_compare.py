@@ -79,7 +79,8 @@ def main() -> None:
     out_path = next_versioned_path(args.out) if args.auto_version else args.out
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    ref_raw = Image.open(args.ref).convert("RGB")
+    with Image.open(args.ref) as raw_ref:
+        ref_raw = raw_ref.convert("RGB")
     rw, rh = ref_raw.size
     if rw > args.max_panel_w:
         scale = args.max_panel_w / float(rw)
@@ -102,7 +103,8 @@ def main() -> None:
             fonts_manifest=args.fonts_manifest,
             fonts_dir=args.fonts_dir,
         )
-        ren_img = Image.open(tmp_png).convert("RGB").resize((pw, ph), Image.Resampling.LANCZOS)
+        with Image.open(tmp_png) as raw_ren:
+            ren_img = raw_ren.convert("RGB").resize((pw, ph), Image.Resampling.LANCZOS)
     finally:
         tmp_png.unlink(missing_ok=True)
 

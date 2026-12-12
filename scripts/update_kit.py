@@ -77,6 +77,8 @@ def detect_git_remote_repo() -> str | None:
             cwd=ROOT,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=5,
         )
         if res.returncode != 0:
@@ -97,6 +99,8 @@ def git_has_commits() -> bool:
         cwd=ROOT,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     return res.returncode == 0
 
@@ -120,7 +124,7 @@ def is_kit_path(rel_posix: str) -> bool:
 
 
 def run_git(cmd: list[str]) -> subprocess.CompletedProcess[str]:
-    res = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    res = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if res.returncode != 0:
         detail = (res.stderr or res.stdout or "").strip()
         raise RuntimeError(f"`{' '.join(cmd)}` failed: {detail}")
@@ -148,9 +152,18 @@ def update_via_git(branch: str, dry_run: bool) -> dict:
         cwd=ROOT,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     if dirty.returncode == 0 and dirty.stdout.strip():
-        subprocess.run(["git", "checkout", "--", "uv.lock"], cwd=ROOT, capture_output=True, text=True)
+        subprocess.run(
+            ["git", "checkout", "--", "uv.lock"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
 
     run_git(["git", "pull", "--ff-only", "origin", branch])
     after = run_git(["git", "rev-parse", "HEAD"]).stdout.strip()
@@ -220,7 +233,13 @@ def update_via_zip(repo: str, branch: str, dry_run: bool) -> dict:
 
             if dest.exists():
                 old_bytes = dest.read_bytes()
-                if old_bytes == new_bytes:
+                is_text = dest.suffix.lower() in {".md", ".py", ".toml", ".txt", ".json", ".svg", ".html", ".css", ".js", ".lock", ""}
+                same = (
+                    old_bytes.replace(b"\r\n", b"\n") == new_bytes.replace(b"\r\n", b"\n")
+                    if is_text
+                    else old_bytes == new_bytes
+                )
+                if same:
                     unchanged.append(rel_posix)
                     continue
                 updated.append(rel_posix)

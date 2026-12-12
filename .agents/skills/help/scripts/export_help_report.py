@@ -315,22 +315,50 @@ def safe_non_overwriting_copy(src: Path, dest_dir: Path) -> Path:
     raise RuntimeError(f"Could not find an unused filename in {dest_dir}")
 
 
+def resolve_desktop_dir() -> Path:
+    """Resolve Desktop directory via .local_env.json, Windows Registry (OneDrive-safe), or ~/Desktop."""
+    if PROFILE_PATH.exists():
+        try:
+            prof = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
+            if prof.get("desktop_dir") and Path(prof["desktop_dir"]).is_dir():
+                return Path(prof["desktop_dir"])
+        except Exception:
+            pass
+    if sys.platform == "win32":
+        try:
+            import winreg
+
+            with winreg.OpenKey(
+                winreg.HKEY_CURRENT_USER,
+                r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders",
+            ) as k:
+                raw, _ = winreg.QueryValueEx(k, "Desktop")
+                expanded = os.path.expandvars(str(raw))
+                if expanded and Path(expanded).exists():
+                    return Path(expanded).resolve()
+        except Exception:
+            pass
+    return Path.home() / "Desktop"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Generate a Korean Markdown handoff report (summary + errors + env + verbatim transcript) for KakaoTalk."
     )
     parser.add_argument("--summary-file", default=None, help="Path to JSON file with summary fields")
     parser.add_argument("--session", default=None, help="Target conversation UUID (omit to auto-detect latest)")
-    parser.add_argument("--slug", default="request", help="Short filename slug")
+    parser.add_argument("--slug", default=None, help="Short filename slug (or set 'slug' inside summary JSON)")
     parser.add_argument("--include-tools", action="store_true", help="Include tool calls and outputs in transcript")
     parser.add_argument("--copy-desktop", action="store_true", help="Also save a non-overwriting copy on Desktop")
+    parser.add_argument("--cleanup-summary", action="store_true", help="Remove --summary-file after successful export")
     parser.add_argument("--out", default=None, help="Explicit output .md path (default: output/help/help_<ts>_<slug>.md)")
     args = parser.parse_args()
 
     summary: dict[str, Any] = {}
+    summary_path: Path | None = None
     if args.summary_file:
-        sp = Path(args.summary_file).expanduser().resolve()
-        summary = json.loads(sp.read_text(encoding="utf-8"))
+        summary_path = Path(args.summary_file).expanduser().resolve()
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
 
     conv_id, transcript_path = resolve_transcript(args.session)
     meta = get_session_metadata(conv_id) if conv_id else {}
@@ -341,7 +369,7 @@ def main() -> int:
     now_local = datetime.now()
     ts_display = now_local.strftime("%Y-%m-%d %H:%M")
     ts_file = now_local.strftime("%Y%m%d_%H%M")
-    slug = sanitize_slug(args.slug)
+    slug = sanitize_slug(args.slug or str(summary.get("slug") or "request"))
 
     title = str(summary.get("title") or meta.get("title") or "도움 요청 정리").strip()
     category = str(summary.get("category") or "도움 요청").strip()
@@ -432,15 +460,13 @@ def main() -> int:
 
     desktop_copy: Path | None = None
     if args.copy_desktop:
-        desktop_dir = Path.home() / "Desktop"
-        if PROFILE_PATH.exists():
-            try:
-                prof = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
-                if prof.get("desktop_dir") and Path(prof["desktop_dir"]).is_dir():
-                    desktop_dir = Path(prof["desktop_dir"])
-            except Exception:
-                pass
-        desktop_copy = safe_non_overwriting_copy(out_path, desktop_dir)
+        desktop_copy = safe_non_overwriting_copy(out_path, resolve_desktop_dir())
+
+    if args.cleanup_summary and summary_path and summary_path.is_file():
+        try:
+            summary_path.unlink(missing_ok=True)
+        except OSError:
+            pass
 
     result = {
         "ok": True,

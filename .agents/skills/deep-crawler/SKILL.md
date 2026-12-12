@@ -26,10 +26,10 @@ Antigravity includes a live interactive built-in browser (`browser` subagent) th
 
 Before running any crawler:
 1. **Never Bypass Access Controls or Bot Challenges**:
-   - **CAPTCHA / Anti-Bot Gates**: NEVER attempt to solve, click through, wait out, or bypass CAPTCHAs, Cloudflare Turnstile, reCAPTCHA, hCaptcha, proof-of-work challenges, or `403`/`429` anti-bot walls (neither in scripts nor in the browser). Stop immediately and inform the user clearly in Korean.
+   - **CAPTCHA / Anti-Bot Gates (`403` / Turnstile / reCAPTCHA)**: NEVER attempt to solve, click through, wait out, or bypass CAPTCHAs, proof-of-work challenges, or `403` anti-bot walls (neither in scripts nor in the browser). Stop immediately, explain clearly in plain Korean that the site blocks automated collection, and offer practical alternatives (e.g., opening the page in the built-in browser or saving the webpage/Excel file manually into `input/` for local cleanup).
    - **Login Walls (User's Own Account)**: Never attempt to bypass authentication or scrape credentials in scripts. Instead, switch to the **built-in browser (`browser` subagent)** workflow above so the user can sign in normally in the browser pane and let you continue safely.
 2. **Respectful Throttling**:
-   - Always apply polite jittered delays (`0.8s` to `2.0s`) between requests, cap concurrency (default `1` to `3`), and use bounded exponential backoff on transient `5xx` errors.
+   - Always apply polite jittered delays (`0.8s` to `2.0s`) between requests, cap concurrency (default `1` to `3`), and use bounded exponential backoff on transient `429`/`5xx` rate-limit errors (if `429` persists after 3 polite backoffs, pause and explain cleanly in Korean).
 3. **Confirm Large Runs First**:
    - If a crawl exceeds ~50 pages or ~500 items, test on 1–2 pages first, show the user a sample of 3 extracted rows, and confirm before running the full job.
 
@@ -61,16 +61,16 @@ Only escalate here when content is rendered client-side or requires scrolling/cl
 
 1. **Install crawler dependencies on demand (first time only)**:
    ```bash
-   uv sync --group crawler
-   uv run playwright install chromium
+   uv sync --inexact --group crawler
    ```
+   - **Prefer Already-Installed Chrome/Edge First** (check `.local_env.json` `browsers` — saves ~300MB download and avoids corporate firewall blocks): launch Playwright with `channel="chrome"` or `channel="msedge"`. Run `uv run playwright install chromium` ONLY if neither Chrome nor Edge is installed.
 2. **Prefer XHR/Fetch Response Interception Over DOM Scraping**:
    Attach `page.on("response", handler)` to capture JSON API payloads as the page loads or scrolls. Fall back to DOM extraction only if no JSON payload exists.
-3. **Mandatory Browser Cleanup**:
-   Always wrap Playwright execution in `try ... finally` so Chromium never leaks background processes:
+3. **Mandatory Browser Cleanup & Windows UTF-8 Safety**:
+   Always reconfigure stdout/stderr to UTF-8 at the top of `scraper.py` (`sys.stdout.reconfigure(encoding="utf-8", errors="replace")`) and wrap Playwright execution in `try ... finally` so Chromium never leaks background processes:
    ```python
    with sync_playwright() as p:
-       browser = p.chromium.launch(headless=True)
+       browser = p.chromium.launch(headless=True, channel="msedge")  # or channel="chrome", fallback to default
        try:
            context = browser.new_context(locale="ko-KR")
            page = context.new_page()
@@ -85,7 +85,7 @@ Only escalate here when content is rendered client-side or requires scrolling/cl
 
 ## Checkpointing & Resume Pattern (For Jobs > 30 Items)
 
-Write every extracted record immediately to an append-only checkpoint file (`output/<task_slug>/checkpoint.jsonl`) keyed by a unique ID or URL:
+Write every extracted record immediately to an append-only checkpoint file (`output/<task_slug>/checkpoint.jsonl`, always opened with explicit `encoding="utf-8"`) keyed by a unique ID or URL:
 - On restart, load already-seen keys from `checkpoint.jsonl` and skip them.
 - Deduplicate cleanly before generating final deliverables.
 
@@ -101,6 +101,6 @@ Save all outputs inside `output/<task_slug>_<YYYYMMDD>/` (use natural Korean col
 2. **`data.csv`**:
    - Always save with `encoding="utf-8-sig"` (UTF-8 with BOM) so Microsoft Excel on Windows opens Korean and non-ASCII characters without garbling.
 3. **`scraper.py`**:
-   - Save the reusable crawler script in the task folder (with `--limit` and `--resume` CLI flags) so the user can re-run it anytime later.
+   - Save the reusable crawler script in the task folder (with UTF-8 stdout reconfigure and `--limit` / `--resume` flags for the **agent** to re-run whenever the user asks in plain Korean — never tell a non-developer user to type CLI flags manually).
 
 Conclude by reporting total items collected, any skipped/blocked pages, a 3–5 row preview table, and clickable links to the saved Excel/CSV files.

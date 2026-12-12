@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -12,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import pikepdf
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -107,6 +108,39 @@ def inspect_ai_pdf(ai_path: Path) -> dict[str, Any]:
         }
 
 
+def load_korean_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    """Load an installed Korean TrueType font (Windows Malgun Gothic / macOS Apple SD Gothic Neo)."""
+    candidates: list[Path] = []
+    local_env = SCRIPT_DIR.parent.parent.parent.parent / ".local_env.json"
+    if local_env.is_file():
+        try:
+            prof = json.loads(local_env.read_text(encoding="utf-8"))
+            if prof.get("korean_font_path"):
+                candidates.append(Path(prof["korean_font_path"]))
+        except Exception:
+            pass
+    if sys.platform == "win32":
+        win_fonts = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
+        candidates.extend([win_fonts / "malgun.ttf", win_fonts / "malgunbd.ttf", win_fonts / "NanumGothic.ttf"])
+    elif sys.platform == "darwin":
+        candidates.extend([
+            Path("/System/Library/Fonts/AppleSDGothicNeo.ttc"),
+            Path("/System/Library/Fonts/Supplemental/AppleGothic.ttf"),
+        ])
+    else:
+        candidates.extend([
+            Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
+            Path("/usr/share/fonts/truetype/nanum/NanumGothic.ttf"),
+        ])
+    for fp in candidates:
+        if fp.is_file():
+            try:
+                return ImageFont.truetype(str(fp), size=size)
+            except Exception:
+                continue
+    return ImageFont.load_default()
+
+
 def render_spec_sheet(
     out_png: Path,
     title: str,
@@ -120,53 +154,58 @@ def render_spec_sheet(
 ) -> None:
     w = 1280
     swatch_rows = max(1, (len(palette) + 5) // 6)
-    h = 340 + swatch_rows * 110 + (len(blockers) + len(warnings) + len(passed)) * 26 + 80
-    img = Image.new("RGB", (w, max(620, h)), (248, 248, 250))
+    h = 360 + swatch_rows * 114 + (len(blockers) + len(warnings) + len(passed)) * 30 + 80
+    img = Image.new("RGB", (w, max(640, h)), (248, 248, 250))
     draw = ImageDraw.Draw(img)
 
-    # Header bar
-    status_color = (185, 28, 28) if blockers else ((180, 105, 10) if warnings else (22, 128, 60))
-    status_text = "BLOCKED" if blockers else ("PASS WITH WARNINGS" if warnings else "PREFLIGHT PASS")
-    draw.rectangle([0, 0, w, 86], fill=(24, 24, 28))
-    draw.text((32, 22), f"PRINT SPEC SHEET & PREFLIGHT REPORT  |  {title}", fill=(255, 255, 255))
-    draw.text((32, 50), f"Physical Size: {width_mm:.2f}mm x {height_mm:.2f}mm   |   Unique Colors: {len(palette)}", fill=(180, 185, 195))
-    draw.rectangle([w - 250, 22, w - 32, 64], fill=status_color)
-    draw.text((w - 232, 36), status_text, fill=(255, 255, 255))
+    font_title = load_korean_font(20)
+    font_sub = load_korean_font(14)
+    font_sec = load_korean_font(16)
+    font_body = load_korean_font(13)
 
-    y = 110
-    draw.text((32, y), "1. COLOR PALETTE SWATCHES (Hex / CMYK)", fill=(30, 30, 36))
-    y += 28
+    # Header bar (plain Korean + clear status badge)
+    status_color = (185, 28, 28) if blockers else ((180, 105, 10) if warnings else (22, 128, 60))
+    status_text = "출고 전 확인 필요" if blockers else ("주의 항목 확인" if warnings else "인쇄 검수 통과")
+    draw.rectangle([0, 0, w, 90], fill=(24, 24, 28))
+    draw.text((32, 18), f"인쇄 사양서 및 최종 검수표  |  {title}", fill=(255, 255, 255), font=font_title)
+    draw.text((32, 52), f"실물 크기: {width_mm:.2f}mm x {height_mm:.2f}mm   |   사용 색상 수: {len(palette)}색", fill=(195, 200, 210), font=font_sub)
+    draw.rectangle([w - 230, 22, w - 32, 66], fill=status_color)
+    draw.text((w - 210, 35), status_text, fill=(255, 255, 255), font=font_sec)
+
+    y = 114
+    draw.text((32, y), "1. 사용 색상표 (Hex / 인쇄용 CMYK)", fill=(30, 30, 36), font=font_sec)
+    y += 32
     for idx, hx in enumerate(palette[:18]):
         col = idx % 6
         row = idx // 6
         sx = 32 + col * 204
-        sy = y + row * 102
+        sy = y + row * 106
         rgb = (int(hx[1:3], 16), int(hx[3:5], 16), int(hx[5:7], 16))
         draw.rectangle([sx, sy, sx + 188, sy + 52], fill=rgb, outline=(180, 180, 185), width=1)
-        draw.text((sx + 2, sy + 58), hx.upper(), fill=(25, 25, 30))
+        draw.text((sx + 2, sy + 58), hx.upper(), fill=(25, 25, 30), font=font_body)
         if cmyk_map and hx.upper() in {k.upper(): v for k, v in cmyk_map.items()}:
             cm = {k.upper(): v for k, v in cmyk_map.items()}[hx.upper()]
             vals = [int(round(v * 100)) if max(cm) <= 1.0 else int(round(v)) for v in cm]
             cmyk_str = f"C{vals[0]} M{vals[1]} Y{vals[2]} K{vals[3]}"
         else:
-            cmyk_str = "CMYK: verify in AI/RIP"
-        draw.text((sx + 2, sy + 76), cmyk_str, fill=(95, 100, 110))
+            cmyk_str = "인쇄소/일러스트 CMYK 확인"
+        draw.text((sx + 2, sy + 78), cmyk_str, fill=(95, 100, 110), font=font_body)
 
-    y += swatch_rows * 102 + 24
-    draw.text((32, y), "2. 8-POINT PREFLIGHT CHECKLIST", fill=(30, 30, 36))
-    y += 28
+    y += swatch_rows * 106 + 26
+    draw.text((32, y), "2. 8단계 인쇄 사전 점검 결과", fill=(30, 30, 36), font=font_sec)
+    y += 32
 
     for b in blockers:
-        draw.rectangle([32, y - 2, w - 32, y + 20], fill=(254, 226, 226))
-        draw.text((40, y + 2), f"[BLOCKER] {b}", fill=(153, 27, 27))
-        y += 26
+        draw.rectangle([32, y - 3, w - 32, y + 23], fill=(254, 226, 226))
+        draw.text((40, y + 2), f"[필수 수정] {b}", fill=(153, 27, 27), font=font_body)
+        y += 30
     for wn in warnings:
-        draw.rectangle([32, y - 2, w - 32, y + 20], fill=(254, 243, 199))
-        draw.text((40, y + 2), f"[WARN]    {wn}", fill=(146, 64, 14))
-        y += 26
+        draw.rectangle([32, y - 3, w - 32, y + 23], fill=(254, 243, 199))
+        draw.text((40, y + 2), f"[주의 확인] {wn}", fill=(146, 64, 14), font=font_body)
+        y += 30
     for ok in passed:
-        draw.text((40, y + 2), f"[PASS]    {ok}", fill=(22, 101, 52))
-        y += 24
+        draw.text((40, y + 2), f"[통과]      {ok}", fill=(22, 101, 52), font=font_body)
+        y += 26
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_png)

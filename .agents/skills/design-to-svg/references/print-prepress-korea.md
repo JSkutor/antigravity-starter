@@ -29,7 +29,7 @@ Monitors emit light (**RGB**), whereas commercial presses print ink (**CMYK**: C
   ```
 - **Pantone Spot Colors (`별색`)**: For exact brand hues like Hermès Orange on gravure vinyl, specify the Pantone Solid Coated chip (e.g., `PANTONE 1655 C` or `1585 C`) on `05_print_spec_sheet.png` so the factory mixes a dedicated spot ink cylinder instead of dithering CMYK halftone dots.
 
-*(Optional Ghostscript check: If `gs` is installed on the developer's machine, you can inspect CMYK plate separations directly via `gs -dNOPAUSE -dBATCH -dSAFER -sDEVICE=tiffsep -sOutputFile=plate_%s.tif 03_print_outlined.ai` to confirm barcodes appear ONLY on `plate_k.tif`.)*
+*(Optional Ghostscript check: If Ghostscript is installed — `gswin64c` on Windows or `gs` on macOS — you can inspect CMYK plate separations directly via `-dNOPAUSE -dBATCH -dSAFER -sDEVICE=tiffsep -sOutputFile=plate_%s.tif 03_print_outlined.ai` to confirm barcodes appear ONLY on `plate_k.tif`.)*
 
 ---
 

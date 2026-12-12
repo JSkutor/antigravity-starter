@@ -14,7 +14,7 @@ Use this skill whenever the user wants a standalone Windows desktop utility — 
 On first use, explain briefly in Korean and install the `windows-app` dependency group inside `.venv`:
 
 ```bash
-uv sync --group windows-app
+uv sync --inexact --group windows-app
 ```
 
 This provides `pywebview` (uses Windows' built-in Edge WebView2), `pystray`, `pyinstaller`, `pyperclip`, `mss`, `watchdog`, and `pywin32` (on Windows). All visible app titles, buttons, tray menus, and notifications MUST be written in natural Korean per `AGENTS.md`.
@@ -55,15 +55,18 @@ Users frequently double-click a tray utility `.exe` twice, spawning duplicate tr
 
 ```python
 import ctypes
+from ctypes import wintypes
 
 ERROR_ALREADY_EXISTS = 183
 
 def acquire_single_instance(mutex_name: str):
     if sys.platform != "win32":
         return True
-    kernel32 = ctypes.windll.kernel32
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR]
+    kernel32.CreateMutexW.restype = wintypes.HANDLE
     handle = kernel32.CreateMutexW(None, False, mutex_name)
-    if not handle or kernel32.GetLastError() == ERROR_ALREADY_EXISTS:
+    if not handle or ctypes.get_last_error() == ERROR_ALREADY_EXISTS:
         return None
     return handle  # Store in a global variable so GC never closes it!
 ```
@@ -154,7 +157,11 @@ class GlobalHotkeyThread(threading.Thread):
    def force_foreground_by_title(title: str) -> None:
        if sys.platform != "win32":
            return
-       user32 = ctypes.windll.user32
+       user32 = ctypes.WinDLL("user32", use_last_error=True)
+       user32.FindWindowW.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR]
+       user32.FindWindowW.restype = wintypes.HWND
+       user32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
+       user32.SetForegroundWindow.argtypes = [wintypes.HWND]
        hwnd = user32.FindWindowW(None, title)
        if not hwnd:
            return
@@ -167,6 +174,7 @@ class GlobalHotkeyThread(threading.Thread):
 
 ### Invariant 6: Safe Zero-Admin Startup Registration & UI Polish
 - Only enable "윈도우 시작 시 자동 실행" when the user explicitly opts in, using `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` (zero admin rights) and always include an in-app ON/OFF toggle.
+- **Quoted Paths & No Console Window**: Always wrap executable/script paths in double quotes inside the `Run` value (handles spaces and Korean folders like `OneDrive\바탕 화면`), and register either the packaged `"<AppSlug>.exe"` OR `'"<venv>\Scripts\pythonw.exe" "<main.py>"'` (never `python.exe`, which pops up a black terminal window on login).
 - Keep UI self-contained offline (`<meta charset="utf-8">`, clean system Korean font stack `"Malgun Gothic", sans-serif`), avoid dynamic `innerHTML`, and generate a multi-size `.ico` (`16, 32, 48, 64, 128, 256`) in `assets/icon.ico` via `Pillow`.
 
 ---
@@ -177,8 +185,8 @@ GUI event loops (`webview.start()`) run indefinitely and will hang a synchronous
 1. **Always build a `--smoke-test` flag into `main.py`**:
    - When `--smoke-test` is passed, `webview.start(func=...)` waits ~1.5 seconds after window load, verifies no startup exceptions occurred, calls `window.destroy()`, and exits with code `0`.
    - Run `uv run python apps/<app-slug>/main.py --smoke-test` first to verify clean startup!
-2. **Launching interactively for the user**:
-   - Launch in daemon/background mode (`IsDaemon: true`) or via `Start-Process` on Windows so the app stays open for the user without blocking your turn.
+2. **Launching interactively for the user (Zero Black Console Window on Windows)**:
+   - On Windows, launch unpackaged apps via `.venv\Scripts\pythonw.exe` (e.g., `Start-Process ".venv\Scripts\pythonw.exe" -ArgumentList "apps/<app-slug>/main.py"`) or launch the packaged `--windowed` `.exe` so no stray black console window opens behind the GUI.
 
 ---
 
@@ -188,18 +196,11 @@ When the user wants a standalone `.exe`:
 
 1. **Prefer `--onedir` Over `--onefile`**:
    - `--onedir` launches in **< 0.5 seconds** and triggers **far fewer Windows Defender false positives** than `--onefile` self-extracting binaries.
-2. **Build Command**:
-   ```bash
-   uv run pyinstaller --noconfirm --clean --onedir --windowed \
-     --name "<AppName>" \
-     --icon "apps/<app-slug>/assets/icon.ico" \
-     --add-data "apps/<app-slug>/ui;ui" \
-     --add-data "apps/<app-slug>/assets;assets" \
-     --distpath "apps/<app-slug>/dist" \
-     --workpath "apps/<app-slug>/build" \
-     --specpath "apps/<app-slug>" \
-     "apps/<app-slug>/main.py"
+2. **Build Command (Single-Line PowerShell-Safe, ASCII Binary Name)**:
+   Use an ASCII `--name` (e.g., `<AppSlug>`) for the `.exe` binary to prevent PyInstaller bootloader encoding issues on Korean Windows, while keeping the window title and Desktop `.lnk` shortcut in natural Korean:
+   ```powershell
+   uv run pyinstaller --noconfirm --clean --onedir --windowed --name "<AppSlug>" --icon "apps/<app-slug>/assets/icon.ico" --add-data "apps/<app-slug>/ui;ui" --add-data "apps/<app-slug>/assets;assets" --distpath "apps/<app-slug>/dist" --workpath "apps/<app-slug>/build" --specpath "apps/<app-slug>" "apps/<app-slug>/main.py"
    ```
    *(On macOS/Linux, replace `;` with `:` in `--add-data`.)*
 3. **Desktop Shortcut (Ask User First)**:
-   - Using `win32com.client` (`WScript.Shell`) targeting `desktop_dir` from `.local_env.json` (which handles `OneDrive\바탕 화면` redirection!), offer to create a clean `.lnk` shortcut pointing to `apps/<app-slug>/dist/<AppName>/<AppName>.exe`.
+   - Using `win32com.client` (`WScript.Shell`) targeting `desktop_dir` from `.local_env.json` (which handles `OneDrive\바탕 화면` redirection!), offer to create a clean Korean-named `.lnk` shortcut pointing to `apps/<app-slug>/dist/<AppSlug>/<AppSlug>.exe`.

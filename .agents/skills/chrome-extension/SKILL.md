@@ -64,7 +64,7 @@ extensions/<extension-slug>/
 
 ## Generating Crisp Extension Icons (No Placeholder Icons)
 
-Always generate crisp 16px, 48px, and 128px PNG icons inside `extensions/<extension-slug>/icons/` using a Python script (`Pillow`, already installed by `init`):
+Always generate crisp 16px, 48px, and 128px PNG icons inside `extensions/<extension-slug>/icons/` using a temporary Python script placed under `output/` (never leave `.py` helper scripts inside the unpacked `extensions/<extension-slug>/` folder!), using `Pillow` (already installed by `init`):
 - Draw clean geometric shapes/symbols at **4x resolution** (`512x512`) with rounded corners and high-contrast colors, then downsample via `Image.Resampling.LANCZOS` to `128x128`, `48x48`, and `16x16`.
 - Prefer clean geometric icons over text; if rendering any Korean glyph on an icon, load the verified Korean TTF path from `.local_env.json` (`korean_font_path`) — never `ImageFont.load_default()`.
 
@@ -80,9 +80,12 @@ Before handing the extension to the user, verify via a short validation check:
 
 ## Korean User Installation Walkthrough (Always Include in Reply)
 
-Always conclude in plain Korean using the **exact Korean Chrome / Edge UI button labels** so the user can load it in under 1 minute:
-1. 크롬 주소창에 `chrome://extensions` (엣지는 `edge://extensions`)를 입력해 이동합니다.
+Check `.local_env.json` `browsers` so you lead with the browser actually installed on the user's PC (Chrome vs Edge — fresh Windows PCs always have Edge!), and always show the **full absolute Windows folder path** inside a standalone copyable ` ```text ` block so the user can paste it straight into the Windows folder dialog:
+1. 브라우저 주소창에 `chrome://extensions` (엣지 사용 시 `edge://extensions`)를 입력해 이동합니다.
 2. 우측 상단의 **`개발자 모드`** 스위치를 켭니다.
-3. 좌측 상단의 **`압축해제된 확장 프로그램을 로드합니다`** (엣지는 **`압축 풀린 파일 로드`**) 버튼을 누르고 `extensions/<extension-slug>/` 폴더를 선택합니다.
+3. 좌측 상단의 **`압축해제된 확장 프로그램을 로드합니다`** (엣지는 **`압축 풀린 파일 로드`**) 버튼을 누르고, 아래 경로를 주소창에 붙여넣어 폴더를 선택합니다:
+   ```text
+   <full absolute path, e.g. C:\antigravity-starter\extensions\<extension-slug>>
+   ```
 4. 브라우저 우측 상단 퍼즐 아이콘에서 방금 추가한 확장프로그램 옆 **고정(핀)** 아이콘을 누르면 바로 쓸 수 있습니다.
 5. 나중에 기능을 수정했을 때는 확장프로그램 카드의 **`새로고침`** 아이콘만 한 번 누르면 즉시 반영됩니다.

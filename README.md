@@ -24,6 +24,8 @@ A plug-and-play Antigravity workspace built so non-developers (especially on Win
 | `pet-detail-page` | Builds agency-grade Korean pet product detail pages (`상세페이지`) for B2B2C wholesale & D2C via Grill-Me spec discovery, external AI photo prompt & visual QC gate, 15-module HTML/CSS/SVG assembly, live local preview, and 3x supersampled 4:4:4 safe-boundary slicing. |
 | `design-to-svg` | Converts approved visual concepts into Illustrator-ready layered `.svg` and print-ready font-free `.ai` deliverables via English AI concept prompts, physical `mm` spec lock, `10mm` grid measurement, 4-panel pixel comparison, BI/CI-safe font normalization, `HarfBuzz` outlining, `pikepdf` CMYK/`K100` export, live dieline preview, and 8-point prepress preflight auditing. |
 | `svg-craft` | Authors and visually verifies precision standalone `.svg` graphics (logos, favicons, UI icon sets, diagrams, schematics, and vector illustrations) using programmatic coordinate math, live Chromium `getBBox()` geometry linting, light/dark/monochrome contact sheets, and vector coordinate-grid zoom inspection. |
+| `ai-studio-prompt` | Crafts 1-click copyable English photo and video prompts (Nano Banana / Imagen / Veo) and exact UI settings for Google AI Studio web, tailored to Korean pet-product company promotion (Relighting-Only product shots, pet lifestyle scenes, packaging mockups, 5–8s Reels/Shorts videos, and multi-turn visual QC). |
+| `illustrator-tutor` | Beginner-friendly Adobe Illustrator (2025–2026) coach powered by a search-first local SQLite FTS5 index over 12 curated manuals plus optional imported official PDFs/study notes, live screenshot troubleshooting, `.ai`/`.svg` file inspection, and Korean/English dual-menu guides. |
 
 ## Folder Structure
 

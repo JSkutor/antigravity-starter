@@ -35,7 +35,7 @@ Explain briefly in Korean that you are checking for updates, then run:
 uv run python scripts/update_kit.py --dry-run
 ```
 
-- If it reports `"Upstream repository is not configured"`, inform the user in Korean that the upstream GitHub repository is not set in `pyproject.toml` yet.
+- If it reports `"Upstream repository is not configured"`, explain simply in plain Korean that automatic update settings are not connected yet, and offer to create a handoff report for Junseo via the `help` skill.
 - If it reports `"Already up to date."`, let the user know in Korean that everything is already on the latest version and stop.
 
 ### Step 2: Apply Update
@@ -49,7 +49,7 @@ uv run python scripts/update_kit.py
 If `pyproject.toml`, `uv.lock`, or `.python-version` changed, sync `.venv`, and always refresh `.local_env.json` so any newly added skills are verified against this PC:
 
 ```bash
-uv sync
+uv sync --inexact
 uv run python scripts/health_check.py --write-profile
 ```
 

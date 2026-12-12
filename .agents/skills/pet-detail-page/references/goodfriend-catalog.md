@@ -27,9 +27,9 @@ Because every reseller sets its own price, shipping policy, promotions, and cust
 
 ---
 
-## 2. Importer Default Metadata (Auto-Fill, Confirm During Grill-Me)
+## 2. Importer Default Metadata (Only When Working for `(주)굿프랜드컴퍼니`)
 
-Pre-fill these defaults in the legal specification table (always confirm if a specific SKU uses a different OEM/origin):
+Pre-fill these defaults ONLY when building a detail page for `(주)굿프랜드컴퍼니` (for any other company/brand, ask the user or insert `[확인 필요]`):
 
 - **Importer / Distributor (`수입판매원` / `수입·판매원`)**: `(주)굿프랜드컴퍼니`
 - **Address (`주소`)**: `경기도 파주시 광탄면 외화산길 223-28 2,3동`

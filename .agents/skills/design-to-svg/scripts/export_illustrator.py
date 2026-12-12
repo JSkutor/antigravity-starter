@@ -592,16 +592,17 @@ def verify_editable_vs_outlined_mae(
     """Render both editable and outlined SVGs and compute RGB MAE (near 0 proves zero text shift)."""
     render_w = 1200
     render_h = max(120, int(round(render_w * (height_mm / width_mm))))
-    with tempfile.TemporaryDirectory() as td:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
         p1 = Path(td) / "ed.png"
         p2 = Path(td) / "out.png"
         render_svg_to_png(editable_svg, p1, render_w, render_h, fonts_manifest=fonts_manifest, fonts_dir=fonts_dir)
         render_svg_to_png(outlined_svg, p2, render_w, render_h)
-        im1 = Image.open(p1).convert("RGB")
-        im2 = Image.open(p2).convert("RGB")
-        diff = ImageChops.difference(im1, im2)
-        px = list(diff.get_flattened_data()) if hasattr(diff, "get_flattened_data") else list(diff.getdata())
-        return sum((r + g + b) / 3.0 for r, g, b in px) / max(1, len(px))
+        with Image.open(p1) as raw1, Image.open(p2) as raw2:
+            im1 = raw1.convert("RGB")
+            im2 = raw2.convert("RGB")
+            diff = ImageChops.difference(im1, im2)
+            px = list(diff.get_flattened_data()) if hasattr(diff, "get_flattened_data") else list(diff.getdata())
+            return sum((r + g + b) / 3.0 for r, g, b in px) / max(1, len(px))
 
 
 def write_illustrator_guide(
@@ -612,37 +613,54 @@ def write_illustrator_guide(
     dieline_layer: str,
     cmyk_used: bool,
 ) -> Path:
+    color_note = (
+        "인쇄용 CMYK 색상과 검정 단색(K100) 변환이 자동 적용되었습니다."
+        if cmyk_used
+        else "화면용 색상(RGB) 기준입니다. 인쇄소 전달 전 일러스트레이터에서 파일 > 문서 색상 모드 > CMYK 색상으로 확인하거나 팬톤 별색을 지정해 주세요."
+    )
     guide = f"""====================================================================
-Adobe Illustrator & Print Factory Handoff Guide ({slug})
+어도비 일러스트레이터(Illustrator) 사용 및 인쇄 전달 안내서 ({slug})
 ====================================================================
 
-1. Deliverables Summary
-   - 01_{slug}_editable.svg (+ fonts/)
-       Live <text> preserved with OS-matched font names.
-       Install fonts inside fonts/ before opening in Illustrator to edit text.
+1. 함께 생성된 파일 설명
+   - 01_{slug}_editable.svg (+ fonts 폴더)
+       글자를 직접 고칠 수 있는 편집용 파일입니다.
+       일러스트레이터에서 열기 전에 fonts 폴더 안의 폰트 파일(.ttf/.otf)을
+       먼저 설치해 주세요. (Windows: 우클릭 > 모든 사용자용으로 설치)
+
    - 02_{slug}_layers_outlined.svg
-       100% font-free vector paths (<text> = 0) with all Layer_* groups intact.
-       Best file for opening in Illustrator and converting to multi-layer native .ai.
-   - 03_{slug}_print_outlined.ai  (and .pdf)
-       Factory print-ready file: '{dieline_layer}' stripped, 0 embedded fonts,
-       exact physical size {width_mm:.2f}mm x {height_mm:.2f}mm locked.
-   - 04_{slug}_dieline_outlined.ai (and .pdf)
-       Same print-ready outlined vector file WITH dieline/fold guides retained.
+       모든 글자를 도형(윤곽선)으로 변환해 어느 PC에서 열어도 폰트가 깨지지
+       않으며, 레이어 묶음이 그대로 살아 있는 파일입니다.
+       일러스트레이터에서 레이어를 나눠 편집할 때 이 파일을 여세요.
 
-2. Convert Layered SVG to Native Multi-Layer .ai in Illustrator (10 Seconds)
-   1) Open 02_{slug}_layers_outlined.svg in Adobe Illustrator (File > Open).
-   2) Verify Artboard size in Properties panel: W = {width_mm:.2f}mm, H = {height_mm:.2f}mm.
-      (If an older Illustrator version scales SVG by 72/96 DPI, press Ctrl/Cmd+A and set W = {width_mm:.2f}mm.)
-   3) Open Layers panel (F7 / Window > Layers).
-   4) Select 'Layer 1' -> top-right menu (≡) -> 'Release to Layers (Sequence)' (레이어로 풀기 - 순서대로).
-   5) Select the newly released sub-layers, drag them outside/above Layer 1, and delete empty Layer 1.
-   6) File > Save As -> Adobe Illustrator (.ai).
+   - 03_{slug}_print_outlined.ai (및 .pdf)
+       인쇄소 최종 전달용 파일입니다.
+       칼선/안내선({dieline_layer})이 제거되어 있고, 실물 크기({width_mm:.2f}mm x {height_mm:.2f}mm)가
+       정확히 고정되어 있으며 폰트가 깨질 걱정이 없습니다.
 
-3. Print Prepress Checklist Before Factory Release
-   - Color Mode : {"DeviceCMYK + K100 black conversion applied via pikepdf." if cmyk_used else "RGB vector PDF-compatible .ai. Convert to CMYK or assign Pantone Solid Coated spot colors inside Illustrator/factory RIP."}
-   - Barcode    : Verify real GS1 EAN-13 code (replace any sample barcode before mass print) and confirm K100 pure black on white box.
-   - White Plate: For transparent/matte film (LDPE/OPP/PET/NY), confirm White Underprint Plate (0.1-0.2mm inward trap) with factory.
-   - Bleed      : Confirm 3-5mm bleed & hidden '{dieline_layer}' on final plate output.
+   - 04_{slug}_dieline_outlined.ai (및 .pdf)
+       인쇄소 교정/위치 확인용 파일입니다. (칼선·접지 안내선 포함)
+
+2. 일러스트레이터에서 10초 만에 레이어 분리해 .ai로 저장하는 법
+   1) 어도비 일러스트레이터에서 02_{slug}_layers_outlined.svg 파일을 엽니다.
+      (파일 > 열기 / File > Open)
+   2) 오른쪽 속성(Properties) 패널에서 대지 크기가 가로 {width_mm:.2f}mm,
+      세로 {height_mm:.2f}mm인지 확인합니다.
+      (구버전 일러스트에서 크기가 다르게 열리면 Ctrl+A로 전체 선택 후
+       가로 크기를 {width_mm:.2f}mm로 맞춰 주세요.)
+   3) 레이어 패널을 엽니다. (단축키 F7 / 윈도우 > 레이어 / Window > Layers)
+   4) 맨 위 'Layer 1'을 클릭한 뒤, 레이어 패널 우측 상단 줄 세 개(≡) 메뉴에서
+      '레이어로 릴리스(순서)' (영문판: Release to Layers (Sequence))를 누릅니다.
+   5) 아래에 생긴 하위 레이어들을 전부 선택(Shift+클릭)해서 'Layer 1' 바깥
+      위로 드래그해 꺼낸 뒤, 비어 있는 'Layer 1'을 삭제합니다.
+   6) 파일 > 다른 이름으로 저장 (Ctrl+Shift+S)에서 Adobe Illustrator(.ai)로
+      저장하면 완벽한 다중 레이어 .ai 파일이 완성됩니다.
+
+3. 인쇄소 발주 전 최종 확인 체크리스트
+   - 색상 확인 : {color_note}
+   - 바코드    : 샘플 바코드가 아닌 실제 발급된 GS1 바코드(13자리)인지 확인하세요.
+   - 백판(화이트): 투명/무광 비닐 인쇄 시 인쇄소에 백판(화이트 인쇄) 여부를 안내하세요.
+   - 칼선/도련 : 최종 인쇄판에는 '{dieline_layer}' 안내선이 출력되지 않도록 확인하세요.
 """
     path = out_dir / "ILLUSTRATOR_GUIDE.txt"
     path.write_text(guide, encoding="utf-8")

@@ -113,6 +113,6 @@ Include these exact steps in `ILLUSTRATOR_GUIDE.txt` inside every deliverable bu
 1. Open `02_<slug>_layers_outlined.svg` in Adobe Illustrator (`File > Open` / `파일 > 열기`).
 2. Check artboard size in Properties (`W: <W>mm, H: <H>mm`).
 3. Open Layers panel (`F7` / `Window > Layers` / `창 > 레이어`).
-4. Click `Layer 1` -> click top-right panel menu (`≡`) -> **`Release to Layers (Sequence)`** (`레이어로 풀기(순서대로)`).
+4. Click `Layer 1` -> click top-right panel menu (`≡`) -> **`Release to Layers (Sequence)`** (`레이어로 릴리스(순서)`).
 5. Select all newly created child layers (`Shift`-click), drag them **above/outside** `Layer 1`, and delete the empty `Layer 1`.
 6. Lock/hide `Layer_Dieline_Guides` as needed -> `File > Save As` -> **Adobe Illustrator (`.ai`)**.

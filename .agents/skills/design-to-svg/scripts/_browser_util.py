@@ -212,14 +212,18 @@ def render_svg_to_png(
     )
 
     png_path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile("w", suffix=".html", encoding="utf-8", delete=False) as tf:
-        tf.write(html)
-        tmp_html = Path(tf.name)
+    with tempfile.TemporaryDirectory(prefix="d2svg_png_", ignore_cleanup_errors=True) as td:
+        tmp_html = Path(td) / "page.html"
+        profile_dir = Path(td) / "profile"
+        profile_dir.mkdir(exist_ok=True)
+        tmp_html.write_text(html, encoding="utf-8")
 
-    try:
         cmd = [
             chrome,
             "--headless=new",
+            f"--user-data-dir={profile_dir.resolve()}",
+            "--no-first-run",
+            "--no-default-browser-check",
             "--disable-gpu",
             "--no-sandbox",
             "--hide-scrollbars",
@@ -231,13 +235,11 @@ def render_svg_to_png(
         ]
         if bg.lower() == "transparent":
             cmd.insert(-1, "--default-background-color=00000000")
-        res = subprocess.run(cmd, capture_output=True, text=True)
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if res.returncode != 0 or not png_path.is_file():
             # Fallback for older Chromium flags (--headless instead of --headless=new)
             cmd[1] = "--headless"
-            subprocess.run(cmd, check=True, capture_output=True, text=True)
-    finally:
-        tmp_html.unlink(missing_ok=True)
+            subprocess.run(cmd, check=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
     return png_path
 
@@ -267,14 +269,18 @@ def render_svg_to_pdf(
     )
 
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile("w", suffix=".html", encoding="utf-8", delete=False) as tf:
-        tf.write(html)
-        tmp_html = Path(tf.name)
+    with tempfile.TemporaryDirectory(prefix="d2svg_pdf_", ignore_cleanup_errors=True) as td:
+        tmp_html = Path(td) / "page.html"
+        profile_dir = Path(td) / "profile"
+        profile_dir.mkdir(exist_ok=True)
+        tmp_html.write_text(html, encoding="utf-8")
 
-    try:
         cmd = [
             chrome,
             "--headless=new",
+            f"--user-data-dir={profile_dir.resolve()}",
+            "--no-first-run",
+            "--no-default-browser-check",
             "--disable-gpu",
             "--no-sandbox",
             "--no-pdf-header-footer",
@@ -282,12 +288,10 @@ def render_svg_to_pdf(
             f"--print-to-pdf={pdf_path.resolve()}",
             tmp_html.resolve().as_uri(),
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True)
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if res.returncode != 0 or not pdf_path.is_file():
             cmd[1] = "--headless"
-            subprocess.run(cmd, check=True, capture_output=True, text=True)
-    finally:
-        tmp_html.unlink(missing_ok=True)
+            subprocess.run(cmd, check=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
     return pdf_path
 
@@ -375,29 +379,31 @@ def inspect_svg_dom_geometry(
         f"<body>{svg_inline}<pre id='out'></pre><script>{js}</script></body></html>"
     )
 
-    with tempfile.NamedTemporaryFile("w", suffix=".html", encoding="utf-8", delete=False) as tf:
-        tf.write(html)
-        tmp_html = Path(tf.name)
+    with tempfile.TemporaryDirectory(prefix="d2svg_dom_", ignore_cleanup_errors=True) as td:
+        tmp_html = Path(td) / "dom.html"
+        profile_dir = Path(td) / "profile"
+        profile_dir.mkdir(exist_ok=True)
+        tmp_html.write_text(html, encoding="utf-8")
 
-    try:
         cmd = [
             chrome,
             "--headless=new",
+            f"--user-data-dir={profile_dir.resolve()}",
+            "--no-first-run",
+            "--no-default-browser-check",
             "--disable-gpu",
             "--no-sandbox",
             "--virtual-time-budget=3000",
             "--dump-dom",
             tmp_html.resolve().as_uri(),
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True)
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if res.returncode != 0:
             cmd[1] = "--headless"
-            res = subprocess.run(cmd, capture_output=True, text=True)
+            res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         m = re.search(r'<pre id="out">(.*?)</pre>', res.stdout, re.S)
         if m:
             import html as html_mod
             return json.loads(html_mod.unescape(m.group(1)))
-    finally:
-        tmp_html.unlink(missing_ok=True)
 
     return {"ok": False, "error": "Failed to capture DOM geometry"}

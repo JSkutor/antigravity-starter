@@ -243,13 +243,18 @@ def chrome_screenshot(
 ) -> None:
     """Render an HTML document via headless Chromium to a PNG file."""
     out_png.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="svg_verify_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="svg_verify_", ignore_cleanup_errors=True) as tmp:
         html_path = Path(tmp) / "page.html"
+        profile_dir = Path(tmp) / "profile"
+        profile_dir.mkdir(exist_ok=True)
         html_path.write_text(html_content, encoding="utf-8")
 
         cmd = [
             browser,
             "--headless=new",
+            f"--user-data-dir={str(profile_dir.resolve())}",
+            "--no-first-run",
+            "--no-default-browser-check",
             "--disable-gpu",
             "--no-sandbox",
             "--hide-scrollbars",
@@ -263,7 +268,7 @@ def chrome_screenshot(
             cmd.append("--default-background-color=00000000")
         cmd.append(html_path.resolve().as_uri())
 
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
         if res.returncode != 0 or not out_png.is_file() or out_png.stat().st_size == 0:
             raise RuntimeError(
                 f"Chromium screenshot failed (exit {res.returncode}):\n"
@@ -273,13 +278,18 @@ def chrome_screenshot(
 
 def chrome_dump_json(browser: str, html_content: str, pre_id: str = "report") -> dict[str, Any]:
     """Run an HTML page with inline JS in headless Chromium and parse JSON from <pre id='report'>."""
-    with tempfile.TemporaryDirectory(prefix="svg_verify_lint_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="svg_verify_lint_", ignore_cleanup_errors=True) as tmp:
         html_path = Path(tmp) / "lint.html"
+        profile_dir = Path(tmp) / "profile"
+        profile_dir.mkdir(exist_ok=True)
         html_path.write_text(html_content, encoding="utf-8")
 
         cmd = [
             browser,
             "--headless=new",
+            f"--user-data-dir={str(profile_dir.resolve())}",
+            "--no-first-run",
+            "--no-default-browser-check",
             "--disable-gpu",
             "--no-sandbox",
             "--disable-extensions",
@@ -287,7 +297,7 @@ def chrome_dump_json(browser: str, html_content: str, pre_id: str = "report") ->
             "--dump-dom",
             html_path.resolve().as_uri(),
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
         if res.returncode != 0:
             raise RuntimeError(f"Chromium dump-dom failed (exit {res.returncode}): {res.stderr.strip()}")
 
