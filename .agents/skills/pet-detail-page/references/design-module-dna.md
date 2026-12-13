@@ -47,18 +47,20 @@ Mobile shoppers scan a detail page in 8–15 seconds. Walls of text inside borde
   - **Feature Callout / Proof Label**: Short keyword + 1-line micro-description (`<= 28 Korean chars`). NEVER write 3–4 line paragraphs inside cards!
   - **Zero Packaging Dieline Recycling**: NEVER paste flat print-dieline SVGs (basic line-art anatomy, dieline usage icons, raw print panels) as main detail-page hero or storytelling artwork.
 
+### Editorial Craft & Restraint Laws (Elevating 80pt "Clean" to 96pt "Flagship Lookbook")
+1. **Zero Medium Clash**: Never mix 50mm/85mm photorealistic studio shots with storybook/colored-pencil illustrations or flat 2D vector pouch mockups on the same page. Lock lighting direction, floor material, and color temperature across 100% of generated/curated photographs.
+2. **Strip Out App-UI Artifacts (Anti-Pill / Anti-Box Law)**: Eliminate chunky white rounded pills (`border-radius: 999px`) floating over hero photos, rounded white floating cards stamped onto macro shots, and thick rounded capsules on dimension rulers. Replace them with **1px architectural hairlines, square/2px drafting tags, open typographic spacing, and subtle translucent ground integration**.
+3. **5% Brand Color Restraint Rule**: Keep `95%` of the page serene and tonal (warm ivory `#FAF6F0`, silk `#FFFFFF`, stone beige, deep espresso `#261A14`). Spend the brand accent hue (`--brand-primary`) ONLY on decisive `3%–5%` focal details (a leader-line target dot, one key technical number, or a `2px` active-SKU bar) — never paint every section title bright orange/neon.
+4. **Editorial Typographic Contrast & Asymmetry**: Break monotonous center-aligned bold sans-serif repetition by pairing a refined Korean Serif (`AppleMyungjo` / `Noto Serif KR` / `Gowun Batang`) or Light-weight sans (`300`/`400`) lead-in with bold `Pretendard` (`700`/`800`) + `font-variant-numeric: tabular-nums` for numbers/specs, plus magazine-style left-aligned asymmetric headers with subtle right-aligned chapter indices (`01 / 04`).
+5. **Subtraction = Luxury**: Cut obvious filler sections that real buyers ignore (generic "unfold pad -> put in trash" 3-step tutorials, redundant pouch-color bragging, repeated pain-point walls). A tight, museum-grade `9,500–13,000px` visual narrative converts dramatically better than a padded `21,000px` deck.
+
 ### Delicate Seamless Transitions (Zero Stiff Horizontal Cuts)
 Avoid jarring full-width solid color stripes (`#FFFFFF -> solid #F37021 -> #FFFFFF -> solid #2B1E17`) that slice the page into stiff rectangular blocks. Instead, craft fluid vertical continuity:
-1. **Unified Warm/Airy Anchor Canvas**: Keep `70%+` of the page flowing across ONE cohesive tonal family (e.g., warm ivory `#FAF6F0` <-> soft silk `#FFFFFF` <-> subtle oat `#F3ECE2`). Reserve brand accent (`--brand-primary`) for crisp typographic highlights, slender callout pins, subtle badges, and small tactile accents rather than loud full-width solid orange/neon walls.
+1. **Unified Warm/Airy Anchor Canvas**: Keep `75%+` of the page flowing across ONE cohesive tonal family (e.g., warm ivory `#FAF6F0` <-> pure silk `#FFFFFF`).
 2. **Full-Bleed Gradient Photo Dissolves**: Every full-bleed photograph (`width: 1000px`) MUST softly melt at its top and/or bottom edge (`::before` / `::after` vertical `linear-gradient` fades from `rgba(250,246,240,1)` to `0`) directly into the surrounding canvas — ZERO hard straight photo-to-background knife edges!
-3. **Borderless Vignetted Editorial Illustrations**: Commission/generate editorial illustrations whose outer edges dissolve organically into the exact canvas hex (`#FAF6F0`), floating freely with zero rectangular frame or box shadow.
-4. **Open Editorial Layouts Over Boxed SaaS Cards**: Do NOT repeat `border: 2px solid; border-radius: 24px; padding: 40px` cards across consecutive sections. Alternate between:
-   - Full-bleed photography with minimal overlaid editorial typography + subtle gradient scrim
-   - Macro photo / photorealistic cutaway with delicate hairline SVG pointer pins (`1.5px` leader lines + crisp 2-word labels)
-   - Borderless vignetted illustration + quiet 1-line editorial captions
-   - Clean open horizontal rows separated by subtle `1px` hairline dividers (instead of heavy rounded boxes)
-5. **Safe Slice Seams (`data-cut-after="true"`)**: Place `data-cut-after="true"` ONLY at quiet, uniform solid-color breathing zones (e.g. solid `#FAF6F0` or `#FFFFFF` padding bands between editorial chapters) — NEVER across a gradient dissolve, photograph, or overhanging badge!
-6. **Chromium 3x Render Safety**: Prefer `box-shadow` and CSS `radial-gradient` over `filter: drop-shadow(...)` / `filter: blur(...)` to guarantee zero raster-tiling artifacts during 3x Playwright export.
+3. **Open Editorial Layouts Over Boxed SaaS Cards**: Do NOT repeat `border: 2px solid; border-radius: 24px` cards across consecutive sections. Alternate between full-bleed photography with minimal editorial typography, tactile cutaway + `1px` architectural leader lines, and open `1px` hairline spec/lineup tables.
+4. **Safe Slice Seams (`data-cut-after="true"`)**: Place `data-cut-after="true"` ONLY at quiet, uniform solid-color breathing zones — NEVER across a gradient dissolve, photograph, or overhanging badge!
+5. **Chromium 3x Render Safety**: Prefer `box-shadow` and CSS `radial-gradient` over `filter: drop-shadow(...)` / `filter: blur(...)` to guarantee zero raster-tiling artifacts during 3x Playwright export.
 
 ### Palette Architecture (4-Color Discipline)
 Choose **one cohesive brand system** per product and hold it from section 1 to the final legal block:
