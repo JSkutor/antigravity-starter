@@ -9,12 +9,13 @@ Use this skill whenever the user wants to plan, design, revise, or export a long
 
 > **Routing Boundary**: If the user ONLY asks for standalone Google AI Studio photo/video prompts (without building a full HTML detail page), yield to `.agents/skills/ai-studio-prompt/SKILL.md` instead.
 
-**Reference Loading**: For a brand-new full detail page, read all five references completely before interviewing or writing HTML (for quick copy/color edits to an existing page, read only the relevant reference):
+**Reference Loading**: For a brand-new full detail page, read all five markdown references completely AND load the universal CSS recipe foundation before writing HTML/CSS (for quick copy/color edits to an existing page, read only the relevant reference):
 1. [references/content-architecture.md](./references/content-architecture.md) — 6-stage content order & percentage budget, 3-tier Fact-Sourcing Protocol (Ask User vs. Safe Auto-Fill vs. Hard Ban), and the 8-point Micro-Copy & Visual Polish Gate (zero copy echo, zero Korean orphan words, Korean-first photo tags, comparison psychology safety).
 2. [references/design-module-dna.md](./references/design-module-dna.md) — 20 agency-grade detail page modules (`M01`–`M20`), mobile typography floor, Z-axis depth & visual rhythm rules, and the 425-class Anti-Pattern Ban List.
 3. [references/cross-category-playbook.md](./references/cross-category-playbook.md) — Quantitative Korean D2C volume benchmarks (`22,000–30,000px` flagship 5–6 col standard), 14 cross-category visual/diagram techniques (from ARRR, Pethroom, Biteme, PPPick, MillionG, Torriden, Lumena), 6-category specialized blueprints, and the Zero-Fabrication Volume Protocol.
-4. [references/goodfriend-catalog.md](./references/goodfriend-catalog.md) — `(주)굿프랜드컴퍼니` B2B2C wholesale supply rules (no shipping/price/coupon/mall lock-in), 4 pet categories, legal labeling templates, and importer metadata defaults.
-5. [references/ai-photo-qc.md](./references/ai-photo-qc.md) — Dual-track Nano Banana 3 photography workflow (built-in 1K fast-draft vs external 2K/4K Google AI Studio relighting prompts), English prompt templates, and the mandatory 5-Point AI Photo Visual QC Gate.
+4. [references/css-recipes.css](./references/css-recipes.css) — **Universal, Brand-Agnostic Production CSS Component Library** (override only `:root` palette/font tokens per product to guarantee consistent 95%+ visual craft across sessions with zero Chromium 3x GPU tiling).
+5. [references/goodfriend-catalog.md](./references/goodfriend-catalog.md) — `(주)굿프랜드컴퍼니` B2B2C wholesale supply rules (no shipping/price/coupon/mall lock-in), 4 pet categories, legal labeling templates, and importer metadata defaults.
+6. [references/ai-photo-qc.md](./references/ai-photo-qc.md) — Dual-track Nano Banana 3 photography workflow (built-in 1K fast-draft vs external 2K/4K Google AI Studio relighting prompts), English prompt templates, and the mandatory 5-Point AI Photo Visual QC Gate.
 
 ---
 
@@ -31,7 +32,10 @@ Use this skill whenever the user wants to plan, design, revise, or export a long
    - **Track A — Built-In `image-generator` (Default for Fast Turnkey Drafts & Lookbook Cuts)**: Use Antigravity's built-in `image-generator` subagent (powered by Google **Nano Banana 3**, supporting unified lighting, reference-image editing, and native transparent PNGs) directly inside the workspace to produce cohesive, **text-free** lifestyle, still-life, macro-test, and tactile cutaway visuals with zero manual copy-paste roundtrips. Note that built-in outputs default to ~1K resolution (e.g., `864×1152` portrait / `1152×864` landscape) with fixed fast reasoning.
    - **Track B — External Google AI Studio (`Nano Banana 3`, `2K`/`4K` + Thinking `medium`/`high`) (Optional Precision Upgrade)**: Offer copy-paste English **Relighting-Only** prompts (from `references/ai-photo-qc.md`) with AI Studio settings (`Nano Banana 3`, `2K` default / `4K` hero-package) whenever: (a) the user asks for external AI Studio prompts or maximum `2K`/`4K` sharpness for `2000px` retina exports, or (b) a real physical product with dense Korean packaging typography requires surgical relighting / higher thinking budget (or Pillow exact-label compositing afterward).
    - Always inspect EVERY built-in or user-supplied photo via `read_file` against the **5-Point Visual QC Gate** (`references/ai-photo-qc.md`). Clearly note any provisional AI concept photos in the handoff so real studio shots or 2K/4K AI Studio upgrades can be dropped into `assets/photos/` later with zero layout rework.
-9. **Live Dev Preview First, 3x High-DPI Export Last**: During authoring and revisions, serve the HTML page via the local live-reloading preview server (`scripts/preview_server.py`) when iterating interactively, or run the 3x Playwright export directly when the user requests end-to-end final deliverables.
+9. **3-Phase Draft-to-Production Mindset (`1차 시안 → 팩트·피드백 확정 → 외부 고화질 교체`)**: Treat the initial output explicitly as a **high-craft live 1st Draft (`1차 시안`)**, NEVER as an uneditable final asset:
+   - **Phase 1 (Fast Turnkey 1st Draft)**: Generate a cohesive visual draft quickly using `references/css-recipes.css` + Track A (~1K built-in Nano Banana 3) + Tier-2 safe storytelling + explicit `[확인 필요]` placeholders, and open `scripts/preview_server.py` (or export preview) so the user can react to real visuals immediately.
+   - **Phase 2 (User Feedback & Fact-Lock Round)**: Always accompany the 1st draft with a concise Korean **Fact-Confirmation & Copy Revision Checklist** (listing every `[확인 필요]` placeholder and every auto-filled Tier-2 persuasion claim that the user may want to replace with verified internal facts, test reports, or brand voice).
+   - **Phase 3 (Optional External 2K/4K Visual Upgrade & Final 3x Export)**: Explicitly flag the **1–3 highest-impact shots** (typically Hero/Package with dense Korean label text or key macro proofs) that benefit from external **Google AI Studio (`Nano Banana 3`, `2K`/`4K` + Thinking `medium`/`high`)** or real studio photography — offering ready-to-paste English prompts in standalone ` ```text ` blocks so higher-res replacements drop into `assets/photos/` with zero HTML/CSS rework before the final 3x export.
 
 ---
 
@@ -109,7 +113,7 @@ output/detail-pages/<product-slug>/
 ```
 
 ### Mandatory Coding & Craft Rules
-1. **Single Root Container & Safe Seamless Cut Points**: Wrap the entire page in `<main class="dp-canvas">` with `width: var(--canvas-w, 1000px);`. Keep the vertical flow visually seamless (gradient dissolves, vignetted illustrations, open editorial cadence) and place `data-cut-after="true"` ONLY at calm uniform-color transition boundaries — NEVER on a gradient fade, photo edge, or overhanging badge.
+1. **Start From Universal `references/css-recipes.css` (Consistent 95%+ Craft Floor)**: Base `styles.css` directly on the verified tokens and component patterns in `references/css-recipes.css` — customize ONLY the `:root` palette/font tokens and product-specific layout tweaks rather than improvising raw CSS from scratch. Keep the single root `<main class="dp-canvas">` with `width: var(--canvas-w, 1000px);`, keep internal Z-axis overlap seams `overflow: visible`, and place `data-cut-after="true"` ONLY at calm uniform-color transition boundaries — NEVER on a gradient fade, photo edge, or overhanging badge.
 2. **Typography & Local/Web Fonts**:
    - Load `Pretendard` (and optionally `NanumSquareRound` for warm display accents) via clean `@font-face` or CDN `<link>` with full Korean system fallbacks (`"Malgun Gothic"`, `"Apple SD Gothic Neo"`, `sans-serif`).
    - Enforce the mobile-first typography floor from `references/design-module-dna.md` (`body >= 30px`, `tables/legal >= 24px`, `disclaimers >= 20px` on `1000px` canvas) AND the **Copy Brevity Ceiling** (no 3–4 line paragraphs inside storytelling sections).
@@ -155,9 +159,11 @@ When the user says they are ready to export (`내보내줘`, `이미지로 저�
      - Zero text/element slicing accidents at slice boundaries and zero orphan thin tail slices (`< 500px`).
      - Continuous background seams under cross-seam cutouts, dual contact shadows, Korean-first photo badges, non-self-sabotaging charts, and zero 425-class defects.
    - If any issue appears, fix the HTML/CSS, re-run export, and re-verify before handing off.
-4. **Deliverable Summary (Plain Korean)**:
+4. **Deliverable Summary & Draft-to-Production Handoff (Plain Korean)**:
    - Provide clickable `file://` links to:
      - Exported slice folder (`export_1000px/01.jpg` ~ `NN.jpg`) + slice count & total height
      - Optional 2x Retina ultra-HD folder (`retina_2000px/`) and single master image (`full_master_1000px.jpg`)
      - Reseller copy sheet (`listing-copy.txt` with `#해시태그` and specs)
-     - Reminder of any remaining `[확인 필요]` placeholders if specs were not yet finalized.
+   - **Mandatory Draft Review Handoff (When Delivering a 1st Draft)**:
+     1. **팩트·문구 확정 체크리스트**: List every remaining `[확인 필요]` placeholder AND any Tier-2 provisional copy/claims so the user can confirm, correct, or swap in real factory/lab facts.
+     2. **외부 2K/4K 고화질 업그레이드 권장 컷 (Track B)**: Identify the 1–3 key cuts (e.g., Hero/Package or signature macro) where upgrading from Track A (~1K) to external Google AI Studio (`2K`/`4K`) or real studio shooting will give the biggest retina sharpness boost, offering to output ready-to-paste English prompts immediately if wanted.

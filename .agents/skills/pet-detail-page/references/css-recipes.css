@@ -1,0 +1,877 @@
+/* ==========================================================================
+   Universal Korean E-Commerce Detail Page CSS Design System & Component Recipes
+   Single Source of Truth (SSOT) for `pet-detail-page` Skill
+   --------------------------------------------------------------------------
+   HOW TO USE (100% Brand- & Category-Agnostic):
+   1. Copy or import this baseline into `output/detail-pages/<slug>/styles.css`.
+   2. Override ONLY the 6–8 semantic palette/typography tokens inside `:root`
+      to harmonize with the target product's real packaging & category:
+        - Warm Treats / Pads : --brand: #E87A1E / #F37021; --bg-ivory: #FAF6F0; --bg-oat: #EFE8DC; --bg-dark: #201712;
+        - Clean Clinical / Litter / Bath : --brand: #1A5AA8; --bg-ivory: #F5F8FC; --bg-oat: #E7EFF8; --bg-dark: #152236;
+        - Editorial Living / Carrier / Bed : --brand: #7A5C43; --bg-ivory: #F8F7F4; --bg-oat: #ECE8E0; --bg-dark: #1D1D1F;
+   3. NEVER use CSS `filter: drop-shadow(...)` or `filter: blur(...)` inside
+      3x Playwright capture regions. Use strictly `box-shadow` & `radial-gradient`.
+   4. Enforce mobile-first typography floor (body >= 28px, tables >= 24px on 1000px).
+   ========================================================================== */
+
+:root {
+  /* Layout Geometry */
+  --canvas-w: 1000px;
+  --safe-w: 860px;
+
+  /* Brand-Agnostic Surface Palette (Override per product!) */
+  --bg-silk: #FFFFFF;
+  --bg-ivory: #FAF6F0;
+  --bg-oat: #EFE8DC;
+  --bg-dark: #201712;
+  --bg-dark-card: #2A1F19;
+
+  /* 5% Brand Accent Discipline (Override per product!) */
+  --brand: #E87A1E;
+  --brand-soft: #FDF5EE;
+  --brand-tint-mid: #F4E6D6;
+  --brand-on-dark: #FFB380;
+
+  /* Neutral Ink & Architectural Hairlines */
+  --ink: #261A14;
+  --ink-mid: #5C4C42;
+  --ink-muted: #8C7C72;
+  --hairline: rgba(38, 26, 20, 0.14);
+  --hairline-dark: rgba(255, 255, 255, 0.16);
+
+  /* Typography Stack (Max 2 families: Clean Sans + Optional Serif Display) */
+  --font-sans: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-serif: "EditorialSerif", "AppleMyungjo", "Gowun Batang", "Batang", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: #E5DFD6;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.dp-canvas {
+  width: var(--canvas-w);
+  margin: 0 auto;
+  background-color: var(--bg-silk);
+  overflow: hidden;
+  position: relative;
+}
+
+.dp-band {
+  width: 100%;
+  position: relative;
+}
+
+.dp-inner {
+  width: var(--safe-w);
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+}
+
+.center {
+  text-align: center;
+}
+
+/* ---------- 1. Subtle Tactile Plaster/Paper Grain Surfaces (Zero Heavy Images) ---------- */
+.grain-ivory {
+  background-color: var(--bg-ivory);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+}
+
+.grain-oat {
+  background-color: var(--bg-oat);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* ---------- 2. Editorial Typography & Architectural Chapter Meta ---------- */
+.ed-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 36px;
+}
+
+.ed-meta-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+}
+
+.ed-meta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.ed-meta-right {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.ed-eyebrow {
+  display: inline-block;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+
+.ed-eyebrow .idx {
+  color: var(--brand);
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+.ed-title {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.ed-title .serif-line {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--ink-mid);
+  margin-bottom: 6px;
+}
+
+.ed-lead {
+  margin-top: 18px;
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.56;
+  color: var(--ink-mid);
+  word-break: keep-all;
+}
+
+.ed-note {
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+/* ---------- 3. M01 Studio Hero + Sculptural Rising Silk Sheet ---------- */
+.hero-stage {
+  position: relative;
+  width: 100%;
+  height: 1300px;
+  overflow: hidden;
+  background: var(--bg-ivory);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  display: block;
+}
+
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 510px;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 246, 240, 0.92) 0%,
+    rgba(250, 246, 240, 0.62) 52%,
+    rgba(250, 246, 240, 0) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 4;
+  padding: 58px 70px 0;
+}
+
+.hero-title {
+  margin-top: 6px;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.036em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.hero-title .serif-lead {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 45px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink-mid);
+  margin-bottom: 10px;
+}
+
+.hero-title .period {
+  color: var(--brand);
+}
+
+.hero-spec-line {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(38, 26, 20, 0.2);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hero-spec-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(38, 26, 20, 0.24);
+}
+
+.hero-bridge-sheet {
+  position: relative;
+  z-index: 8;
+  margin-top: -76px;
+  background: var(--bg-silk);
+  border-radius: 44px 44px 0 0;
+  padding: 58px 70px 88px;
+  box-shadow: 0 -22px 48px rgba(38, 26, 20, 0.08);
+}
+
+/* ---------- 4. M17 Variant B: Lumena 2x3 Architectural Hairline Spec Grid ---------- */
+.lumena-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ls-cell {
+  position: relative;
+  padding: 36px 32px 34px;
+  border-bottom: 1px solid var(--hairline);
+  border-right: 1px solid var(--hairline);
+  min-height: 184px;
+}
+
+.ls-cell:nth-child(2n) {
+  border-right: none;
+}
+
+.ls-cell:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+.ls-kicker {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.ls-kicker.accent {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.ls-val {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.36;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  padding-right: 54px;
+}
+
+.ls-icon {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  width: 44px;
+  height: 44px;
+  color: var(--ink-mid);
+}
+
+.ls-icon.accent {
+  color: var(--brand);
+}
+
+/* ---------- 5. M16 Variant A: Torriden Staggered Floating Speech Bubbles ---------- */
+.bubble-stack {
+  margin-top: 54px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.speech-bubble {
+  max-width: 730px;
+  background: var(--bg-silk);
+  padding: 28px 38px;
+  border-radius: 36px;
+  font-size: 29px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  box-shadow: 0 12px 28px rgba(38, 26, 20, 0.06);
+  border: 1px solid rgba(38, 26, 20, 0.07);
+}
+
+.speech-bubble.left {
+  align-self: flex-start;
+  border-bottom-left-radius: 8px;
+}
+
+.speech-bubble.right {
+  align-self: flex-end;
+  border-bottom-right-radius: 8px;
+}
+
+.bubble-funnel-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 44px 0 36px;
+}
+
+.bubble-funnel-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(38, 26, 20, 0.25);
+}
+
+.bubble-funnel-dots span:last-child {
+  background: var(--brand);
+}
+
+/* ---------- 6. M17 Variant A: ARRR Circular Macro-Thumbnail Index (Headlines ONLY) ---------- */
+.macro-index-list {
+  margin-top: 48px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.mi-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mi-tag {
+  display: inline-block;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--brand);
+  margin-bottom: 10px;
+}
+
+.mi-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  line-height: 1.32;
+  word-break: keep-all;
+}
+
+.mi-thumb {
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--bg-ivory);
+  box-shadow: 0 14px 28px rgba(38, 26, 20, 0.14);
+  flex-shrink: 0;
+}
+
+.mi-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- 7. M18: Torriden 3-Step Escalating Chevron Flow ---------- */
+.chevron-flow {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 28px 1fr 28px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.chev-step {
+  padding: 28px 18px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.chev-step.s1 {
+  background: var(--bg-silk);
+  border: 1px solid var(--hairline);
+}
+
+.chev-step.s2 {
+  background: var(--brand-tint-mid);
+  border: 1px solid rgba(232, 122, 30, 0.24);
+}
+
+.chev-step.s3 {
+  background: var(--brand);
+  color: var(--bg-silk);
+}
+
+.chev-kicker {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  opacity: 0.72;
+  margin-bottom: 8px;
+}
+
+.chev-title {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.chev-sub {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 400;
+  opacity: 0.86;
+}
+
+.chev-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+}
+
+.chev-arrow svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- 8. Z-Axis Moves: Edge-Bleed Overlap Card & Protruding Circular Loupe ---------- */
+.overlap-bleed-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.overlap-photo-bleed {
+  width: 710px;
+  height: 600px;
+  border-radius: 0 32px 32px 0;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(38, 26, 20, 0.12);
+  flex-shrink: 0;
+}
+
+.overlap-photo-bleed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.overlap-caption-card {
+  position: relative;
+  z-index: 10;
+  margin-left: -120px;
+  width: 340px;
+  background: var(--bg-silk);
+  padding: 40px 34px;
+  border-radius: 4px;
+  box-shadow: 0 22px 44px rgba(38, 26, 20, 0.12);
+  border-top: 3px solid var(--brand);
+}
+
+.zoom-loupe {
+  width: 228px;
+  height: 228px;
+  border-radius: 50%;
+  border: 6px solid #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(38, 26, 20, 0.22);
+  background: #FFFFFF;
+  z-index: 15;
+}
+
+.zoom-loupe img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-floating-tag {
+  position: absolute;
+  left: 32px;
+  bottom: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 12px 24px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+
+/* ---------- 9. Cinematic Dark-Mode Proof Chapter + Full-Bleed Gradient-Dissolved Macro ---------- */
+.ch-dark-proof {
+  background: var(--bg-dark);
+  color: var(--bg-silk);
+  padding: 104px 0 112px;
+}
+
+.dark-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hairline-dark);
+  margin-bottom: 40px;
+}
+
+.expert-pivot-pill {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 1px solid rgba(232, 122, 30, 0.68);
+  color: var(--brand-on-dark);
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.dark-macro-fullbleed {
+  position: relative;
+  width: 100%;
+  height: 580px;
+  margin: 56px 0 60px;
+  overflow: hidden;
+}
+
+.dark-macro-fullbleed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Soft top/bottom dissolve into --bg-dark (match hex to --bg-dark when customizing!) */
+.dark-macro-fullbleed::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--bg-dark) 0%,
+    rgba(32, 23, 18, 0) 20%,
+    rgba(32, 23, 18, 0.08) 66%,
+    var(--bg-dark) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------- 10. Cross-Seam Transparent Cutout + Dual Grounding Shadow + Arch Portrait ---------- */
+.seam-apron {
+  height: 180px;
+  width: 100%;
+  position: relative;
+}
+
+.straddling-cutout-wrap {
+  position: relative;
+  z-index: 14;
+  margin-top: -170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.straddling-cutout-img {
+  width: 360px;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+/* Dual Grounded Shadow: tight contact core + soft wide ambient (zero sticker floating!) */
+.shadow-contact {
+  width: 196px;
+  height: 11px;
+  margin-top: -11px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(38, 26, 20, 0.28) 0%,
+    rgba(38, 26, 20, 0.12) 55%,
+    rgba(38, 26, 20, 0) 80%
+  );
+  pointer-events: none;
+}
+
+.shadow-ambient {
+  width: 280px;
+  height: 24px;
+  margin-top: -9px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(38, 26, 20, 0.11) 0%,
+    rgba(38, 26, 20, 0) 76%
+  );
+  pointer-events: none;
+}
+
+.arch-portrait-frame {
+  width: 780px;
+  height: 760px;
+  margin: 52px auto 0;
+  border-radius: 390px 390px 24px 24px;
+  overflow: hidden;
+  box-shadow: 0 28px 56px rgba(38, 26, 20, 0.11);
+}
+
+.arch-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- 11. M11 & M20: Balanced 3-Card Comparison & 2x2 Persona Decision Matrix ---------- */
+.compare-3cards {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1.24fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.c3-card {
+  background: var(--bg-silk);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 32px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.c3-card.active {
+  border: 2px solid var(--brand);
+  background: var(--brand-soft);
+  box-shadow: 0 16px 34px rgba(232, 122, 30, 0.12);
+}
+
+.persona-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.persona-card {
+  background: var(--bg-silk);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: 34px 32px;
+}
+
+.persona-card.active {
+  border: 2px solid var(--brand);
+  background: var(--brand-soft);
+}
+
+/* ---------- 12. M12 & M15: Crisp Q&A, Guaranteed Analysis Bar, Legal Table & Cautions ---------- */
+.faq-list {
+  margin-top: 38px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.faq-item {
+  padding: 30px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.faq-q {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.faq-q .q-mark {
+  color: var(--brand);
+  margin-right: 10px;
+}
+
+.faq-a {
+  margin-top: 12px;
+  padding-left: 36px;
+  font-size: 25px;
+  font-weight: 400;
+  color: var(--ink-mid);
+  line-height: 1.56;
+  word-break: keep-all;
+}
+
+.ga-bar {
+  margin-top: 38px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ga-cell {
+  padding: 26px 10px;
+  text-align: center;
+  border-right: 1px solid var(--hairline);
+  background: var(--bg-ivory);
+}
+
+.ga-cell:last-child {
+  border-right: none;
+}
+
+.ga-cell.accent {
+  background: var(--brand-soft);
+}
+
+.legal-table {
+  margin-top: 34px;
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--ink);
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 20px 18px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 24px;
+  line-height: 1.52;
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-table th {
+  width: 260px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--bg-ivory);
+}
+
+.legal-table td {
+  font-weight: 400;
+  color: var(--ink-mid);
+  word-break: keep-all;
+}
+
+.placeholder-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  background: #FFF0E6;
+  color: #C94D0C;
+  font-weight: 700;
+  border: 1px dashed rgba(232, 122, 30, 0.55);
+}
+
+.caution-block {
+  margin-top: 44px;
+  padding: 36px 40px;
+  background: var(--bg-ivory);
+  border: 1px solid var(--hairline);
+}
+
+.caution-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.caution-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.caution-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 23px;
+  font-weight: 400;
+  color: var(--ink-mid);
+  line-height: 1.56;
+  word-break: keep-all;
+}
+
+.caution-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
