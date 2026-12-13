@@ -1,6 +1,13 @@
-# AI Studio Photography Prompts & 5-Point Visual QC Gate
+# Dual-Track Nano Banana 3 Photography Prompts & 5-Point Visual QC Gate
 
-This skill does **not** run image generation directly. Instead, the agent plans which 2–4 studio scenes are needed, writes **Relighting-Only copy-paste prompts** tailored to the user's existing product photos, and performs a strict **5-Point Visual QC Inspection** on every AI-generated image the user brings back before placing it into the HTML detail page.
+This skill supports a **2-Track Nano Banana 3 Photography Workflow**, both sharing the exact same **Relighting-Only Golden Law**, structured English prompt templates, and mandatory **5-Point Visual QC Gate**:
+
+| Track | Engine & Typical Output | Speed & Reasoning | Best Used For |
+| :--- | :--- | :--- | :--- |
+| **Track A: Built-In `image-generator` (Default)** | Antigravity built-in Nano Banana 3 subagent (~1K output, e.g. `864×1152` portrait / `1152×864` landscape; supports reference editing & native transparent PNGs) | Fast, zero tool switching, fixed internal reasoning budget | Rapid 1st-draft lookbooks, lifestyle pet cuts, macro material tests, tactile cutaways, and turnkey non-developer delivery |
+| **Track B: External Google AI Studio (Optional Precision Upgrade)** | `aistudio.google.com` -> **Nano Banana 3** with explicit **`2K` / `4K`** resolution and configurable Thinking (**`medium`** default / **`high`** for intricate relighting) | Slower per image due to higher pixel density and deeper reasoning, but sharper at `1000px`/`2000px` retina and tighter on complex constraints | Final production Hero cuts, dense Korean-label real package relighting, ultra-crisp `2000px` retina close-ups, or when the user explicitly requests copy-paste prompts |
+
+> **Practical Rule**: Default to **Track A** so non-developer users get a complete, cohesive lookbook page in one smooth pass. Proactively offer **Track B** copy-paste prompts (or Pillow exact-label compositing) for specific Hero/package shots whenever `2K`/`4K` retina sharpness or dense Korean package typography fidelity is critical.
 
 ---
 
@@ -24,9 +31,9 @@ A high-converting pet detail page only needs **2 to 4 AI-enhanced studio scenes*
 
 ---
 
-## 2. Copy-Paste English Prompt Templates (Relighting-Only)
+## 2. Structured English Prompt Templates (Works for Built-In `image-generator` & External AI Studio)
 
-Always write image prompts in **English** (substantially higher fidelity for camera optics, material matte texture, lighting physics, and text suppression), wrapped in standalone fenced ` ```text ` code blocks, and customize bracketed slots `[...]` to the exact product.
+Always write image prompts in **English** (substantially higher fidelity for camera optics, material matte texture, lighting physics, and text suppression). When running **Track A** (built-in `image-generator`), pass the customized prompt + reference image path directly in the brief; when delivering **Track B** (external Google AI Studio), wrap each prompt in a standalone fenced ` ```text ` code block alongside recommended settings (`Nano Banana 3`, `2K` default / `4K` hero-package, aspect ratio). Customize bracketed slots `[...]` to the exact product.
 
 ### Template A: Hero Cut — Upright Pouch / Package / Product (Relighting-Only)
 - **Recommended Input**: 1 clean front-facing product/pouch photo (or a phone photo where the user physically arranged the pouch + real product on a dish).
@@ -62,9 +69,9 @@ High-end Korean editorial pet-living interior photography. Strictly preserve 100
 
 ---
 
-## 3. Mandatory 5-Point Visual QC Gate (When the User Returns AI Images)
+## 3. Mandatory 5-Point Visual QC Gate (ALL Built-In & Uploaded AI Photos)
 
-Whenever the user uploads or saves an AI-generated image for the detail page, the agent MUST open and inspect the actual image file via `read_file` BEFORE using it in HTML, and report a candid, friendly Korean verdict:
+Whenever generating an image with built-in `image-generator` OR receiving a user-uploaded AI Studio photo for the detail page, the agent MUST open and inspect the actual image file via `read_file` BEFORE placing it into HTML, and report a candid, friendly Korean verdict:
 
 | Check # | Inspection Criterion | Fail Signals (Must Catch!) | Verdict & Action |
 | :--- | :--- | :--- | :--- |
@@ -72,7 +79,7 @@ Whenever the user uploads or saves an AI-generated image for the detail page, th
 | **2. Anti-AI Material Realism** | Does texture look like a real camera photo? | Uncanny glossy/wet "AI food sheen" on dried jerky, plastic-smooth CGI walls without micro-texture, melted fur/paws, distorted human fingers. | **REDO**: Add explicit `strictly matte dry fibrous texture` + tactile surface (`travertine pores`, `diagonal window-blind shadows`). |
 | **3. Label & Korean Text Integrity** | Are package logo & Korean letters crisp and faithful? | Garbled Hangul strokes, melted brand logo, hallucinated gibberish English/Korean letters anywhere in the scene. | **CONDITIONAL / REDO**: If background is 10/10 and only front label softened slightly, offer **Python/Pillow exact-label composite** from original straight-on pouch photo; otherwise reroll at straight eye-level angle. |
 | **4. Pet Safety & Prop Hygiene** | Are all props safe and category-appropriate? | Garlic, onion, chili, grapes, chocolate, random culinary herbs on pet treats, or unrelated props. | **REDO**: Enforce explicit prop ban (`NO garlic, NO chili, NO herbs, NO spices`). |
-| **5. Composition, Shadow & Resolution** | Is it ready for HTML typography & crisp 3x export? | Ground contact shadow missing/floating, top negative space cluttered where headline must sit, OR image width `< 800px` (will blur on a `1000px` detail page). | **CONDITIONAL / REDO**: Adjust crop/scrim if minor; ask for higher-res generation (`>= 1024px` wide) or cleaner top margin if severe. |
+| **5. Composition, Shadow & Resolution** | Is it ready for HTML typography & crisp 3x export? | Ground contact shadow missing/floating, top negative space cluttered where headline must sit, OR image width `< 800px` (will visibly blur on a `1000px` detail page). | **CONDITIONAL / REDO**: Adjust crop/scrim if minor; built-in ~1K (`864×1152`) passes standard `1000px` drafts (`>= 800px`), while noting if a main Hero/package cut would benefit from a Track B `2K`/`4K` AI Studio upgrade for `2000px` retina sharpness. |
 
 ### Verdict Format (Plain Korean to User)
 - **통과 (바로 사용 가능)**: Briefly state why it looks authentic and confirm which section it is being placed into.
