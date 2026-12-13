@@ -19,10 +19,15 @@ Use this skill whenever the user wants to plan, design, revise, or export a long
 ## Core Operating Principles (Non-Developer Turnkey Mode)
 
 1. **All User-Facing Replies, Interviews, Preview UI & Detail Copy in Natural Korean**: Hide code, CSS, and terminal jargon. Talk like a friendly in-house senior art director helping a colleague build an agency-grade detail page.
-2. **B2B2C Wholesale Default**: Assume the detail page will be distributed to multiple external resellers (`스마트스토어`, `쿠팡`, `11번가`, `자사몰`) unless the user explicitly asks for a single-mall exclusive page. NEVER embed shipping fees, delivery cutoffs, return addresses, prices, coupon badges, or `굿펫몰` storefront wording inside the main detail body.
-3. **Never Fabricate Specs or Claims**: If weight (`g`), SAP amount, ingredients, origin, or test numbers are unknown, insert an explicit visible placeholder (`[확인 필요: 00g]`) and list it cleanly for the user to confirm later.
-4. **External Image Generation Only**: Do NOT run internal image generation tools. Instead, provide customized copy-paste English **Relighting-Only** prompts (in standalone ` ```text ` code blocks) and strictly inspect every returned AI photo via the **5-Point Visual QC Gate**.
-5. **Live Dev Preview First, 3x High-DPI Export Last**: During authoring and revisions, always serve the HTML page via the local live-reloading preview server so the user can inspect PC (`1000px` / `860px`), Mobile (`375px` scaled), and slice boundaries in real time. Only run the 3x Playwright export once the user approves the layout and copy.
+2. **Visual-First Commerce Standard (75% Visual / 25% Punchy Copy — Anti-SaaS Rule)**: Real top-performing Korean pet detail pages (페스룸, 바잇미, 딩동펫 스타일) sell with **atmosphere, macro material texture, lifestyle photography, and bespoke editorial illustrations** — NOT essays inside rounded SaaS cards. Keep headlines to 1–2 crisp lines, body captions to 1 short sentence (<= 30 Korean chars), and NEVER stack consecutive text-heavy card grids.
+3. **Delicate Seamless Vertical Flow (Zero Stiff Horizontal Block Cuts)**: NEVER divide sections with harsh, abrupt full-width solid color stripes (`white -> bright orange -> white -> black`) or hard rectangular photo boxes. Melt full-bleed photos seamlessly into the warm canvas via soft vertical gradient dissolves, gentle organic SVG curves, vignetted borderless illustrations, and open editorial spacing. Place `data-cut-after="true"` ONLY on calm, uniform-color breathing bands (never cutting across gradients, photos, or badges).
+4. **Zero Packaging Dieline Recycling**: NEVER copy-paste raw flat print packaging SVGs (cutaway schematics, usage icons, flat print panels) as the primary visuals of a detail page. Packaging artwork belongs ONLY in a dedicated studio product showcase — every persuasion section must have its own dedicated photography, macro texture shot, or bespoke editorial illustration.
+5. **B2B2C Wholesale Default**: Assume the detail page will be distributed to multiple external resellers (`스마트스토어`, `쿠팡`, `11번가`, `자사몰`) unless the user explicitly asks for a single-mall exclusive page. NEVER embed shipping fees, delivery cutoffs, return addresses, prices, coupon badges, or `굿펫몰` storefront wording inside the main detail body.
+6. **Never Fabricate Specs or Claims**: If weight (`g`), SAP amount, ingredients, origin, or test numbers are unknown, insert an explicit visible placeholder (`[확인 필요: 00g]`) and list it cleanly for the user to confirm later.
+7. **Dual-Track Visual Asset Sourcing (Real Photos First, Provisional AI Visuals When Missing)**:
+   - **When real product photos exist**: Use real cutouts/packshots as-is for anatomy/size/SKU sections and provide copy-paste English **Relighting-Only** prompts (from `references/ai-photo-qc.md`) for external studio relighting, strictly inspecting every returned photo via the **5-Point Visual QC Gate**.
+   - **When product/lifestyle photos do NOT yet exist (or the user asks for provisional visuals / editorial illustrations)**: Proactively generate cohesive, **text-free** studio/lifestyle concept photography and warm Korean editorial illustrations (gouache/colored-pencil style seamlessly vignetted into the canvas background) via built-in image generation, inspect EVERY generated asset via `read_file` against the 5-Point Visual QC Gate, and clearly mark provisional product/lifestyle photos in the handoff so real photography can be swapped in cleanly later.
+8. **Live Dev Preview First, 3x High-DPI Export Last**: During authoring and revisions, serve the HTML page via the local live-reloading preview server (`scripts/preview_server.py`) when iterating interactively, or run the 3x Playwright export directly when the user requests end-to-end final deliverables.
 
 ---
 
@@ -99,15 +104,19 @@ output/detail-pages/<product-slug>/
 ```
 
 ### Mandatory Coding & Craft Rules
-1. **Single Root Container**: Wrap the entire page in `<main class="dp-canvas">` with `width: var(--canvas-w, 1000px);` and wrap every visual section in `<section class="dp-section" data-cut-after="true">` so both the live preview cut-line overlay and the 3x exporter detect exact section seams automatically.
+1. **Single Root Container & Safe Seamless Cut Points**: Wrap the entire page in `<main class="dp-canvas">` with `width: var(--canvas-w, 1000px);`. Keep the vertical flow visually seamless (gradient dissolves, vignetted illustrations, open editorial cadence) and place `data-cut-after="true"` ONLY at calm uniform-color transition boundaries — NEVER on a gradient fade, photo edge, or overhanging badge.
 2. **Typography & Local/Web Fonts**:
-   - Load `Pretendard` (and optionally `NanumSquareRound` for warm treat display) via clean `@font-face` or CDN `<link>` with full Korean system fallbacks (`"Malgun Gothic"`, `"Apple SD Gothic Neo"`, `sans-serif`).
-   - Enforce the mobile-first typography floor from `references/design-module-dna.md` (`body >= 30px`, `tables/legal >= 24px`, `disclaimers >= 20px` on `1000px` canvas).
-3. **Zero 425-Class Anti-Patterns**:
+   - Load `Pretendard` (and optionally `NanumSquareRound` for warm display accents) via clean `@font-face` or CDN `<link>` with full Korean system fallbacks (`"Malgun Gothic"`, `"Apple SD Gothic Neo"`, `sans-serif`).
+   - Enforce the mobile-first typography floor from `references/design-module-dna.md` (`body >= 30px`, `tables/legal >= 24px`, `disclaimers >= 20px` on `1000px` canvas) AND the **Copy Brevity Ceiling** (no 3–4 line paragraphs inside storytelling sections).
+3. **Chromium 3x Rendering Hygiene**: Avoid CSS `filter: drop-shadow(...)` and `filter: blur(...)` inside high-DPI (`scale=3`) Playwright capture zones (which can trigger macOS/Skia raster tile glitches); use clean `box-shadow`, CSS `radial-gradient`, or pre-baked transparent PNG shadows instead.
+4. **Zero 425-Class & Anti-SaaS Defects**:
+   - Zero repetitive SaaS bordered card grids (`border: 2px solid; border-radius: 24px`) stacked section after section.
+   - Zero raw packaging dieline SVG recycling as main detail visuals.
+   - Zero abrupt solid-color horizontal guillotine cuts between sections.
    - Zero floating cutouts with fake elliptical CSS drop shadows.
    - Zero abrupt multi-template color clashes (keep OEM/certification blocks in the SAME brand palette!).
-   - Zero slash-mashed cautions or >3-line centered text walls.
-   - Zero decorative emojis (`⚡`, `🚀`, `✨`, `✅`, `❌`) — use clean inline SVGs.
+   - Zero slash-mashed cautions or >2-line prose walls in visual sections.
+   - Zero decorative emojis (`⚡`, `🚀`, `✨`, `✅`, `❌`) — use clean inline SVGs or editorial illustrations.
    - Zero Korean typos/spacing errors or spec contradictions across sections.
 4. **Launch Live Dev Preview (Default!)**:
    - Start `scripts/preview_server.py` as a background daemon:

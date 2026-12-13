@@ -34,27 +34,38 @@ Most Korean shoppers view detail pages on `360px–390px` mobile viewports, whic
 
 ---
 
-## 2. Visual Rhythm & Texture System (Preventing Flat-CSS Fatigue)
+## 2. Visual-First Editorial Flow, Seamless Transitions & Copy Brevity Law
 
-Flat white CSS boxes stacked vertically look cheap and monotonous. Top agency detail pages maintain visual energy across `15,000–25,000px` by alternating **surface materiality**, **color temperature**, and **structural transitions**:
+Top Korean pet D2C detail pages (Pethroom, Biteme, Dingdongpet) feel like a **single continuous magazine/lookbook scroll**, NOT a stack of rigid horizontal PowerPoint slides or SaaS UI cards.
+
+### The 75% Visual / 25% Copy Ratio & Micro-Copy Ceiling
+Mobile shoppers scan a detail page in 8–15 seconds. Walls of text inside bordered cards immediately kill perceived brand quality and conversion.
+- **Visual Dominance (>= 75% of Storytelling Area)**: Lead every persuasion beat with full-bleed lifestyle photography, macro material/test close-ups, photorealistic tactile cutaways, or warm Korean editorial illustrations (gouache / colored-pencil texture vignetted seamlessly into the canvas).
+- **Strict Copy Budget**:
+  - **Headline**: Max 2 crisp lines (`<= 14 Korean chars` per line). Use thin + extrabold weight contrast within the headline instead of extra explanatory paragraphs.
+  - **Sub-Lead / Caption**: Max 1 concise sentence (`<= 26 Korean chars`), or omit completely when the photo + headline already tell the full story.
+  - **Feature Callout / Proof Label**: Short keyword + 1-line micro-description (`<= 28 Korean chars`). NEVER write 3–4 line paragraphs inside cards!
+  - **Zero Packaging Dieline Recycling**: NEVER paste flat print-dieline SVGs (basic line-art anatomy, dieline usage icons, raw print panels) as main detail-page hero or storytelling artwork.
+
+### Delicate Seamless Transitions (Zero Stiff Horizontal Cuts)
+Avoid jarring full-width solid color stripes (`#FFFFFF -> solid #F37021 -> #FFFFFF -> solid #2B1E17`) that slice the page into stiff rectangular blocks. Instead, craft fluid vertical continuity:
+1. **Unified Warm/Airy Anchor Canvas**: Keep `70%+` of the page flowing across ONE cohesive tonal family (e.g., warm ivory `#FAF6F0` <-> soft silk `#FFFFFF` <-> subtle oat `#F3ECE2`). Reserve brand accent (`--brand-primary`) for crisp typographic highlights, slender callout pins, subtle badges, and small tactile accents rather than loud full-width solid orange/neon walls.
+2. **Full-Bleed Gradient Photo Dissolves**: Every full-bleed photograph (`width: 1000px`) MUST softly melt at its top and/or bottom edge (`::before` / `::after` vertical `linear-gradient` fades from `rgba(250,246,240,1)` to `0`) directly into the surrounding canvas — ZERO hard straight photo-to-background knife edges!
+3. **Borderless Vignetted Editorial Illustrations**: Commission/generate editorial illustrations whose outer edges dissolve organically into the exact canvas hex (`#FAF6F0`), floating freely with zero rectangular frame or box shadow.
+4. **Open Editorial Layouts Over Boxed SaaS Cards**: Do NOT repeat `border: 2px solid; border-radius: 24px; padding: 40px` cards across consecutive sections. Alternate between:
+   - Full-bleed photography with minimal overlaid editorial typography + subtle gradient scrim
+   - Macro photo / photorealistic cutaway with delicate hairline SVG pointer pins (`1.5px` leader lines + crisp 2-word labels)
+   - Borderless vignetted illustration + quiet 1-line editorial captions
+   - Clean open horizontal rows separated by subtle `1px` hairline dividers (instead of heavy rounded boxes)
+5. **Safe Slice Seams (`data-cut-after="true"`)**: Place `data-cut-after="true"` ONLY at quiet, uniform solid-color breathing zones (e.g. solid `#FAF6F0` or `#FFFFFF` padding bands between editorial chapters) — NEVER across a gradient dissolve, photograph, or overhanging badge!
+6. **Chromium 3x Render Safety**: Prefer `box-shadow` and CSS `radial-gradient` over `filter: drop-shadow(...)` / `filter: blur(...)` to guarantee zero raster-tiling artifacts during 3x Playwright export.
 
 ### Palette Architecture (4-Color Discipline)
 Choose **one cohesive brand system** per product and hold it from section 1 to the final legal block:
-1. **Canvas Light A (`--bg-white`)**: `#FFFFFF` — crisp product clarity, spec tables, ruler diagrams.
-2. **Canvas Warm/Tinted B (`--bg-tint`)**: e.g. `#FAF6F0` (warm ivory), `#F6F4EF` (linen paper), or `#F3F8FC` (ice blue for hygiene/pads).
-3. **Brand Primary Accent (`--brand-primary`)**: 1 saturated hue used for key emphasis words, badges, step numbers, and ONE intentional full-bleed color-block section (e.g. warm amber/orange `#E87A1E` for treats, deep navy `#16467A` for pads/hygiene, forest/sage `#2E5E4E` for natural living).
-4. **Deep Anchor Ink (`--ink-primary` & `--ink-muted`)**: Warm charcoal `#221F1D` or deep brown `#3B281E` (never pure harsh `#000000` on warm palettes), secondary `#665E58`.
-
-### Subtle CSS Surface Textures (Zero External Assets Needed)
-Use subtle pure-CSS / inline SVG data-URI textures at `3%–6%` opacity so transitions stay seamless (`0px` seam risk) while feeling tactile:
-- **Warm Paper / Kraft Grain**: Soft radial warm gradient + subtle SVG `feTurbulence` noise overlay (`opacity: 0.04`).
-- **Editorial Graph Paper (WHY / Problem & Blueprint Sections)**: Crisp `28px × 28px` hairline grid (`rgba(0,0,0,0.035)`) on `#FAF8F4`.
-- **Diagonal Soft Stripe Header (FAQ / Notice Cards)**: Subtle `repeating-linear-gradient(-45deg, ...)` at `4%` opacity.
-- **Dark Proof Panel (Optional Single Contrast Anchor)**: Deep warm charcoal `#24211E` or deep slate `#1E293B` for ONE key technical proof block (e.g. UV test, high-density spec, or comparison highlight).
-
-### Section Boundary Transitions (The "Agency Polish" Secret)
-- **Overhanging Seam Badge**: Place a centered pill or brand emblem (`transform: translateY(-50%)`) straddling the horizontal seam between two contrasting background bands.
-- **No Unplanned Color Jumps**: Never abruptly switch from warm orange/cream to neon teal/mint or bright butter yellow at the bottom (the classic "stitched OEM template" giveaway).
+1. **Canvas Silk A (`--bg-white`)**: `#FFFFFF` — spec clarity, comparison, legal table.
+2. **Canvas Warm Anchor B (`--bg-tint`)**: e.g. `#FAF6F0` (warm ivory), `#F6F4EF` (linen paper), or `#F4F8FB` (soft mist) — the primary continuous editorial canvas connecting photos and illustrations seamlessly.
+3. **Brand Accent (`--brand-primary`)**: 1 signature hue harmonized with the packaging, used with restraint for highlight keywords, callout dots, active SKU tags, and refined accent strips (NEVER overwhelming solid wall-to-wall neon blocks).
+4. **Deep Anchor Ink (`--ink-primary` & `--ink-muted`)**: Warm espresso `#2E2018` / `#3D2A1F` or deep charcoal `#221F1D`, secondary `#75655A`. Optional ONE atmospheric dark photo-scrim chapter (`#261B15` melting from a moody close-up photo) for emotional contrast.
 
 ---
 
@@ -146,4 +157,5 @@ The agent MUST reject and fix any draft exhibiting even ONE of these low-quality
 6. **Wall of Center-Aligned Text**: Never center-align paragraphs longer than 3 lines or jam cautions together with `/` slashes. Left-align multi-line bullets and tables.
 7. **Illegible Micro-Text & Blurry Scans**: Never set any body text `< 28px` (on 1000px) or legal/table text `< 22px`, and never display unreadable `110px` certificate thumbnails without clear readable text summaries.
 8. **Typo & Contradiction Blindness**: Always verify Korean spacing/spelling (`소르비톨` not `소르비툴`, `프리미엄` not `프미리엄`), layer-count consistency (don't claim 6 layers and label 5), and unit consistency (`500g` everywhere, not mixed `500G`/`500g`).
-9. **Tacky Decorative Emojis**: Zero decorative emojis (`⚡`, `🚀`, `🔥`, `✨`, `✅`, `❌`) in any generated detail page copy or UI. Use crisp vector icons (SVG) and clean typography.
+9. **Tacky Decorative Emojis**: Zero decorative emojis (`⚡`, `🚀`, `🔥`, `✨`, `✅`, `❌`) in any generated detail page copy or UI. Use crisp vector icons (SVG) and warm editorial illustrations.
+10. **SaaS Card Wall & Text-Heavy Slide Fatigue**: Reject any page that looks like stacked boxed UI cards with 3–4 line prose blocks, stiff alternating solid-color stripes, or recycled flat packaging dieline SVGs. Every storytelling chapter must breathe with full-bleed dissolved photography, macro material visuals, or borderless editorial illustrations and ultra-concise Korean copy.
