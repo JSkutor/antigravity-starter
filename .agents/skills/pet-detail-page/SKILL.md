@@ -9,11 +9,12 @@ Use this skill whenever the user wants to plan, design, revise, or export a long
 
 > **Routing Boundary**: If the user ONLY asks for standalone Google AI Studio photo/video prompts (without building a full HTML detail page), yield to `.agents/skills/ai-studio-prompt/SKILL.md` instead.
 
-**Reference Loading**: For a brand-new full detail page, read all four references completely before interviewing or writing HTML (for quick copy/color edits to an existing page, read only the relevant reference):
-1. [references/design-module-dna.md](./references/design-module-dna.md) — 20 agency-grade detail page modules (`M01`–`M20`), mobile typography floor, Z-axis depth & visual rhythm rules, and the 425-class Anti-Pattern Ban List.
-2. [references/cross-category-playbook.md](./references/cross-category-playbook.md) — Quantitative Korean D2C volume benchmarks (`22,000–30,000px` flagship 5–6 col standard), 14 cross-category visual/diagram techniques (from ARRR, Pethroom, Biteme, PPPick, MillionG, Torriden, Lumena), 6-category specialized blueprints, and the Zero-Fabrication Volume Protocol.
-3. [references/goodfriend-catalog.md](./references/goodfriend-catalog.md) — `(주)굿프랜드컴퍼니` B2B2C wholesale supply rules (no shipping/price/coupon/mall lock-in), 4 pet categories, legal labeling templates, and importer metadata defaults.
-4. [references/ai-photo-qc.md](./references/ai-photo-qc.md) — Dual-track Nano Banana 3 photography workflow (built-in 1K fast-draft vs external 2K/4K Google AI Studio relighting prompts), English prompt templates, and the mandatory 5-Point AI Photo Visual QC Gate.
+**Reference Loading**: For a brand-new full detail page, read all five references completely before interviewing or writing HTML (for quick copy/color edits to an existing page, read only the relevant reference):
+1. [references/content-architecture.md](./references/content-architecture.md) — 6-stage content order & percentage budget, 3-tier Fact-Sourcing Protocol (Ask User vs. Safe Auto-Fill vs. Hard Ban), and the 8-point Micro-Copy & Visual Polish Gate (zero copy echo, zero Korean orphan words, Korean-first photo tags, comparison psychology safety).
+2. [references/design-module-dna.md](./references/design-module-dna.md) — 20 agency-grade detail page modules (`M01`–`M20`), mobile typography floor, Z-axis depth & visual rhythm rules, and the 425-class Anti-Pattern Ban List.
+3. [references/cross-category-playbook.md](./references/cross-category-playbook.md) — Quantitative Korean D2C volume benchmarks (`22,000–30,000px` flagship 5–6 col standard), 14 cross-category visual/diagram techniques (from ARRR, Pethroom, Biteme, PPPick, MillionG, Torriden, Lumena), 6-category specialized blueprints, and the Zero-Fabrication Volume Protocol.
+4. [references/goodfriend-catalog.md](./references/goodfriend-catalog.md) — `(주)굿프랜드컴퍼니` B2B2C wholesale supply rules (no shipping/price/coupon/mall lock-in), 4 pet categories, legal labeling templates, and importer metadata defaults.
+5. [references/ai-photo-qc.md](./references/ai-photo-qc.md) — Dual-track Nano Banana 3 photography workflow (built-in 1K fast-draft vs external 2K/4K Google AI Studio relighting prompts), English prompt templates, and the mandatory 5-Point AI Photo Visual QC Gate.
 
 ---
 
@@ -66,11 +67,11 @@ Use this skill whenever the user wants to plan, design, revise, or export a long
 
 ---
 
-## Step 3: Section Blueprint & Photo Production Plan (2-Track)
+## Step 3: Content Architecture, Section Blueprint & Photo Production Plan (2-Track)
 
-Present a clean, scannable Korean blueprint BEFORE coding:
-1. **Overall Visual Direction & Volume Tier**: Propose a cohesive 4-color palette (plus 1 optional Cinematic Dark-Mode Proof accent) harmonized with the product's actual packaging, typography pairing (max 2 font families), and target volume tier from `references/cross-category-playbook.md` (**Flagship Commercial Standard `22,000–30,000px` / 5–6 QA cols [Default]**, **High-Involvement `30,000–42,000px`**, or **Compact `16,000–20,000px`**).
-2. **Section-by-Section Plan (12–18 Modules — Fractal Point Expansion)**: Map each chapter to its DNA module ID (`M01`–`M20`), ensuring every core USP (`POINT 01`–`04`) gets its own dedicated macro-chapter (`Cover -> Sub-Proof 01 -> Sub-Proof 02`), paired with key Korean headline drafts, diagrammatic/Z-axis moves, and surface/background rhythm (ensuring zero jarring color jumps).
+Before writing a single line of HTML, establish the **Content Architecture** per `references/content-architecture.md` (separating Tier-1 user-confirmed specs, Tier-2 safe autonomous storytelling, and `[확인 필요]` placeholders) and present a clean, scannable Korean blueprint:
+1. **Overall Visual Direction, Content Ratio & Volume Tier**: Propose a cohesive 4-color palette (plus 1 optional Cinematic Dark-Mode Proof accent) harmonized with the product's actual packaging, typography pairing (max 2 font families), the **6-Stage Content Ratio (`10% Hook / 10-12% Empathy / 8% Index / 42% Proofs / 15% Craft & Moments / 15% Decision & Legal`)**, and target volume tier (**Flagship Commercial Standard `22,000–30,000px` / 5–6 QA cols [Default]**, **High-Involvement `30,000–42,000px`**, or **Compact `16,000–20,000px`**).
+2. **Section-by-Section Plan (12–18 Modules — Zero Copy Echo)**: Map each chapter to its DNA module ID (`M01`–`M20`), ensuring every core USP (`POINT 01`–`04`) gets its own dedicated macro-chapter (`Cover -> Sub-Proof 01 -> Sub-Proof 02`) with zero duplicated benefit copy across adjacent blocks, paired with key Korean headline drafts, diagrammatic/Z-axis moves, and continuous tonal transitions.
 3. **Photo Production Plan (Track A Default vs Track B Optional Upgrade)**:
    - Clearly separate **White-Background Cutouts Used As-Is** (size ruler `M10`, anatomy callout `M09`, SKU cards `M11`) from the **2–6 Studio / Lifestyle Scenes**.
    - **Track A (Default — Built-In `image-generator`)**: Plan to generate all needed text-free studio, macro, tactile cutaway, and lifestyle scenes directly via Antigravity's built-in Nano Banana 3 subagent (~1K fast turnaround, zero external tool switching).
@@ -149,10 +150,10 @@ When the user says they are ready to export (`내보내줘`, `이미지로 저�
    - Pass `--format png` or `--format both` if the user explicitly wants lossless PNG files alongside 4:4:4 quality-94 JPEGs.
 3. **Mandatory Final Visual Audit Before Reporting Done**:
    - Inspect `export_manifest.json` (verify zero broken images, check any low-res image warnings, confirm every file is `> 0` bytes).
-   - Open `qa_mobile_375px_preview.png` AND at least the Hero slice (`01.jpg`) + Legal Spec slice (last `.jpg`) via `read_file` to verify:
-     - All Korean text is crisp and readable even at 375px mobile width.
-     - Zero text/element slicing accidents at slice boundaries.
-     - Zero visual seams or 425-class defects.
+   - Open `qa_mobile_375px_preview.png` AND key full-width slices (`01.jpg`, mid-page proofs, legal last `.jpg`) via `read_file` to run the **8-Point Micro-Copy & Visual Polish Gate** (`references/content-architecture.md`):
+     - All Korean text is crisp and readable even at 375px mobile width with **zero orphan words** (`고아 단어`) and **zero copy echo** across adjacent blocks.
+     - Zero text/element slicing accidents at slice boundaries and zero orphan thin tail slices (`< 500px`).
+     - Continuous background seams under cross-seam cutouts, dual contact shadows, Korean-first photo badges, non-self-sabotaging charts, and zero 425-class defects.
    - If any issue appears, fix the HTML/CSS, re-run export, and re-verify before handing off.
 4. **Deliverable Summary (Plain Korean)**:
    - Provide clickable `file://` links to:

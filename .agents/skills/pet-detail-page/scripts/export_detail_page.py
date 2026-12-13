@@ -119,7 +119,7 @@ def capture_canvas_band(page, width: int, y_start: int, height: int, scale: int)
         chunk_h = min(max_chunk_css, end_y - cursor)
         page.set_viewport_size({"width": width, "height": chunk_h})
         page.evaluate(f"window.scrollTo(0, {cursor})")
-        page.wait_for_timeout(60)
+        page.wait_for_timeout(120)
         actual_scroll = page.evaluate("Math.round(window.scrollY)")
         offset_in_view = cursor - actual_scroll
         raw = page.screenshot(
@@ -200,12 +200,13 @@ def build_mobile_qa_sheet(slices_1x: list[Image.Image], dest: Path) -> None:
 
 
 def launch_chromium(playwright):
-    """Launch headless Chromium, automatically falling back to installed Chrome or Edge if bundled browser is absent."""
+    """Launch headless Chromium with deterministic CPU Skia rasterization (zero macOS 3x GPU tile wrapping)."""
     last_err = None
+    safe_args = ["--disable-gpu", "--disable-gpu-compositing"]
     for kwargs in (
-        {"headless": True},
-        {"headless": True, "channel": "chrome"},
-        {"headless": True, "channel": "msedge"},
+        {"headless": True, "args": safe_args},
+        {"headless": True, "channel": "chrome", "args": safe_args},
+        {"headless": True, "channel": "msedge", "args": safe_args},
     ):
         try:
             return playwright.chromium.launch(**kwargs)
