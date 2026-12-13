@@ -19,6 +19,7 @@ A plug-and-play Antigravity workspace built so non-developers (especially on Win
 | `help` | Packages a clean Korean Markdown handoff report (summary, problem/errors, sanitized PC profile, and verbatim current conversation) into `output/help/` to send via KakaoTalk. |
 | `session-inspector` | Fast read-only search across past Antigravity conversations by date and keywords, plus clean Markdown dialogue loading. |
 | `deep-crawler` | Tiered web data collection: hidden JSON/API discovery, static parsing, and Playwright dynamic scraping with Excel/CSV export. |
+| `web-ref` | Zero-daemon web reference reader (Playwright + bundled Defuddle) and 3-tier lossless raw original image & inline SVG harvester (`output/web-ref/`). |
 | `chrome-extension` | Builds zero-build Manifest V3 Chrome/Edge extensions ready to load via `chrome://extensions`. |
 | `windows-app` | Builds native Windows desktop utilities (`pywebview` + Win32 `RegisterHotKey`, system tray, single-instance mutex, floating windows) and packages runnable `.exe` bundles. |
 | `pet-detail-page` | Builds agency-grade Korean pet product detail pages (`상세페이지`) for B2B2C wholesale & D2C via Grill-Me spec discovery, external AI photo prompt & visual QC gate, 15-module HTML/CSS/SVG assembly, live local preview, and 3x supersampled 4:4:4 safe-boundary slicing. |

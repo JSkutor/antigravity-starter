@@ -383,6 +383,18 @@ def main() -> None:
             "playwright_group_installed": group_status["crawler"]["all_installed"],
             "note": "Tier 0-2 (API/static) ready now; Tier 3 (Playwright) installs on demand via `uv sync --group crawler`.",
         },
+        "web-ref": {
+            "ready": utf8_ok and core_status.get("httpx", False) and bool(browsers["chrome"] or browsers["edge"]),
+            "playwright_group_installed": group_status["crawler"]["all_installed"],
+            "defuddle_bundle_exists": (
+                ROOT / ".agents" / "skills" / "web-ref" / "scripts" / "vendor" / "defuddle.full.js"
+            ).is_file(),
+            "note": (
+                "Playwright + bundled Defuddle web reader & lossless raw image harvester ready."
+                if group_status["crawler"]["all_installed"]
+                else "Chrome/Edge & httpx ready; installs Playwright on demand via `uv sync --inexact --group crawler`."
+            ),
+        },
         "chrome-extension": {
             "ready": core_status.get("PIL", False) and bool(browsers["chrome"] or browsers["edge"]),
             "browsers": browsers,
