@@ -344,24 +344,22 @@ def infer_image_extension(content_type: str, url: str, fallback: str = ".bin") -
 
 
 def resolve_reliable_image_mime(header_ct: str, url: str, buf: bytes) -> str | None:
+    if not buf:
+        return None
+    head_probe = buf[:128].lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    if head_probe.startswith((b"<!doctype html", b"<html", b"<head", b"<body")):
+        return None
+
     ct = (header_ct or "").lower().split(";")[0].strip()
     if ct.startswith("image/"):
         return ct
-    sniffed = sniff_image_mime_type(buf)
-    if sniffed:
-        return sniffed
-    ext = infer_image_extension("", url, "")
-    ext_map = {
-        ".png": "image/png",
-        ".jpg": "image/jpeg",
-        ".webp": "image/webp",
-        ".avif": "image/avif",
-        ".gif": "image/gif",
-        ".svg": "image/svg+xml",
-        ".bmp": "image/bmp",
-        ".ico": "image/x-icon",
-    }
-    return ext_map.get(ext)
+
+    # Never accept explicit HTML/JSON/script responses even if URL ends with .svg/.png (e.g. Wikipedia /wiki/File:*.svg)
+    if ct and ct not in ("application/octet-stream", "binary/octet-stream", "application/binary"):
+        return None
+
+    # For missing or generic binary Content-Type, trust actual magic bytes only
+    return sniff_image_mime_type(buf)
 
 
 def rewrite_markdown_image_urls(
@@ -636,7 +634,7 @@ async ({ steps, delay, expand }) => {
     }
     const triggers = Array.from(
       document.querySelectorAll(
-        'main button[aria-expanded="false"], article button[aria-expanded="false"], [data-purpose*="curriculum"] button[aria-expanded="false"], section button[aria-expanded="false"]'
+        'main button[aria-expanded="false"], article button[aria-expanded="false"], [data-purpose*="curriculum"] button[aria-expanded="false"], [class*="accordion"] button[aria-expanded="false"], section button[aria-expanded="false"]'
       )
     ).filter((btn) => !btn.closest('nav, header, footer, [role="navigation"], [role="menubar"]'));
 
@@ -838,6 +836,7 @@ COLLECT_DOM_MEDIA_JS = """
     const anchor = el.closest('a[href]');
     if (!anchor) return '';
     const href = anchor.href || '';
+    if (/\\/(?:wiki\\/)?(?:File|Image|Media):/i.test(href)) return '';
     if (/\\.(?:svg|png|jpe?g|webp|avif|gif)(?:\\?|$)/i.test(href)) return href;
     return '';
   }
@@ -1511,14 +1510,16 @@ async def harvest_images_from_open_page(
         if not primary_dom:
             return None
 
-        highest = (
-            cand["parentLinkMediaUrl"]
-            or best_srcset
-            or cand["lazySrc"]
-            or cand["currentSrc"]
-            or cand["rawSrc"]
-        )
-        master_url = unwrap_master_image_url(highest, final_url)
+        base_candidate = best_srcset or cand["lazySrc"] or cand["currentSrc"] or cand["rawSrc"]
+        unwrapped_base = unwrap_master_image_url(base_candidate, final_url)
+        norm_base = normalize_url_key(base_candidate, final_url)
+        norm_unwrapped_base = normalize_url_key(unwrapped_base, final_url)
+        # Prefer an unwrapped CDN master (e.g. Wikimedia upload.wikimedia.org) over an arbitrary parent <a> link
+        if norm_unwrapped_base and norm_unwrapped_base != norm_base:
+            master_url = unwrapped_base
+        else:
+            highest = cand["parentLinkMediaUrl"] or base_candidate
+            master_url = unwrap_master_image_url(highest, final_url)
         norm_primary = normalize_url_key(primary_dom, final_url)
         norm_raw = normalize_url_key(cand["rawSrc"], final_url)
         norm_master = normalize_url_key(master_url, final_url)
