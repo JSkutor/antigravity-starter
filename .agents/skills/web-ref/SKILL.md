@@ -62,7 +62,8 @@ uv run --group crawler python .agents/skills/web-ref/scripts/web_ref.py bundle "
 Key flags:
 - `-o, --out <dir>`: Custom output directory (defaults to `output/web-ref/<url-slug>`).
 - `--stdout`: Print full Markdown directly to stdout.
-- `--no-accordions`: Skip clicking collapsed accordion triggers.
+- `--full`: Full-page preservation mode (keeps pricing cards, ratings, course curricula, and non-article landing sections).
+- `--no-accordions`: Skip clicking collapsed accordion or "Show more" / "Expand all" triggers.
 - `--max-scroll <n>`: Maximum virtual scroll steps for long lazy pages (default: `10` read / `12` images).
 - `--timeout <ms>`: Navigation timeout in milliseconds (default: `25000`).
 - `--concurrency <n>`: Concurrent master image upgrade fetches (default: `5`).

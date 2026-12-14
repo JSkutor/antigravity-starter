@@ -632,22 +632,90 @@ async ({ steps, delay, expand }) => {
     for (const det of Array.from(document.querySelectorAll('details:not([open])'))) {
       det.setAttribute('open', '');
     }
-    const triggers = Array.from(
-      document.querySelectorAll(
-        'main button[aria-expanded="false"], article button[aria-expanded="false"], [data-purpose*="curriculum"] button[aria-expanded="false"], [class*="accordion"] button[aria-expanded="false"], section button[aria-expanded="false"]'
-      )
-    ).filter((btn) => !btn.closest('nav, header, footer, [role="navigation"], [role="menubar"]'));
 
+    const CHROME_EXCLUDE =
+      'nav, header, footer, aside, [role="navigation"], [role="menubar"], [role="menu"], [role="toolbar"], [role="dialog"], [aria-modal="true"]';
+
+    function isSafeContentButton(btn) {
+      if (btn.disabled) return false;
+      if (btn.closest(CHROME_EXCLUDE)) return false;
+      if (btn.getAttribute('aria-haspopup')) return false;
+      const cs = window.getComputedStyle(btn);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || Number.parseFloat(cs.opacity) <= 0.01) {
+        return false;
+      }
+      return true;
+    }
+
+    function normalizedBtnText(btn) {
+      return (btn.textContent || '').trim().replace(/\\s+/g, ' ');
+    }
+
+    // Phase 1: Click safe progressive-disclosure "Show more / N more sections / 더보기" buttons
+    const showMoreRe =
+      /^(?:show more|read more|see more|load more|\\d+\\s+more\\s+[a-z가-힣]+|더\\s*보기|더보기|전체\\s*보기|모두\\s*보기|펼쳐\\s*보기)$/i;
+    let expandedAny = false;
+    for (let round = 0; round < 2; round++) {
+      let roundClicked = 0;
+      const allBtns = Array.from(document.querySelectorAll('button'));
+      for (const btn of allBtns) {
+        if (roundClicked >= 10) break;
+        if (!isSafeContentButton(btn)) continue;
+        const txt = normalizedBtnText(btn);
+        const purpose = (btn.getAttribute('data-purpose') || '').toLowerCase();
+        if (purpose === 'show-more' || showMoreRe.test(txt)) {
+          try {
+            btn.click();
+            roundClicked += 1;
+            expandedAny = true;
+          } catch {}
+        }
+      }
+      if (roundClicked > 0) {
+        await new Promise((r) => setTimeout(r, 300));
+      } else {
+        break;
+      }
+    }
+
+    // Phase 2: Click bulk "Expand all sections / 모두 펼치기" toggles first (avoids 30+ individual clicks)
+    const expandAllRe =
+      /^(?:expand all(?:\\s+[a-z]+)?|open all(?:\\s+[a-z]+)?|모두\\s*펼치기|전체\\s*펼치기|모두\\s*열기)$/i;
+    let bulkClicked = 0;
+    for (const btn of Array.from(document.querySelectorAll('button'))) {
+      if (bulkClicked >= 5) break;
+      if (!isSafeContentButton(btn)) continue;
+      const txt = normalizedBtnText(btn);
+      const purpose = (btn.getAttribute('data-purpose') || '').toLowerCase();
+      if (purpose === 'expand-toggle' || expandAllRe.test(txt)) {
+        try {
+          btn.click();
+          bulkClicked += 1;
+          expandedAny = true;
+        } catch {}
+      }
+    }
+    if (bulkClicked > 0) {
+      await new Promise((r) => setTimeout(r, 350));
+    }
+
+    // Phase 3: Click remaining collapsed content accordion buttons (works even when page omits <main>/<section>)
+    const accordionTriggers = Array.from(document.querySelectorAll('button[aria-expanded="false"]')).filter(
+      (btn) => isSafeContentButton(btn) && normalizedBtnText(btn).length >= 2
+    );
     let clicked = 0;
-    for (const btn of triggers) {
-      if (clicked >= 25) break;
+    for (const btn of accordionTriggers) {
+      if (clicked >= 60) break;
       try {
         btn.click();
         clicked += 1;
+        expandedAny = true;
       } catch {}
     }
     if (clicked > 0) {
-      await new Promise((r) => setTimeout(r, 250));
+      await new Promise((r) => setTimeout(r, 300));
+    } else if (expandedAny) {
+      await new Promise((r) => setTimeout(r, 150));
     }
   }
 
@@ -1010,23 +1078,34 @@ async def try_raw_text_passthrough(
 
             text = resp.text
             final_url = str(resp.url)
+            already_has_frontmatter = False
+            title = Path(urlparse(final_url).path).name or urlparse(final_url).netloc
             if ct in ("application/json", "application/ld+json"):
                 body_md = f"```json\n{text.strip()}\n```\n"
             else:
                 body_md = text
+                fm_match = re.match(r"^---\r?\n([\s\S]*?)\r?\n---\r?\n", text)
+                if fm_match:
+                    already_has_frontmatter = True
+                    title_match = re.search(r"^title:\s*(.+)$", fm_match.group(1), re.MULTILINE)
+                    if title_match:
+                        title = title_match.group(1).strip().strip('"\'')
 
             words = len(re.findall(r"\S+", text))
-            title = Path(urlparse(final_url).path).name or urlparse(final_url).netloc
-            markdown = format_markdown_with_frontmatter(
-                title=title,
-                author="",
-                site=urlparse(final_url).netloc,
-                published="",
-                source_url=final_url,
-                extractor_type=f"passthrough:{ct}",
-                word_count=words,
-                body_markdown=body_md,
-                include_frontmatter=True,
+            markdown = (
+                body_md
+                if already_has_frontmatter
+                else format_markdown_with_frontmatter(
+                    title=title,
+                    author="",
+                    site=urlparse(final_url).netloc,
+                    published="",
+                    source_url=final_url,
+                    extractor_type=f"passthrough:{ct}",
+                    word_count=words,
+                    body_markdown=body_md,
+                    include_frontmatter=True,
+                )
             )
             saved_path: str | None = None
             if output_dir is not None:
@@ -1087,7 +1166,12 @@ async def create_standard_context(browser: Any) -> Any:
     )
 
 
-async def run_defuddle_in_sandbox(context: Any, cleaned_html: str, page_url: str) -> dict[str, Any]:
+async def run_defuddle_in_sandbox(
+    context: Any,
+    cleaned_html: str,
+    page_url: str,
+    full_page: bool = False,
+) -> dict[str, Any]:
     """
     Runs official defuddle.full.js inside a clean about:blank page (zero target-site CSP
     or AMD loader interference) while upgrading <img> src URLs via SSOT Python unwrappers.
@@ -1133,10 +1217,10 @@ async def run_defuddle_in_sandbox(context: Any, cleaned_html: str, page_url: str
             chosen = best_srcset or info["lazySrc"] or info["currentSrc"] or info["src"] or ""
             upgraded_srcs.append(unwrap_master_image_url(chosen, page_url) if chosen else "")
 
-        # Step 2: Apply upgraded URLs and invoke Defuddle (with relaxed retry for short extractions)
+        # Step 2: Apply upgraded URLs and invoke Defuddle (with relaxed retry for short extractions or --full mode)
         parsed = await sandbox_page.evaluate(
             """
-            ({ url, upgradedSrcs }) => {
+            ({ url, upgradedSrcs, fullPage }) => {
               const doc = window.__webrefDoc;
               const imgs = window.__webrefImgs || [];
               for (let i = 0; i < imgs.length; i++) {
@@ -1163,15 +1247,22 @@ async def run_defuddle_in_sandbox(context: Any, cleaned_html: str, page_url: str
                   url,
                   markdown: true,
                   includeReplies: 'extractors',
-                  ...(relaxed ? { removeLowScoring: false, removeContentPatterns: false } : {}),
+                  ...(relaxed
+                    ? {
+                        removeLowScoring: false,
+                        removePartialSelectors: false,
+                        removeContentPatterns: false,
+                        removeHiddenElements: false,
+                      }
+                    : {}),
                 };
                 const res = new DefuddleCtor(cloneDoc, opts).parse();
                 const md = (res.contentMarkdown ?? res.content ?? '').trim();
                 return { res, md };
               }
 
-              let attempt = runOnce(false);
-              if (attempt.md.length < 80 && bodyTextLen > 250) {
+              let attempt = runOnce(Boolean(fullPage));
+              if (!fullPage && attempt.md.length < 80 && bodyTextLen > 250) {
                 const relaxedAttempt = runOnce(true);
                 if (relaxedAttempt.md.length > attempt.md.length) {
                   attempt = relaxedAttempt;
@@ -1190,7 +1281,7 @@ async def run_defuddle_in_sandbox(context: Any, cleaned_html: str, page_url: str
               };
             }
             """,
-            {"url": page_url, "upgradedSrcs": upgraded_srcs},
+            {"url": page_url, "upgradedSrcs": upgraded_srcs, "fullPage": full_page},
         )
         return parsed
     finally:
@@ -1358,6 +1449,7 @@ async def read_from_open_page(
     output_dir: Path | None,
     t0: float,
     write_to_disk: bool = True,
+    full_page: bool = False,
 ) -> WebReadResult:
     final_url = page.url or original_url
     try:
@@ -1389,7 +1481,7 @@ async def read_from_open_page(
         )
 
     cleaned_html = await page.evaluate(EXTRACT_PRECLEANED_DOM_JS)
-    parsed = await run_defuddle_in_sandbox(context, cleaned_html, final_url)
+    parsed = await run_defuddle_in_sandbox(context, cleaned_html, final_url, full_page=full_page)
     markdown = format_markdown_with_frontmatter(
         title=parsed["title"] or raw_title,
         author=parsed["author"],
@@ -1691,6 +1783,7 @@ async def read_web_page(
     url: str,
     output_dir: Path | None,
     expand_accordions: bool = True,
+    full_page: bool = False,
     max_scroll_steps: int = 10,
     timeout_ms: int = 25000,
 ) -> WebReadResult:
@@ -1718,7 +1811,9 @@ async def read_web_page(
                     await page.wait_for_load_state("networkidle", timeout=2500)
                 except Exception:
                     pass
-                return await read_from_open_page(context, page, url, status, output_dir, t0, write_to_disk=True)
+                return await read_from_open_page(
+                    context, page, url, status, output_dir, t0, write_to_disk=True, full_page=full_page
+                )
             finally:
                 await context.close()
         finally:
@@ -1782,6 +1877,7 @@ async def bundle_web_page(
     url: str,
     output_dir: Path,
     expand_accordions: bool = True,
+    full_page: bool = False,
     min_size: int = 100,
     min_svg_size: int = 64,
     include_svg: bool = True,
@@ -1813,7 +1909,7 @@ async def bundle_web_page(
                     pass
 
                 read_res = await read_from_open_page(
-                    context, page, url, status, output_dir=None, t0=t0, write_to_disk=False
+                    context, page, url, status, output_dir=None, t0=t0, write_to_disk=False, full_page=full_page
                 )
                 images_res, url_to_local = await harvest_images_from_open_page(
                     context=context,
@@ -1897,6 +1993,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("url", nargs="?", help="Target HTTP/HTTPS URL.")
     parser.add_argument("-o", "--out", dest="out_dir", default="", help="Custom output directory.")
     parser.add_argument("--stdout", action="store_true", help="Print full extracted Markdown to stdout.")
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="Full-page preservation mode (keeps pricing cards, ratings, course curricula, and landing sections).",
+    )
     parser.add_argument("--no-accordions", action="store_true", help="Do not auto-expand collapsed accordions.")
     parser.add_argument("--max-scroll", type=int, default=None, help="Maximum virtual scroll steps (default: 10 read / 12 images).")
     parser.add_argument("--timeout", type=int, default=25000, help="Navigation timeout in ms (default: 25000).")
@@ -1936,6 +2037,7 @@ async def async_main(argv: list[str] | None = None) -> int:
             url=target_url,
             output_dir=out_dir,
             expand_accordions=not args.no_accordions,
+            full_page=args.full,
             max_scroll_steps=args.max_scroll if args.max_scroll is not None else 10,
             timeout_ms=args.timeout,
         )
@@ -1993,6 +2095,7 @@ async def async_main(argv: list[str] | None = None) -> int:
             url=target_url,
             output_dir=out_dir,
             expand_accordions=not args.no_accordions,
+            full_page=args.full,
             min_size=args.min_size,
             min_svg_size=args.min_svg,
             include_svg=not args.no_svg,
