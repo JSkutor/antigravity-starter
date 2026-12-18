@@ -365,6 +365,18 @@ def main() -> None:
     # Export standard marketplace-safe slices (downsampled from 3x via Lanczos)
     formats = ["jpg", "png"] if args.format == "both" else [args.format]
     slices_1x: list[Image.Image] = []
+    slice_total = len(hi_res_slices)
+
+    # Prune stale higher-numbered slices from prior longer exports (prevents duplicate tail uploads)
+    stale_dirs = [out_dir]
+    if args.also_retina:
+        stale_dirs.append(out_dir / f"retina_{args.width * 2}px")
+    for sdir in stale_dirs:
+        if sdir.is_dir():
+            for existing in sdir.iterdir():
+                if existing.is_file() and existing.stem.isdigit() and int(existing.stem) > slice_total:
+                    if existing.suffix.lower() in (".jpg", ".jpeg", ".png"):
+                        existing.unlink(missing_ok=True)
 
     for idx, hi in enumerate(hi_res_slices, start=1):
         img_1x = resize_to_width(hi, args.width)

@@ -47,27 +47,31 @@ NEVER invent or extrapolate:
 
 ---
 
-## 3. Micro-Copy Hygiene & Visual-Craft Polish Gates (From 90pt to 99pt)
+## 3. Micro-Copy Hygiene, Reality Calibration & Visual-Craft Polish Gates (From 90pt to 99pt)
 
-Run this 8-point micro-audit on EVERY exported preview before final delivery:
+Run this 10-point micro-audit on EVERY exported preview before final delivery:
 
-1. **Zero Copy Echo (Deduplication Gate)**:
-   - Never use BOTH staggered speech bubbles AND a 5-row checklist saying the same worries.
-   - Never write a `SUB` caption block that says the exact same thing as the photo card 80px below it.
+1. **Zero Copy Echo & Anti-Manual Brevity (Deduplication Gate)**:
+   - Never use BOTH staggered speech bubbles AND a 5-row checklist saying the same worries, and never add a decorative visual filler block (e.g., a `10×10` tile grid) repeating a quantity already heroically staged right above it.
+   - Never write a `SUB` caption block that says the exact same thing as the photo card 80px below it. Let photographs and sculptural typography carry 80–85% of the storytelling zone, reserving denser utility text strictly for the bottom scale/lineup/Q&A/legal blocks.
    - Remove unnecessary right-aligned `.ed-split-note` blurbs whenever the left headline already tells the full story (keep at most 1–2 per page).
 2. **Zero Korean Orphan Words (`고아 단어 금지`)**:
    - Inspect every 2-line and 3-line Korean block on the rendered `1000px` PNG/JPG.
-   - If a single 1–2 syllable Korean word dangles alone on the final line (e.g. `표면.`, `않습니다`, `규격.`, `권장합니다.`), tighten wording by 1–2 words or insert an intentional `<br>` so every line breaks with balanced editorial cadence.
+   - If a single 1–2 syllable Korean word dangles alone on the final line (e.g. `표면.`, `않습니다`, `규격.`, `패드.`, `권장합니다.`), tighten wording by 1–2 words or insert an intentional `<br>` so every line breaks with balanced editorial cadence.
 3. **Korean-First Functional Photo Badges**:
-   - Photo badges, loupe tags, and diagram headers that buyers read while scanning MUST be in natural Korean (`다이아몬드 퀼팅 ×5`, `화이트 PE 방수막 · 물방울 차단`, `고흡수 SAP 2g 젤`), reserving English strictly for small quiet chapter indices (`01 / ABSORPTION`).
+   - Photo badges, loupe tags, and diagram headers that buyers read while scanning MUST be in natural Korean (`다이아몬드 퀼팅 ×5`, `뒷면 화이트 PE 방수 필름 · 바닥 스며듦 방지`, `고흡수 SAP 2g 젤`), reserving English strictly for small quiet chapter indices (`01 / ABSORPTION`).
 4. **Comparison Chart Psychology Gate**:
    - Never render a proportional chart that visually dwarfs the active SKU next to a heavier sibling without showing why the active SKU wins (e.g., if showing `20g` Standard next to `40g` Premium, pair it with `100매 대용량 · 프리미엄 대비 2배 매수` so shoppers immediately see the active SKU's distinct advantage!).
-5. **Continuous Background Seam Under Cross-Seam Cutouts**:
-   - Whenever a transparent cutout (e.g. Maltese puppy) straddles Band A (`#EFE8DC`) -> Band B (`#FFFFFF`), verify the **immediately preceding section ends in Band A (`#EFE8DC`)** so no orphaned horizontal stripe appears out of nowhere.
+5. **Continuous Background Seam & `display: flow-root` Cross-Seam Guard**:
+   - Whenever an element (transparent cutout, dark-to-light photo, tall arch, or rising silk plate) physically straddles Band A -> Band B via negative `margin-top`, verify the preceding section ends in Band A AND the lower band uses `display: flow-root;` so CSS margin collapse never breaks the overlap.
 6. **Dual Grounded Contact Shadow on Transparent Cutouts**:
    - Never float a faint single oval shadow 10px below a cutout's paws (looks like a sticker). Combine a tight dark contact shadow (`height: 10px`, `opacity: 0.24`, directly touching paws) + a wider soft ambient shadow (`height: 24px`, `opacity: 0.10`) and sink the cutout solidly across the tonal seam.
 7. **Zero Near-Duplicate Photo Reuse & Explicit Loupe Connectors**:
    - Never display the exact same macro photo twice within 300–500px (e.g., index thumbnail + giant loupe immediately below). Whenever placing a circular zoom loupe over a product photo, anchor a crisp `1.2px` hairline + target dot pointing to the exact zoomed surface spot.
 8. **Full-Bleed Dark-Mode Dissolves & Exact Ruler Calibration**:
-   - In Cinematic Dark-Mode material science chapters, let the hero macro photo bleed edge-to-edge (`1000px`) with top/bottom dark-espresso gradient dissolves instead of trapping it inside a rounded UI box.
-   - Calibrate SVG dimension rulers (`40 cm`, `14 cm`, etc.) pixel-for-pixel to the actual visible product edges in the rendered photo — never leave 15px floating gaps.
+   - In Cinematic Dark-Mode material science chapters, let the hero macro photo bleed edge-to-edge (`1000px`) with top/bottom dark gradient dissolves (matching the exact dark hex, e.g., warm espresso `#1C1511` or deep slate `#161E29`) instead of trapping it inside a rounded UI box.
+   - Calibrate SVG dimension rulers (`40 cm`, `50 cm`, `A4`, etc.) accurately to the visible rectangle edges — never leave floating gaps.
+9. **Reality Calibration & Fair-Advertising Guard (`표시광고법 & 악평 방지`)**:
+   - Audit every AI absorption/comparison visual against real product physics (e.g., a `20g` daily pad will not stay a tiny 8cm circle on real urination). Soften absolute legal-risk wording (`원천 차단` -> `스며듦 방지`), explicitly state `뒷면` on underside waterproof water-bead photos so buyers never confuse it with the top sheet, and include a quiet disclaimer (`※ 구조 이해를 돕기 위한 연출 이미지...`) beneath simulated cutaways/comparisons until real test photos replace them.
+10. **Real-Photo Drop-In Slot Readiness (`PHOTO-SWAP-GUIDE.txt`)**:
+    - Whenever physical package shots, real comparison tests, or lab certificates are pending, build cleanly styled architectural drop-in slots (`data-real-slot="real-package"`, `data-real-slot="certificates"`, etc.) AND output `PHOTO-SWAP-GUIDE.txt` listing exact drop-in filenames, aspect ratios, and the 1-line re-export command.
