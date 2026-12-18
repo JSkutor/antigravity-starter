@@ -1,0 +1,49 @@
+[실사 사진 교체 가이드 — 굿프랜드 코지 패드 A안 (Warm Gallery Editorial)]
+
+※ 수정 전 반드시 shared/cozy-pad-4050-detail/draft-a-editorial 폴더를
+   output/cozy-pad-4050-a/ 등으로 복사한 뒤 복사본에서 작업하세요.
+
+추후 실물 패키지 촬영컷, 실제 흡수 테스트 사진, 공인 시험성적서 스캔본이 도착하면
+HTML/CSS 레이아웃을 수정할 필요 없이 아래 경로의 파일만 교체(또는 <img> 연결)한 뒤
+익스포트 스크립트만 다시 실행하면 됩니다.
+
+----------------------------------------------------------------------
+1. 바로 1:1 파일명 덮어쓰기로 교체 가능한 구간 (현재 AI 시안 컷 배치됨)
+----------------------------------------------------------------------
+- 메인 히어로 컷 (3:4 세로, 상단 38% 여백 권장):
+  assets/photos/hero-living-pad.jpg
+
+- 3단계 흡수 테스트 시퀀스 (4:3 가로):
+  01 붓기      : assets/photos/seq-01-pour.jpg
+  02 수직 흡수 : assets/photos/seq-02-absorb.jpg
+  03 티슈 압착 : assets/photos/proof-hand-dryness.jpg
+
+- 타사 일반 패드 vs 코지 패드 2분할 비교 (4:3 가로):
+  일반 저가 패드 : assets/photos/compare-generic.jpg
+  코지 패드      : assets/photos/compare-cozy.jpg
+
+- 4단 단면 실사 컷 (4:3 가로):
+  assets/photos/anatomy-4layer-macro.jpg
+
+- 20g vs 40g 부피 비교 실사 컷 (4:3 가로):
+  assets/photos/volume-slim-compare.jpg
+
+----------------------------------------------------------------------
+2. 전용 실사 플레이스홀더로 비워둔 구간 (실물 수령 후 삽입)
+----------------------------------------------------------------------
+- [슬롯 A] 실물 시험성적서 2매 (3:4 세로, index.html 내 `data-real-slot="certificates"`):
+  권장 파일명: assets/photos/real-cert-01.jpg, assets/photos/real-cert-02.jpg
+  용도: 형광증백제 불검출, 중금속, 유해물질 등 공인 성적서 스캔본
+
+- [슬롯 B] 실물 패키지 · 제품 디테일 쇼케이스 (16:10 가로, index.html 내 `data-real-slot="real-package"`):
+  권장 파일명: assets/photos/real-package-studio.jpg
+  용도: 실제 인쇄된 코지 패드 100매 오렌지/브라운 패키지 정면·측면 스튜디오 촬영컷
+
+----------------------------------------------------------------------
+3. 사진 교체 후 이미지 재출력 명령어 (Windows / macOS 공통)
+----------------------------------------------------------------------
+[표준 오픈마켓용 — 3x 슈퍼샘플링 JPG 4:4:4]
+uv run --with playwright python .agents/skills/pet-detail-page/scripts/export_detail_page.py "output/cozy-pad-4050-a" --width 1000 --scale 3 --format jpg --also-retina --full-image
+
+[최고화질 최종본 — 4x 슈퍼샘플링 무손실 PNG]
+uv run --with playwright python .agents/skills/pet-detail-page/scripts/export_detail_page.py "output/cozy-pad-4050-a" --width 1000 --scale 4 --format png --also-retina --full-image

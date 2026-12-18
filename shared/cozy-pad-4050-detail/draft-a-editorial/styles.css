@@ -1,0 +1,1876 @@
+/* ==========================================================================
+   GOOD FRIEND COZY PAD (40x50cm · 100 Sheets · 20g · SAP 2g · Unscented)
+   Warm Gallery Editorial & Cross-Seam Interlocking Design System (v3)
+   --------------------------------------------------------------------------
+   - Harmonizes organically with the physical Hermès-Orange/Espresso package
+     WITHOUT copying packaging graphics or loud orange walls:
+       * 96% Serene Warm Alabaster (#FAF6F0) / Silk (#FFFFFF) / Sand (#EFE8DD)
+       * <= 4% Refined Burnt Terracotta (#CC5A22) — gallery cousin of #F37021
+       * Deep Warm Espresso (#1C1511) Dark Chapter + Native Brown Logo (#4E3629)
+   - Cross-Seam Z-Axis Penetration across every visual arc (overflow: visible)
+   - 55% less copy — oversized sculptural typography & photography lead 85%
+   - Zero CSS filter: blur/drop-shadow (100% Chromium 3x export safe)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/Pretendard-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/Pretendard-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/Pretendard-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/Pretendard-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/Pretendard-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/Pretendard-ExtraBold.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: "EditorialSerif";
+  src: url("assets/fonts/AppleMyungjo.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+:root {
+  --canvas-w: 1000px;
+  --safe-w: 860px;
+
+  /* Warm Gallery Surfaces (Harmonized with Orange/Espresso Packaging) */
+  --bg-silk: #FFFFFF;
+  --bg-ivory: #FAF6F0;
+  --bg-sand: #EFE8DD;
+  --bg-dark: #1C1511;
+  --bg-dark-soft: #261D18;
+
+  /* <= 4% Whisper Burnt Terracotta Accent (Gallery Cousin of #F37021) */
+  --accent: #CC5A22;
+  --accent-soft: #FBF1EA;
+  --accent-on-dark: #E89669;
+
+  /* Warm Deep Espresso Ink & Architectural Hairlines */
+  --ink: #241A15;
+  --ink-mid: #615249;
+  --ink-muted: #93847A;
+  --hairline: rgba(36, 26, 21, 0.14);
+  --hairline-dark: rgba(255, 255, 255, 0.15);
+
+  --font-sans: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-serif: "EditorialSerif", "AppleMyungjo", "Batang", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: #DDD5CA;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.dp-canvas {
+  width: var(--canvas-w);
+  margin: 0 auto;
+  background-color: var(--bg-silk);
+  overflow: hidden;
+  position: relative;
+}
+
+.dp-arc {
+  width: 100%;
+  position: relative;
+}
+
+.dp-inner {
+  width: var(--safe-w);
+  margin: 0 auto;
+  position: relative;
+  z-index: 4;
+}
+
+.center {
+  text-align: center;
+}
+
+/* Tactile Matte Plaster Grain */
+.grain-ivory {
+  background-color: var(--bg-ivory);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.026'/%3E%3C/svg%3E");
+}
+
+.grain-sand {
+  background-color: var(--bg-sand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.030'/%3E%3C/svg%3E");
+}
+
+/* ---------- Shared Minimal Editorial Typography ---------- */
+.gal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.gal-meta-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+}
+
+.gal-meta-logo {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+
+.gal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.gal-meta-right {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.gal-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.gal-kicker strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.gal-h2 {
+  margin-top: 16px;
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.034em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.gal-h2 .serif {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 42px;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--ink-mid);
+  margin-bottom: 6px;
+}
+
+.gal-h2 .dot {
+  color: var(--accent);
+}
+
+.gal-sub {
+  margin-top: 18px;
+  font-size: 29px;
+  font-weight: 300;
+  line-height: 1.54;
+  color: var(--ink-mid);
+  word-break: keep-all;
+}
+
+.gal-note {
+  font-size: 21px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* Oversized Sculptural Watermark Numerals */
+.sculpt-num {
+  font-family: var(--font-serif);
+  font-size: 152px;
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: rgba(204, 90, 34, 0.16);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   ARC 01: Gallery Poster Hero + Asymmetric Rising Plate + Intruding Loupe
+   ========================================================================== */
+.hero-wrap {
+  position: relative;
+  background: var(--bg-ivory);
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  height: 1350px;
+  overflow: hidden;
+  background: var(--bg-ivory);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  display: block;
+}
+
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 520px;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 246, 240, 0.92) 0%,
+    rgba(250, 246, 240, 0.56) 54%,
+    rgba(250, 246, 240, 0) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 4;
+  padding: 54px 70px 0;
+}
+
+.hero-title {
+  margin-top: 44px;
+  font-size: 78px;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.hero-title .serif {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1.32;
+  letter-spacing: -0.018em;
+  color: var(--ink-mid);
+  margin-bottom: 12px;
+}
+
+.hero-title .dot {
+  color: var(--accent);
+}
+
+.hero-subline {
+  margin-top: 26px;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-mid);
+}
+
+/* CROSS-SEAM #1: Asymmetric Silk Plate Rising 110px UP Over Hero Floor */
+.hero-plate-zone {
+  position: relative;
+  display: flow-root;
+  background: var(--bg-ivory);
+  padding-bottom: 84px;
+}
+
+.hero-rising-plate {
+  position: relative;
+  z-index: 10;
+  margin-top: -112px;
+  margin-left: 70px;
+  width: 930px;
+  background: var(--bg-silk);
+  border-radius: 56px 0 0 0;
+  padding: 64px 70px 68px 64px;
+  box-shadow: -16px -18px 46px rgba(36, 26, 21, 0.08);
+}
+
+/* Circular Macro Quilting Loupe Straddling Top-Right Corner of Rising Plate */
+.hero-intrude-loupe {
+  position: absolute;
+  right: 54px;
+  top: -116px;
+  width: 214px;
+  height: 214px;
+  border-radius: 50%;
+  border: 7px solid var(--bg-silk);
+  overflow: hidden;
+  box-shadow: 0 22px 46px rgba(36, 26, 21, 0.18);
+  z-index: 16;
+}
+
+.hero-intrude-loupe img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-loupe-tag {
+  position: absolute;
+  right: 282px;
+  top: -38px;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--bg-silk);
+  background: rgba(36, 26, 21, 0.72);
+  padding: 8px 18px;
+  letter-spacing: 0.02em;
+  z-index: 15;
+}
+
+.plate-watermark {
+  position: absolute;
+  right: 56px;
+  bottom: 18px;
+  font-family: var(--font-serif);
+  font-size: 164px;
+  line-height: 0.8;
+  color: rgba(36, 26, 21, 0.04);
+  pointer-events: none;
+}
+
+.plate-lead {
+  font-family: var(--font-serif);
+  font-size: 35px;
+  line-height: 1.44;
+  color: var(--ink);
+  max-width: 620px;
+  word-break: keep-all;
+}
+
+.plate-specs-row {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--hairline);
+  padding-top: 32px;
+  gap: 18px;
+}
+
+.ps-num {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.ps-num.accent {
+  color: var(--accent);
+}
+
+.ps-label {
+  margin-top: 8px;
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   ARC 02: Fine-Art Still-Life + Overlapping Poetic Card + Right-Bleed Empathy
+   ========================================================================== */
+.arc-manifesto {
+  background: linear-gradient(180deg, #FAF6F0 0%, #EFE8DD 100%);
+  padding: 56px 0 116px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* MEGA ANCHOR #1: Wall-Breaking Oversized 100 Sculptural Background Typography */
+.mega-bg-100 {
+  position: absolute;
+  top: -36px;
+  left: -34px;
+  width: 1068px;
+  font-family: var(--font-serif);
+  font-size: 420px;
+  font-weight: 400;
+  line-height: 0.78;
+  letter-spacing: -0.06em;
+  color: rgba(204, 90, 34, 0.11);
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+/* CROSS-SEAM #2: Left-Bleed Fine-Art Still-Life Overlapped by Floating Manifesto */
+.art-spread-row {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  margin-top: 104px;
+}
+
+.art-stilllife-bleed {
+  width: 610px;
+  height: 760px;
+  border-radius: 0 28px 28px 0;
+  overflow: hidden;
+  box-shadow: 0 28px 56px rgba(36, 26, 21, 0.12);
+  flex-shrink: 0;
+}
+
+.art-stilllife-bleed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.manifesto-float-card {
+  position: relative;
+  z-index: 12;
+  margin-left: -136px;
+  width: 456px;
+  background: var(--bg-silk);
+  padding: 54px 48px;
+  box-shadow: 0 28px 60px rgba(36, 26, 21, 0.11);
+  border-top: 3px solid var(--accent);
+}
+
+.mf-big-num {
+  font-family: var(--font-serif);
+  font-size: 92px;
+  line-height: 0.9;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.mf-big-num span {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink-mid);
+  margin-left: 6px;
+}
+
+.mf-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.mf-sub {
+  margin-top: 18px;
+  font-size: 25px;
+  font-weight: 300;
+  line-height: 1.54;
+  color: var(--ink-mid);
+  word-break: keep-all;
+}
+
+/* CROSS-SEAM #3: Right-Bleed Empathy Cut Rising Diagonally Against Manifesto */
+.empathy-art-block {
+  position: relative;
+  margin-top: 96px;
+}
+
+.empathy-right-bleed {
+  width: 780px;
+  height: 520px;
+  margin-left: auto;
+  border-radius: 28px 0 0 28px;
+  overflow: hidden;
+  box-shadow: 0 26px 54px rgba(36, 26, 21, 0.12);
+}
+
+.empathy-right-bleed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.empathy-intrude-bar {
+  position: relative;
+  z-index: 12;
+  margin-top: -86px;
+  margin-left: 70px;
+  width: 680px;
+  background: var(--bg-dark);
+  color: var(--bg-silk);
+  padding: 40px 46px;
+  box-shadow: 0 24px 48px rgba(28, 21, 17, 0.22);
+}
+
+.eib-tags {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--accent-on-dark);
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+
+.eib-line {
+  font-size: 33px;
+  font-weight: 600;
+  line-height: 1.36;
+  color: #FFFFFF;
+  word-break: keep-all;
+}
+
+/* ==========================================================================
+   ARC 03: Cross-Seam 4-Layer Anatomy (Sand -> Silk Physical Intrusion)
+   ========================================================================== */
+.arc-anatomy-wrap {
+  position: relative;
+  background: var(--bg-silk);
+}
+
+.anatomy-top-apron {
+  height: 290px;
+  background: var(--bg-sand);
+  padding-top: 76px;
+}
+
+/* CROSS-SEAM #4: Giant 4-Layer Photo Straddling Sand -> Pure Silk Seam */
+.anatomy-straddle-stage {
+  position: relative;
+  z-index: 10;
+  margin-top: -110px;
+  padding-bottom: 120px;
+  display: flex;
+  align-items: center;
+}
+
+.anatomy-wall-bleed {
+  width: 520px;
+  height: 610px;
+  border-radius: 0 28px 28px 0;
+  overflow: hidden;
+  box-shadow: 0 28px 56px rgba(36, 26, 21, 0.13);
+  flex-shrink: 0;
+}
+
+.anatomy-wall-bleed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% center;
+  display: block;
+}
+
+.anatomy-min-list {
+  flex: 1;
+  padding: 20px 56px 0 46px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.am-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.am-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.am-idx {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.am-name {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+}
+
+.am-cap {
+  margin-top: 6px;
+  font-size: 23px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   ARC 04: POINT 01 Dryness + Overhanging Circular SAP Loupe Crossing Seam
+   ========================================================================== */
+.arc-point01 {
+  position: relative;
+  background: var(--bg-silk);
+}
+
+.p01-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 32px;
+}
+
+.p01-flow-line {
+  margin-top: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pf-node {
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--ink-mid);
+}
+
+.pf-node.strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.pf-dash {
+  flex: 1;
+  height: 1px;
+  margin: 0 28px;
+  background: var(--hairline);
+}
+
+/* CROSS-SEAM #5: Full-Width Dryness Photo + Overhanging SAP Loupe Intruding Into Alabaster */
+.p01-visual-bridge {
+  position: relative;
+  margin-top: 56px;
+}
+
+.p01-photo-right {
+  width: 910px;
+  height: 600px;
+  margin-left: auto;
+  border-radius: 28px 0 0 28px;
+  overflow: hidden;
+  box-shadow: 0 24px 52px rgba(36, 26, 21, 0.11);
+  position: relative;
+}
+
+.p01-photo-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.p01-photo-tag {
+  position: absolute;
+  left: 34px;
+  top: 34px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 12px 24px;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+}
+
+.p01-lower-ivory {
+  position: relative;
+  margin-top: -120px;
+  padding-top: 168px;
+  padding-bottom: 132px;
+  background: var(--bg-ivory);
+}
+
+.p01-loupe-intruder {
+  position: absolute;
+  right: 70px;
+  top: -124px;
+  width: 264px;
+  height: 264px;
+  border-radius: 50%;
+  border: 8px solid var(--bg-ivory);
+  overflow: hidden;
+  box-shadow: 0 26px 54px rgba(36, 26, 21, 0.22);
+  z-index: 16;
+}
+
+.p01-loupe-intruder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.p01-bottom-copy {
+  max-width: 520px;
+}
+
+.p01-bottom-copy h3 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.p01-bottom-copy p {
+  margin-top: 14px;
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1.54;
+  color: var(--ink-mid);
+  word-break: keep-all;
+}
+
+/* ==========================================================================
+   ARC 05: Organic Dark-Espresso Monolith + White Pulp + Bridging PE Photo
+   ========================================================================== */
+.arc-dark-bridge {
+  position: relative;
+  background: var(--bg-ivory);
+}
+
+/* CROSS-SEAM #6: Sculptural Dark Espresso Monolith Rising Organically */
+.dark-monolith {
+  background: var(--bg-dark);
+  color: #FFFFFF;
+  border-radius: 72px 72px 0 0;
+  padding: 112px 0 236px;
+  position: relative;
+}
+
+.dark-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--accent-on-dark);
+}
+
+.dark-h2 {
+  margin-top: 18px;
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.032em;
+  color: #FFFFFF;
+  word-break: keep-all;
+}
+
+.dark-h2 .serif {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 42px;
+  color: rgba(255, 255, 255, 0.68);
+  margin-bottom: 6px;
+}
+
+.dark-macro-stage {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  margin: 48px 0 56px;
+  overflow: hidden;
+}
+
+.dark-macro-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dark-macro-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #1C1511 0%,
+    rgba(28, 21, 17, 0) 24%,
+    rgba(28, 21, 17, 0.06) 72%,
+    #1C1511 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Ultra-Minimal Gallery Urine Color Strip (4 Circles on 1 Hairline) */
+.urine-minimal-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding-top: 38px;
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.um-item {
+  text-align: center;
+}
+
+.um-dot {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.um-name {
+  font-size: 24px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.um-sub {
+  margin-top: 6px;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* CROSS-SEAM #7: Pure-White PE Photo Bridging 156px Out of Dark Espresso Into Silk */
+.light-emergence {
+  position: relative;
+  display: flow-root;
+  background: var(--bg-silk);
+  padding-bottom: 120px;
+}
+
+.pe-bridge-photo {
+  position: relative;
+  z-index: 12;
+  width: 860px;
+  height: 560px;
+  margin: -156px auto 0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 32px 64px rgba(28, 21, 17, 0.22);
+}
+
+.pe-bridge-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pe-bridge-tag {
+  position: absolute;
+  left: 34px;
+  bottom: 30px;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 12px 24px;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+}
+
+.pe-minimal-copy {
+  margin-top: 60px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.pe-spec-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: right;
+  font-size: 23px;
+  font-weight: 500;
+  color: var(--ink-mid);
+  flex-shrink: 0;
+}
+
+.pe-spec-pills span {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* ==========================================================================
+   ARC 06: Rising Unscented Arch Portrait + Asymmetric Magazine Living Collage
+   ========================================================================== */
+.arc-arch-collage {
+  position: relative;
+  background: var(--bg-silk);
+}
+
+.arch-silk-apron {
+  height: 220px;
+  background: var(--bg-silk);
+}
+
+/* CROSS-SEAM #8: Tall Sculptural Arch Rising 180px UP From Sand Into Silk */
+.arch-sand-body {
+  background: var(--bg-sand);
+  display: flow-root;
+  padding-bottom: 124px;
+  position: relative;
+}
+
+.arch-straddle-frame {
+  position: relative;
+  z-index: 12;
+  width: 720px;
+  height: 820px;
+  margin: -180px auto 0;
+  border-radius: 360px 360px 20px 20px;
+  overflow: hidden;
+  box-shadow: 0 32px 64px rgba(36, 26, 21, 0.14);
+}
+
+.arch-straddle-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 64%;
+  display: block;
+}
+
+.arch-poetic-footer {
+  margin-top: 56px;
+  text-align: center;
+}
+
+/* CROSS-SEAM #9: Diagonal Overlapping Editorial Photo Collage (Magazine Spread) */
+.collage-band {
+  background: var(--bg-ivory);
+  padding: 112px 0 120px;
+  position: relative;
+}
+
+.collage-stage {
+  margin-top: 56px;
+  position: relative;
+}
+
+.col-photo-a {
+  width: 760px;
+  height: 510px;
+  margin-left: auto;
+  margin-right: -70px;
+  border-radius: 24px 0 0 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 52px rgba(36, 26, 21, 0.11);
+}
+
+.col-photo-a img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.col-lower-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: -128px;
+  position: relative;
+  z-index: 12;
+}
+
+.col-photo-b {
+  width: 570px;
+  height: 440px;
+  margin-left: -40px;
+  border-radius: 0 24px 24px 0;
+  border: 10px solid var(--bg-ivory);
+  border-left: none;
+  overflow: hidden;
+  box-shadow: 0 26px 54px rgba(36, 26, 21, 0.14);
+  flex-shrink: 0;
+}
+
+.col-photo-b img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.col-side-note {
+  flex: 1;
+  padding: 0 0 28px 44px;
+}
+
+.col-side-note h3 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1.38;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.col-side-note p {
+  margin-top: 14px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-mid);
+  word-break: keep-all;
+}
+
+/* ==========================================================================
+   ARC 07: Box-Free Full-Bleed Architectural Drafting Blueprint (MEGA ANCHOR #4)
+   ========================================================================== */
+.arc-scale {
+  background: var(--bg-sand);
+  padding: 112px 0 108px;
+  position: relative;
+  overflow: hidden;
+}
+
+.scale-mega-bg {
+  position: absolute;
+  top: 42px;
+  right: -28px;
+  font-family: var(--font-serif);
+  font-size: 260px;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  color: rgba(36, 26, 21, 0.045);
+  pointer-events: none;
+  user-select: none;
+}
+
+.blueprint-frame {
+  margin-top: 36px;
+  padding: 18px 0 12px;
+  background: transparent;
+  border: none;
+}
+
+.tier-strip {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ts-col {
+  padding: 34px 22px;
+  text-align: center;
+  border-right: 1px solid var(--hairline);
+}
+
+.ts-col:last-child {
+  border-right: none;
+}
+
+.ts-col.active {
+  background: var(--accent-soft);
+}
+
+.ts-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ts-name {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ts-qty {
+  margin-top: 10px;
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.ts-col.active .ts-qty {
+  color: var(--accent);
+}
+
+.ts-spec {
+  margin-top: 8px;
+  font-size: 22px;
+  color: var(--ink-mid);
+}
+
+/* Full 7-SKU Lineup Comparison Table */
+.arc-lineup {
+  padding: 104px 0 112px;
+}
+
+.lineup-table {
+  margin-top: 44px;
+  border-top: 1.5px solid var(--ink);
+  background: var(--bg-silk);
+}
+
+.lineup-row {
+  display: grid;
+  grid-template-columns: 260px 1fr 185px;
+  align-items: center;
+  padding: 26px 28px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.lineup-row.active {
+  background: var(--accent-soft);
+  border-left: 5px solid var(--accent);
+  padding-left: 23px;
+}
+
+.lr-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lr-active-tag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 11px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.lr-spec-main {
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lr-spec-tag {
+  margin-top: 5px;
+  font-size: 22px;
+  color: var(--ink-muted);
+}
+
+.lr-right {
+  text-align: right;
+}
+
+.lr-qty {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.lineup-row.active .lr-qty {
+  color: var(--accent);
+}
+
+.lr-gram {
+  margin-top: 4px;
+  font-size: 22px;
+  color: var(--ink-mid);
+}
+
+/* ==========================================================================
+   ARC 08: Minimal Q&A (4 Crisp Lines) + Legal Disclosure + Warm Logo Closing
+   ========================================================================== */
+.arc-faq {
+  background: var(--bg-silk);
+  padding: 100px 0 88px;
+}
+
+.faq-list {
+  margin-top: 38px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.faq-item {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.faq-q {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.faq-q span {
+  color: var(--accent);
+  margin-right: 10px;
+}
+
+.faq-a {
+  margin-top: 10px;
+  padding-left: 36px;
+  font-size: 25px;
+  color: var(--ink-mid);
+  line-height: 1.54;
+  word-break: keep-all;
+}
+
+.arc-legal {
+  padding: 92px 0 116px;
+}
+
+.legal-table {
+  margin-top: 36px;
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--ink);
+  background: var(--bg-silk);
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 21px 22px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 24px;
+  line-height: 1.52;
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-table th {
+  width: 240px;
+  font-weight: 700;
+  color: var(--ink);
+  background: #F4EEE5;
+}
+
+.legal-table td {
+  color: var(--ink-mid);
+  word-break: keep-all;
+}
+
+.placeholder-tag {
+  display: inline-block;
+  padding: 2px 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  border: 1px dashed rgba(204, 90, 34, 0.5);
+}
+
+.caution-block {
+  margin-top: 40px;
+  padding: 36px 40px;
+  background: var(--bg-silk);
+  border: 1px solid var(--hairline);
+}
+
+.caution-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.caution-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.caution-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 23px;
+  color: var(--ink-mid);
+  line-height: 1.54;
+  word-break: keep-all;
+}
+
+.caution-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.brand-closing {
+  margin-top: 84px;
+  padding-top: 56px;
+  border-top: 1px solid var(--hairline);
+  text-align: center;
+}
+
+.brand-closing img {
+  width: 118px;
+  height: auto;
+  display: block;
+  margin: 0 auto 18px;
+}
+
+.brand-closing-sub {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+}
+
+
+/* ==========================================================================
+   V4 ADDITIONS: Visual Proof Chapters + Real-Photo Drop-In Slots
+   (Zero text bloat — 100% Warm Gallery & Cross-Seam Harmony)
+   ========================================================================== */
+
+/* 1. 3-Step Visual Absorption Sequence */
+.arc-proof-suite {
+  position: relative;
+  background: var(--bg-ivory);
+  padding: 28px 0 116px;
+}
+
+.seq-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.seq-card {
+  position: relative;
+}
+
+.seq-img-box {
+  width: 100%;
+  height: 290px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 36px rgba(36, 26, 21, 0.09);
+  position: relative;
+}
+
+.seq-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.seq-step-tag {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  background: rgba(28, 21, 17, 0.84);
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  padding: 5px 14px;
+  letter-spacing: 0.08em;
+}
+
+.seq-title {
+  margin-top: 18px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.seq-sub {
+  margin-top: 5px;
+  font-size: 21px;
+  color: var(--ink-muted);
+}
+
+/* 2. Us vs. Generic 2-Split Visual Comparison */
+.compare-split-wrap {
+  margin-top: 96px;
+}
+
+.compare-toggle-bar {
+  margin-top: 42px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--hairline);
+  background: var(--bg-silk);
+}
+
+.ct-tab {
+  padding: 18px 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.ct-tab.cozy {
+  background: var(--bg-dark);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.compare-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.cp-card {
+  background: var(--bg-silk);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.cp-card.cozy {
+  border: 2px solid var(--accent);
+}
+
+.cp-img {
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+}
+
+.cp-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cp-foot {
+  padding: 24px 26px 26px;
+}
+
+.cp-label {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink-mid);
+}
+
+.cp-card.cozy .cp-label {
+  color: var(--accent);
+}
+
+.cp-line {
+  margin-top: 8px;
+  font-size: 22px;
+  color: var(--ink-muted);
+  line-height: 1.46;
+}
+
+.cp-card.cozy .cp-line {
+  color: var(--ink);
+}
+
+/* 3. 4-CLEAN Safety Standards + Swappable Lab Certificate Slot */
+.arc-safety {
+  background: var(--bg-silk);
+  padding: 108px 0 112px;
+}
+
+.clean4-row {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.c4-item {
+  padding: 36px 20px;
+  text-align: center;
+  border-right: 1px solid var(--hairline);
+}
+
+.c4-item:last-child {
+  border-right: none;
+}
+
+.c4-en {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.c4-kr {
+  margin-top: 10px;
+  font-size: 29px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.c4-sub {
+  margin-top: 8px;
+  font-size: 20px;
+  color: var(--ink-muted);
+}
+
+/* Museum-Grade Swappable Real-Photo / Certificate Slot */
+.real-slot-grid {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.real-slot-frame {
+  background: var(--bg-ivory);
+  border: 1.5px dashed rgba(36, 26, 21, 0.24);
+  border-radius: 12px;
+  padding: 46px 32px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.real-slot-frame.wide {
+  min-height: 460px;
+  margin-top: 48px;
+  background: linear-gradient(180deg, #FAF6F0 0%, #EFE8DD 100%);
+}
+
+.rs-kicker {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid rgba(204, 90, 34, 0.45);
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 20px;
+}
+
+.rs-title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  color: var(--ink);
+  line-height: 1.38;
+  word-break: keep-all;
+}
+
+.rs-meta {
+  margin-top: 14px;
+  font-size: 21px;
+  color: var(--ink-muted);
+  line-height: 1.52;
+  word-break: keep-all;
+}
+
+/* 4. 20g Slim Volume Compare + Real Package Showcase */
+.arc-volume-real {
+  background: var(--bg-ivory);
+  padding: 40px 0 116px;
+}
+
+.vol-bleed-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.vol-photo-left {
+  width: 610px;
+  height: 490px;
+  border-radius: 0 24px 24px 0;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(36, 26, 21, 0.11);
+  flex-shrink: 0;
+}
+
+.vol-photo-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vol-float-card {
+  position: relative;
+  z-index: 10;
+  margin-left: -68px;
+  width: 396px;
+  background: var(--bg-silk);
+  padding: 42px 36px;
+  box-shadow: 0 24px 52px rgba(36, 26, 21, 0.1);
+  border-top: 3px solid var(--accent);
+}
+
+.vol-float-card h3 {
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.vol-float-card p {
+  margin-top: 14px;
+  font-size: 23px;
+  line-height: 1.52;
+  color: var(--ink-mid);
+  word-break: keep-all;
+}
+
+.real-showcase-wrap {
+  margin-top: 96px;
+}
+
+/* 5. Breed & Weight Visual Fit Banner Bridging Into 7-SKU Lineup */
+.arc-breed-lineup {
+  position: relative;
+  background: var(--bg-ivory);
+}
+
+.breed-hero-stage {
+  position: relative;
+  width: 100%;
+  height: 700px;
+  overflow: hidden;
+  background: var(--bg-ivory);
+}
+
+.breed-hero-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 65%;
+  display: block;
+}
+
+.breed-hero-stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 290px;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 246, 240, 0.94) 0%,
+    rgba(250, 246, 240, 0.62) 55%,
+    rgba(250, 246, 240, 0) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.breed-overlay-head {
+  position: relative;
+  z-index: 4;
+  padding: 52px 70px 0;
+}
+
+.breed-markers-row {
+  position: relative;
+  z-index: 12;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  width: var(--safe-w);
+  margin: -68px auto 0;
+}
+
+.bm-card {
+  background: var(--bg-silk);
+  border: 1px solid var(--hairline);
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: 0 18px 38px rgba(36, 26, 21, 0.09);
+}
+
+.bm-card.active {
+  border-top: 3px solid var(--accent);
+}
+
+.bm-wt {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.bm-size {
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.bm-cm {
+  margin-top: 6px;
+  font-size: 21px;
+  color: var(--ink-muted);
+}
+
+.lineup-inner-wrap {
+  padding: 84px 0 112px;
+}
+
+
+/* ==========================================================================
+   V5 MEGA-SCALE VISUAL ANCHORS (Scroll-Stoppers & Reality Calibration)
+   ========================================================================== */
+
+/* MEGA ANCHOR #3: Full-Bleed 1000x920 Tactile Quilting Exhibition Room */
+.arc-texture-room {
+  position: relative;
+  width: 100%;
+  height: 920px;
+  overflow: hidden;
+  background: var(--bg-silk);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.texture-room-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.arc-texture-room::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    rgba(255, 255, 255, 0.34) 22%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.34) 78%,
+    #FFFFFF 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.texture-room-copy {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 0 70px;
+}
+
+.tr-kicker {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+
+.tr-headline {
+  font-family: var(--font-serif);
+  font-size: 68px;
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.tr-rule {
+  width: 1px;
+  height: 76px;
+  background: rgba(36, 26, 21, 0.28);
+  margin: 34px auto 26px;
+}
+
+.tr-sub {
+  font-size: 25px;
+  font-weight: 500;
+  color: var(--ink-mid);
+  letter-spacing: 0.02em;
+}
+
+/* Honest Reality-Calibration Footnotes */
+.honest-footnote {
+  margin-top: 22px;
+  font-size: 20px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  word-break: keep-all;
+}

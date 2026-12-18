@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 190" width="220" height="190" role="img" aria-label="GOOD FRIEND 굿프랜드">
+  <g id="logo-goodfriend">
+    <!-- Outer rounded badge (strict 3-color palette: Deep Espresso Brown #4E3629) -->
+    <rect x="4" y="4" width="212" height="182" rx="22" fill="#4E3629"/>
+
+    <!-- Inner white stitch border -->
+    <rect x="13" y="13" width="194" height="164" rx="16" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-dasharray="9 6.5" stroke-linecap="round"/>
+
+    <!-- TOP ROW: G [Puppy] [Cat] D -->
+    <g id="row-good">
+      <!-- Letter G -->
+      <path d="M 62.2 41.2 C 59.2 37.8 55.0 36.2 50.0 36.2 C 40.6 36.2 35.4 42.6 35.4 51.6 C 35.4 60.6 40.8 67.0 50.2 67.0 C 57.2 67.0 62.4 63.2 63.6 57.6 L 63.6 52.0 L 53.6 52.0" fill="none" stroke="#FFFFFF" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Letter D (top row) -->
+      <path d="M 159.4 37.2 L 168.8 37.2 C 178.4 37.2 183.4 43.0 183.4 51.6 C 183.4 60.2 178.4 66.0 168.8 66.0 L 159.4 66.0 Z" fill="none" stroke="#FFFFFF" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Cat head (right "O") with knockout separation border over D -->
+      <g id="cat-face" transform="translate(135.0, 52.6) rotate(13.5)">
+        <!-- Knockout halo -->
+        <path d="M -7.6 -14.0 C -10.0 -17.4 -12.4 -19.6 -14.4 -19.0 C -16.6 -18.4 -17.6 -13.8 -18.2 -7.4 C -20.4 -4.0 -21.4 -0.2 -21.0 3.8 C -20.0 12.6 -11.6 18.2 0 18.2 C 11.6 18.2 20.0 12.6 21.0 3.8 C 21.4 -0.2 20.4 -4.0 18.2 -7.4 C 17.6 -13.8 16.6 -18.4 14.4 -19.0 C 12.4 -19.6 10.0 -17.4 7.6 -14.0 C 2.6 -15.2 -2.6 -15.2 -7.6 -14.0 Z" fill="#4E3629" stroke="#4E3629" stroke-width="3.6" stroke-linejoin="round"/>
+        <!-- White silhouette -->
+        <path d="M -7.6 -14.0 C -10.0 -17.4 -12.4 -19.6 -14.4 -19.0 C -16.6 -18.4 -17.6 -13.8 -18.2 -7.4 C -20.4 -4.0 -21.4 -0.2 -21.0 3.8 C -20.0 12.6 -11.6 18.2 0 18.2 C 11.6 18.2 20.0 12.6 21.0 3.8 C 21.4 -0.2 20.4 -4.0 18.2 -7.4 C 17.6 -13.8 16.6 -18.4 14.4 -19.0 C 12.4 -19.6 10.0 -17.4 7.6 -14.0 C 2.6 -15.2 -2.6 -15.2 -7.6 -14.0 Z" fill="#FFFFFF"/>
+        <!-- Eyes -->
+        <circle cx="-6.3" cy="-2.2" r="2.0" fill="#4E3629"/>
+        <circle cx="6.3" cy="-2.2" r="2.0" fill="#4E3629"/>
+        <!-- Nose -->
+        <ellipse cx="0" cy="0.3" rx="1.9" ry="1.4" fill="#4E3629"/>
+        <!-- Mouth -->
+        <path d="M 0 1.1 L 0 2.4 M -3.5 2.7 C -2.4 4.3 -0.8 4.1 0 2.4 C 0.8 4.1 2.4 4.3 3.5 2.7" fill="none" stroke="#4E3629" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Whiskers -->
+        <path d="M -10.6 -0.2 L -16.2 -2.0 M -10.6 2.0 L -15.8 4.0 M 10.6 -0.2 L 16.2 -2.0 M 10.6 2.0 L 15.8 4.0" fill="none" stroke="#4E3629" stroke-width="1.95" stroke-linecap="round"/>
+      </g>
+
+      <!-- Puppy head (left "O") with knockout separation border over G and Cat -->
+      <g id="puppy-face" transform="translate(90.8, 52.0) rotate(-13)">
+        <!-- Knockout halo -->
+        <path d="M 0 -20.2 C 13.0 -20.2 22.8 -12.2 23.8 -0.6 C 24.4 4.8 22.0 9.4 18.4 9.6 C 16.4 9.7 15.0 9.1 14.2 8.4 C 11.8 14.8 6.6 19.0 0 19.0 C -6.8 19.0 -12.0 14.8 -14.2 8.6 C -15.2 9.8 -16.8 10.4 -18.8 10.0 C -22.6 9.4 -24.6 4.2 -23.8 -1.2 C -22.4 -12.4 -12.8 -20.2 0 -20.2 Z" fill="#4E3629" stroke="#4E3629" stroke-width="3.6" stroke-linejoin="round"/>
+        <!-- White silhouette -->
+        <path d="M 0 -20.2 C 13.0 -20.2 22.8 -12.2 23.8 -0.6 C 24.4 4.8 22.0 9.4 18.4 9.6 C 16.4 9.7 15.0 9.1 14.2 8.4 C 11.8 14.8 6.6 19.0 0 19.0 C -6.8 19.0 -12.0 14.8 -14.2 8.6 C -15.2 9.8 -16.8 10.4 -18.8 10.0 C -22.6 9.4 -24.6 4.2 -23.8 -1.2 C -22.4 -12.4 -12.8 -20.2 0 -20.2 Z" fill="#FFFFFF"/>
+        <!-- Eyes -->
+        <circle cx="-6.2" cy="1.0" r="1.9" fill="#4E3629"/>
+        <circle cx="6.2" cy="1.0" r="1.9" fill="#4E3629"/>
+        <!-- Nose -->
+        <ellipse cx="0" cy="2.0" rx="1.9" ry="1.5" fill="#4E3629"/>
+        <!-- Mouth -->
+        <path d="M 0 2.8 L 0 4.4 M -3.5 4.6 C -2.5 6.8 -0.7 6.4 0 4.4 C 0.7 6.4 2.5 6.8 3.5 4.6" fill="none" stroke="#4E3629" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- MIDDLE ROW: F R [Bone-I] E N D -->
+    <g id="row-friend">
+      <!-- F -->
+      <path d="M 35.4 113.0 L 35.4 85.0 L 47.6 85.0 M 35.4 99.0 L 45.8 99.0" fill="none" stroke="#FFFFFF" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- R -->
+      <path d="M 59.6 113.0 L 59.6 85.0 L 69.0 85.0 C 74.8 85.0 77.0 88.2 77.0 92.6 C 77.0 97.0 74.8 100.2 69.0 100.2 L 59.6 100.2 M 68.4 100.2 L 78.2 113.0" fill="none" stroke="#FFFFFF" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- E -->
+      <path d="M 115.2 85.0 L 102.0 85.0 L 102.0 113.0 L 115.2 113.0 M 102.0 99.0 L 113.2 99.0" fill="none" stroke="#FFFFFF" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- N -->
+      <path d="M 128.6 113.0 L 128.6 85.0 L 148.6 113.0 L 148.6 85.0" fill="none" stroke="#FFFFFF" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- D -->
+      <path d="M 162.8 85.0 L 171.2 85.0 C 179.8 85.0 183.6 90.8 183.6 99.0 C 183.6 107.2 179.8 113.0 171.2 113.0 L 162.8 113.0 Z" fill="none" stroke="#FFFFFF" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Tilted Dog-Bone I (with knockout halo over R and E) -->
+      <g id="dog-bone-i" transform="translate(88.8, 99.0) rotate(12.5)">
+        <!-- Knockout halo -->
+        <path d="M 0 -15.6 C 1.4 -19.2 5.8 -20.2 8.4 -17.6 C 10.6 -15.4 9.8 -11.2 6.8 -9.8 C 5.2 -9.0 4.3 -8.2 4.3 -6.4 L 4.3 6.4 C 4.3 8.2 5.2 9.0 6.8 9.8 C 9.8 11.2 10.6 15.4 8.4 17.6 C 5.8 20.2 1.4 19.2 0 15.6 C -1.4 19.2 -5.8 20.2 -8.4 17.6 C -10.6 15.4 -9.8 11.2 -6.8 9.8 C -5.2 9.0 -4.3 8.2 -4.3 6.4 L -4.3 -6.4 C -4.3 -8.2 -5.2 -9.0 -6.8 -9.8 C -9.8 -11.2 -10.6 -15.4 -8.4 -17.6 C -5.8 -20.2 -1.4 -19.2 0 -15.6 Z" fill="#4E3629" stroke="#4E3629" stroke-width="3.4" stroke-linejoin="round"/>
+        <!-- White bone -->
+        <path d="M 0 -15.6 C 1.4 -19.2 5.8 -20.2 8.4 -17.6 C 10.6 -15.4 9.8 -11.2 6.8 -9.8 C 5.2 -9.0 4.3 -8.2 4.3 -6.4 L 4.3 6.4 C 4.3 8.2 5.2 9.0 6.8 9.8 C 9.8 11.2 10.6 15.4 8.4 17.6 C 5.8 20.2 1.4 19.2 0 15.6 C -1.4 19.2 -5.8 20.2 -8.4 17.6 C -10.6 15.4 -9.8 11.2 -6.8 9.8 C -5.2 9.0 -4.3 8.2 -4.3 6.4 L -4.3 -6.4 C -4.3 -8.2 -5.2 -9.0 -6.8 -9.8 C -9.8 -11.2 -10.6 -15.4 -8.4 -17.6 C -5.8 -20.2 -1.4 -19.2 0 -15.6 Z" fill="#FFFFFF"/>
+      </g>
+    </g>
+
+    <!-- BOTTOM PILL: 굿프랜드 -->
+    <g id="bottom-pill">
+      <rect x="28" y="128" width="164" height="36" rx="18" fill="#FFFFFF"/>
+      <text x="110" y="155.0" text-anchor="middle" fill="#4E3629" font-family="'TmoneyRoundWindExtraBold', 'NanumSquareRoundEB', sans-serif" font-weight="800" font-size="26.5" letter-spacing="0.2">굿프랜드</text>
+    </g>
+  </g>
+</svg>
